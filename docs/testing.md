@@ -28,6 +28,7 @@
   - [HTML Validation Summary](#html-validation-summary)
 - [CSS Validation](#css-validation)
   - [CSS Validation Results](#css-validation-results)
+- [JavaScript Validation](#javascript-validation)
 ---
 
 ### Testing Strategy
@@ -1217,3 +1218,286 @@ I opened the main UniNotes stylesheet, `static/css/style.css`, in VS Code and co
 | ID | File checked | Result | Screenshot |
 | --- | --- | --- | --- |
 | CSS01 | `static/css/style.css` | Pass. The results page reported no CSS errors. | ![W3C CSS validation result showing no errors](../static/images/testing/css-validation/style-css-validation.png) |
+
+
+### JavaScript Validation
+
+I used JSLint to validate the JavaScript code developed for UniNotes to identify potential coding issues, improve readability and maintain a consistent coding standard throughout the application.
+
+The JavaScript code was validated using the following online validation tool:
+
+[JSLint JavaScript Validator](https://www.jslint.com/)
+
+The JavaScript code within UniNotes is responsible for controlling the responsive navigation menu on tablet and mobile devices.
+
+The main responsibilities of the JavaScript code include:
+
+- Opening and closing the responsive navigation menu.
+- Updating the accessibility attributes of the navigation button.
+- Closing the navigation menu when a navigation link is selected.
+- Closing the navigation menu when the user clicks outside the navigation area.
+- Allowing the user to close the navigation menu using the Escape key.
+- Closing the responsive navigation menu when the browser width exceeds 860 pixels.
+
+The purpose of carrying out JavaScript validation was to identify potential coding issues and improve the overall quality, readability and maintainability of the JavaScript code.
+
+#### Initial JavaScript Validation
+
+During the initial validation, JSLint identified a total of 15 warnings within the JavaScript code.
+
+The warnings were related to the following areas:
+
+| Warning | Number of Warnings |
+|---|---:|
+| Undeclared `document` object | 5 |
+| Undeclared `window` object | 2 |
+| Arrow function complexity | 7 |
+| Line exceeding 80 characters | 1 |
+| **Total** | **15** |
+
+Although these warnings did not necessarily indicate that the JavaScript was unable to function, they identified several areas where the configuration, formatting and structure of the code could be improved.
+
+![Initial JSLint validation showing 15 warnings](../static/images/testing/js-validation/jslint-warnings.png)
+
+*Figure: Initial JavaScript validation results showing 15 warnings identified by JSLint.*
+
+#### Correction 1 - Undeclared Document and Window Objects
+
+One of the main issues identified during JavaScript validation was that JSLint reported the `document` and `window` objects as undeclared.
+
+For example, the following JavaScript statement was identified by the validator:
+
+```javascript
+document.addEventListener("DOMContentLoaded", () => {
+```
+
+The `document` object is part of the Document Object Model (DOM), which allows JavaScript to access and interact with elements within an HTML document.
+
+Within UniNotes, I used the `document` object to select HTML elements, register event listeners and control the behaviour of the responsive navigation menu.
+
+The `window` object represents the browser window and provides access to browser-related functionality.
+
+Within UniNotes, I used the `window` object to detect changes to the browser width and close the responsive navigation menu when the width exceeded 860 pixels.
+
+For example:
+
+```javascript
+window.addEventListener("resize", function () {
+    if (window.innerWidth > 860) {
+        closeMenu();
+    }
+});
+```
+
+The reason these objects were identified as undeclared was because JSLint needed to recognise that the JavaScript was intended to execute within a browser environment.
+
+Both `document` and `window` are provided by the browser and therefore do not need to be manually declared as JavaScript variables.
+
+To resolve these warnings, I added the following configuration comments at the beginning of the JavaScript file:
+
+```javascript
+/*jslint browser*/
+/*global document, window*/
+```
+
+The browser configuration informs JSLint that the JavaScript is intended to execute within a browser environment.
+
+The global declaration explicitly identifies `document` and `window` as global objects that are available to the JavaScript code.
+
+I made this change because declaring these objects as new JavaScript variables would have been unnecessary and could have interfered with the existing browser functionality.
+
+Instead, configuring JSLint allowed the validator to recognise the intended execution environment without changing the functionality of the application.
+
+This helped me understand the importance of configuring validation tools according to the environment in which the code is intended to execute.
+
+#### Correction 2 - Arrow Function Complexity
+
+Another issue identified during JavaScript validation was the use of arrow functions within several event listeners and supporting functions.
+
+The original JavaScript code used arrow functions, as shown below:
+
+```javascript
+document.addEventListener("DOMContentLoaded", () => {
+```
+
+JSLint recommended using traditional function expressions when arrow functions became more complex.
+
+To address this warning, I replaced the arrow function with a traditional function expression:
+
+```javascript
+document.addEventListener("DOMContentLoaded", function () {
+```
+
+I also made similar changes to the other event listeners responsible for handling navigation clicks, keyboard events and browser resizing.
+
+The original `closeMenu()` function was written using an arrow function:
+
+```javascript
+const closeMenu = () => {
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation menu");
+    menu.classList.remove("is-open");
+};
+```
+
+I replaced this with a traditional function declaration:
+
+```javascript
+function closeMenu() {
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation menu");
+    menu.classList.remove("is-open");
+}
+```
+
+Arrow functions are a valid feature of modern JavaScript, and their use did not mean that the original JavaScript contained a syntax error.
+
+However, I decided to follow the recommendations provided by JSLint to maintain a more consistent coding structure throughout the JavaScript file.
+
+Traditional function expressions and declarations provide a clear structure when reading functions that contain multiple statements and conditional operations.
+
+Although arrow functions and traditional functions have differences in how they handle certain JavaScript features, such as the `this` keyword, the functions within this JavaScript file did not depend on the lexical behaviour of `this`.
+
+Therefore, replacing the arrow functions with traditional functions did not intentionally change the existing functionality of the responsive navigation menu.
+
+This change can be considered a form of code refactoring because I improved the structure and readability of the existing code without introducing additional functionality.
+
+#### Correction 3 - Line Length
+
+JSLint also identified a conditional statement that exceeded the recommended maximum line length of 80 characters.
+
+The original conditional statement was written as follows:
+
+```javascript
+if (!event.target.closest(".nav") && menu.classList.contains("is-open")) {
+    closeMenu();
+}
+```
+
+This conditional statement checks whether the user has clicked outside the navigation area and whether the responsive navigation menu is currently open.
+
+If both conditions are satisfied, the `closeMenu()` function is executed.
+
+Although the original conditional statement was valid JavaScript, writing multiple conditions on a single long line reduced the readability of the code.
+
+To address this issue, I separated the conditions across multiple lines:
+
+```javascript
+if (
+    !event.target.closest(".nav") &&
+    menu.classList.contains("is-open")
+) {
+    closeMenu();
+}
+```
+
+I made this change to improve the readability of the conditional statement and make it easier to identify the individual conditions being evaluated.
+
+The logical AND operator (`&&`) was retained, meaning that both conditions must still be satisfied before the navigation menu is closed.
+
+Therefore, this change only affected the formatting of the code rather than its logical behaviour.
+
+This also improves maintainability because individual conditions can be reviewed and modified more easily during future development.
+
+#### Correction 4 - Ternary Operator Formatting
+
+After making the initial corrections, I carried out further JavaScript validation to identify whether the original warnings had been resolved.
+
+During this process, JSLint identified two additional formatting warnings relating to the ternary operator used to update the accessibility label of the navigation button.
+
+The original statement was written as follows:
+
+```javascript
+toggle.setAttribute(
+    "aria-label",
+    isOpen ? "Open navigation menu" : "Close navigation menu"
+);
+```
+
+The ternary operator provides a shorter alternative to an `if/else` statement by returning a value depending on whether a condition evaluates to true or false.
+
+Within this JavaScript code, the `isOpen` variable represents whether the responsive navigation menu is currently open.
+
+If the navigation menu is currently open, selecting the navigation button will close the menu. Therefore, the accessibility label is updated to `"Open navigation menu"` to describe the next available action.
+
+If the navigation menu is currently closed, selecting the navigation button will open the menu. Therefore, the accessibility label is updated to `"Close navigation menu"`.
+
+This is particularly important for accessibility because the `aria-label` attribute provides an accessible name for the navigation button, which can be communicated to users through assistive technologies such as screen readers.
+
+JSLint identified that the question mark (`?`) and colon (`:`) operators did not follow its expected formatting convention.
+
+To address these warnings, I separated the ternary operator across multiple lines and aligned the operators correctly:
+
+```javascript
+        toggle.setAttribute(
+            "aria-label",
+            isOpen
+            ? "Open navigation menu"
+            : "Close navigation menu"
+        );
+```
+
+I made this change because separating the condition and its possible outcomes makes the statement easier to read and follows the formatting requirements identified by JSLint.
+
+The condition and both possible outcomes remained unchanged.
+
+Therefore, this correction did not intentionally change how the navigation menu operated or how its accessibility label was updated.
+
+#### JavaScript Retesting
+
+After making the corrections, I submitted the updated JavaScript code to JSLint again to check whether the identified warnings had been resolved.
+
+The validation process was carried out in multiple stages because additional formatting warnings were identified after the initial corrections had been made.
+
+| Validation Stage | Number of Warnings | Outcome |
+|---|---:|---|
+| Initial Validation | 15 | Browser globals, arrow function complexity and line length warnings identified. |
+| First Retest | 7 | Arrow function complexity and line length warnings resolved. |
+| Second Retest | 2 | Undeclared browser object warnings resolved, with additional ternary operator formatting warnings identified. |
+| Final Validation | 0 | All reported warnings resolved. |
+
+The following screenshot shows the final JavaScript validation results after the corrections were implemented.
+
+![Final JSLint validation results following JavaScript corrections](../static/images/testing/js-validation/jslint-fixed.png)
+
+*Figure: Final JavaScript validation results following the correction of the warnings identified by JSLint.*
+
+#### JavaScript Validation Summary
+
+| Testing Criteria | Result |
+|---|---|
+| Validation Tool | JSLint |
+| JavaScript Functionality | Responsive navigation menu |
+| Initial Warnings | 15 |
+| Final Warnings | 0 |
+| Browser Global Warnings | Resolved |
+| Arrow Function Warnings | Resolved |
+| Line Length Warnings | Resolved |
+| Ternary Operator Warnings | Resolved |
+| Overall Validation Status | Passed |
+
+#### JavaScript Validation Evaluation
+
+Carrying out JavaScript validation helped me identify several areas where the quality, readability and consistency of my JavaScript code could be improved.
+
+One of the main things I learned during this process was the importance of configuring a validation tool according to the environment in which the code is intended to execute.
+
+For example, the warnings relating to the `document` and `window` objects were not caused by these objects being unavailable within the browser. Instead, the validation tool needed to recognise the browser environment and its available global objects.
+
+I also developed a better understanding of the difference between JavaScript syntax errors and coding standard warnings.
+
+Although the original JavaScript code contained several validation warnings, features such as arrow functions and ternary operators are valid JavaScript features.
+
+However, following a consistent coding standard can improve readability and make the code easier to understand and maintain.
+
+The changes made during this validation process were primarily related to code refactoring, formatting and validator configuration rather than introducing new functionality.
+
+The process of validating the code, identifying warnings, implementing corrections and retesting also demonstrated the importance of carrying out iterative testing during software development.
+
+It is important to recognise that successfully passing JavaScript validation does not guarantee that the application is completely free from functional or logical errors.
+
+JSLint performs static code analysis, meaning that it analyses the structure of the JavaScript code without testing the actual behaviour of the responsive navigation menu within the browser.
+
+Therefore, JavaScript validation should be used alongside manual functional testing, responsive design testing, browser compatibility testing and accessibility testing.
+
+Overall, carrying out JavaScript validation helped me improve the quality and maintainability of the JavaScript code used within UniNotes while developing my understanding of JavaScript coding standards, code refactoring and static code analysis.
