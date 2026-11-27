@@ -29,6 +29,7 @@
 - [CSS Validation](#css-validation)
   - [CSS Validation Results](#css-validation-results)
 - [JavaScript Validation](#javascript-validation)
+- [PEP8 Validation](#python-pep8-validation)
 ---
 
 ### Testing Strategy
@@ -1501,3 +1502,162 @@ JSLint performs static code analysis, meaning that it analyses the structure of 
 Therefore, JavaScript validation should be used alongside manual functional testing, responsive design testing, browser compatibility testing and accessibility testing.
 
 Overall, carrying out JavaScript validation helped me improve the quality and maintainability of the JavaScript code used within UniNotes while developing my understanding of JavaScript coding standards, code refactoring and static code analysis.
+
+
+### Python PEP8 Validation
+
+I carried out Python validation to ensure that the Python source code developed for UniNotes followed consistent coding conventions and to identify potential programming issues that could affect the readability and maintainability of the application.
+
+PEP8 is the official style guide for Python code and provides recommendations for writing consistent, readable and well-structured Python code.
+
+These recommendations include:
+
+- Consistent indentation.
+- Appropriate use of whitespace.
+- Line length.
+- Import formatting.
+- Blank lines between functions and classes.
+- Consistent code organisation.
+- General code readability.
+
+As UniNotes was developed using the Django framework, Python is responsible for several important areas of the application, including authentication, database interactions, form processing, authorisation and payment processing.
+
+Therefore, maintaining consistent Python coding standards was important throughout the development of the application.
+
+#### Validation Tool
+
+I used Flake8 to carry out Python validation across the UniNotes project.
+
+
+I selected Flake8 because it allowed me to validate multiple Python files simultaneously through the terminal rather than manually submitting each Python file to an online validator.
+
+#### Validation Environment
+
+Before carrying out the validation, I activated the virtual environment associated with the UniNotes project using the following command:
+
+```bash
+source venv/bin/activate
+```
+
+I then used the following command to install Flake8:
+
+```bash
+python3 -m pip install flake8
+```
+
+The terminal confirmed that Flake8 and its required dependencies were already installed within the virtual environment.
+
+The following versions were identified during the validation process:
+
+| Component | Version |
+|---|---|
+| Python | 3.13 |
+| Flake8 | 7.5.0 |
+| pycodestyle | 2.15.0 |
+| Pyflakes | 4.1.0 |
+| McCabe | 0.7.0 |
+
+Using the project's virtual environment allowed me to carry out validation within an isolated Python environment without unnecessarily modifying the global Python environment.
+
+#### Python Validation Process
+
+I executed the following command from the root directory of the UniNotes project:
+
+```bash
+python3 -m flake8 . --exclude=.venv,venv,migrations,__pycache__,.git,staticfiles
+```
+
+The full stop (`.`) instructs Flake8 to recursively inspect applicable Python files within the current project directory.
+
+I used the `--exclude` argument to exclude directories containing third-party dependencies, automatically generated files and internal version control files.
+
+The following directories were excluded:
+
+| Directory | Reason for Exclusion |
+|---|---|
+| `.venv` | Excludes an alternative virtual environment directory, if present. |
+| `venv` | Excludes installed third-party Python packages. |
+| `migrations` | Excludes Django database migration files, which are generally generated automatically. |
+| `__pycache__` | Excludes automatically generated Python cache files. |
+| `.git` | Excludes internal Git version control files. |
+| `staticfiles` | Excludes collected static files generated for deployment. |
+
+I excluded these directories because the purpose of the validation was to assess the Python source code developed for UniNotes rather than external dependencies or automatically generated files.
+
+This helped ensure that the validation process remained focused on the relevant application code.
+
+#### Python Validation Results
+
+After executing the initial Flake8 validation command, no coding violations were displayed within the terminal.
+
+To confirm the total number of reported violations, I executed the following command:
+
+```bash
+python3 -m flake8 . --exclude=.venv,venv,migrations,__pycache__,.git,staticfiles --statistics --count
+```
+
+The `--statistics` argument provides a summary of reported violations grouped by their respective error codes.
+
+The `--count` argument displays the total number of reported violations identified during the validation process.
+
+The terminal returned the following result:
+
+```text
+0
+```
+
+This confirmed that Flake8 did not identify any coding violations within the Python files included in the validation process under the active configuration.
+
+Unlike the JavaScript validation process, no additional coding corrections were required following Python validation because no violations were reported.
+
+#### Python Validation Evidence
+
+The screenshot below demonstrates the activation of the Python virtual environment, confirmation of the installed Flake8 dependencies, execution of the validation commands and the final result of zero reported coding violations.
+
+![Python PEP8 validation using Flake8](../static/images/testing/pep8-validation/pep8-validation.png)
+
+*Figure: Python PEP8 validation using Flake8, demonstrating zero reported coding violations within the selected Python source files of the UniNotes project.*
+
+#### Python Validation Summary
+
+| Validation Criteria | Result |
+|---|---|
+| Validation Tool | Flake8 |
+| Flake8 Version | 7.5.0 |
+| Python Version | 3.13 |
+| PEP8 Validation Tool | pycodestyle |
+| Static Code Analysis Tool | Pyflakes |
+| Validation Scope | Python source files, excluding specified directories |
+| Total Reported Violations | 0 |
+| Coding Corrections Required | None identified |
+| Overall Validation Status | Passed |
+
+#### Python Validation Evaluation
+
+Carrying out Python validation allowed me to assess the quality, consistency and maintainability of the Python source code developed for UniNotes.
+
+The validation process returned zero reported violations, providing evidence that the Python files included within the validation process followed the coding conventions enforced by the active Flake8 configuration.
+
+One of the main advantages of using Flake8 was the ability to validate multiple Python files through a single terminal command.
+
+This was particularly useful for UniNotes because the project contains multiple Django applications, with Python files responsible for different areas of functionality, including models, views, forms, URL configurations and automated tests.
+
+I also developed a better understanding of the importance of excluding third-party dependencies and automatically generated files when carrying out code validation.
+
+This allowed me to focus the validation process on the Python source code relevant to the development of the application.
+
+However, it is important to recognise that passing Flake8 validation does not necessarily mean that the Python code is completely free from logical errors, security vulnerabilities or functional problems.
+
+Flake8 performs static code analysis rather than executing the application to determine whether individual features function correctly.
+
+Therefore, Python validation serves a different purpose from the automated Django tests documented earlier within this testing section.
+
+The automated Django tests were used to assess application functionality and expected behaviour, whereas Flake8 was used to assess coding conventions and identify selected potential programming issues.
+
+Using both testing approaches provided a more comprehensive testing strategy by considering both the functionality and the quality of the Python source code.
+
+In future projects, I would consider integrating Flake8 into a continuous integration workflow so that Python validation could be performed automatically whenever new changes are committed to the GitHub repository.
+
+This would help identify coding violations earlier in the development process and support the long-term maintainability of the application.
+
+Overall, Python validation was successful, with zero reported violations and no additional coding corrections identified as necessary.
