@@ -1,6 +1,9 @@
-// controls the responsive navigation menu on tablet and mobile screens.
+/*jslint browser*/
+/*global document, window*/
 
-document.addEventListener("DOMContentLoaded", () => {
+// Controls the responsive navigation menu on tablet and mobile screens.
+
+document.addEventListener("DOMContentLoaded", function () {
     const toggle = document.querySelector(".nav-toggle");
     const menu = document.querySelector("#main-nav-links");
 
@@ -8,42 +11,52 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
-    const closeMenu = () => {
+    function closeMenu() {
         toggle.setAttribute("aria-expanded", "false");
         toggle.setAttribute("aria-label", "Open navigation menu");
         menu.classList.remove("is-open");
-    };
+    }
 
-    toggle.addEventListener("click", () => {
+    toggle.addEventListener("click", function () {
         const isOpen = toggle.getAttribute("aria-expanded") === "true";
+
         toggle.setAttribute("aria-expanded", String(!isOpen));
         toggle.setAttribute(
             "aria-label",
-            isOpen ? "Open navigation menu" : "Close navigation menu"
+            isOpen
+            ? "Open navigation menu"
+            : "Close navigation menu"
         );
+
         menu.classList.toggle("is-open", !isOpen);
     });
 
-    menu.addEventListener("click", (event) => {
-        if (event.target.closest("a") || event.target.closest(".link-button")) {
+    menu.addEventListener("click", function (event) {
+        if (
+            event.target.closest("a") ||
+            event.target.closest(".link-button")
+        ) {
             closeMenu();
         }
     });
 
-    document.addEventListener("click", (event) => {
-        if (!event.target.closest(".nav") && menu.classList.contains("is-open")) {
+    document.addEventListener("click", function (event) {
+        if (
+            !event.target.closest(".nav") &&
+            menu.classList.contains("is-open")
+        ) {
             closeMenu();
         }
     });
 
-    document.addEventListener("keydown", (event) => {
+    document.addEventListener("keydown", function (event) {
         if (event.key === "Escape") {
             closeMenu();
             toggle.focus();
         }
     });
 
-    window.addEventListener("resize", () => {
+    window.addEventListener("resize", function () {
         if (window.innerWidth > 860) {
             closeMenu();
         }
