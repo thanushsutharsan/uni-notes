@@ -31,6 +31,7 @@
 - [JavaScript Validation](#javascript-validation)
 - [PEP8 Validation](#python-pep8-validation)
 - [Resposniveness Testing](#responsive-design-testing)
+- [Browser Compatability Testing](#browser-compatibility-testing)
 ---
 
 ### Testing Strategy
@@ -1776,3 +1777,113 @@ Physical device testing could provide additional evidence relating to touch inte
 In future projects, I would consider introducing automated responsive testing using browser automation tools such as Playwright. This would allow responsive layouts to be assessed across multiple viewport dimensions more efficiently and consistently.
 
 Overall, responsive design testing was successful. The identified navigation issue was corrected, subsequent responsive testing passed, and no further responsive layout issues were identified within the scope of the testing performed.
+
+
+## Browser Compatibility Testing
+
+### Purpose of Browser Compatibility Testing
+
+I carried out browser compatibility testing to ensure that UniNotes provided a consistent and functional user experience across different web browsers.
+
+Different web browsers use different rendering engines, which can result in variations in how HTML, CSS and JavaScript are interpreted and displayed.
+
+As UniNotes is a web-based educational e-commerce platform, it was important to ensure that users could access the application without being restricted to a particular browser.
+
+### Browsers Tested
+
+I selected Google Chrome, Safari and Mozilla Firefox because these browsers were available within my development environment.
+
+These browsers also use three different browser rendering engines, providing a broader range of compatibility testing.
+
+| Browser | Rendering Engine | Operating System |
+|---|---|---|
+| Google Chrome | Blink | macOS |
+| Safari | WebKit | macOS |
+| Mozilla Firefox | Gecko | macOS |
+
+Testing across these three rendering engines allowed me to assess whether the application behaved consistently across different browser technologies.
+
+### Testing Methodology
+
+I manually accessed UniNotes using each of the three browsers and assessed the application's appearance, layout and functionality.
+
+During browser compatibility testing, I focused on the following areas:
+
+- Page layout and visual consistency.
+- Navigation bar functionality.
+- Responsive navigation menu.
+- CSS styling and positioning.
+- Image rendering.
+- Text readability.
+- Form layouts and usability.
+- Button functionality.
+- JavaScript interactions.
+- General application functionality.
+
+The expected outcome was that UniNotes would display and function consistently across all three browsers without significant browser-specific issues.
+
+### Browser Compatibility Testing Results
+
+| Test ID | Browser | Expected Result | Actual Result | Status |
+|---|---|---|---|---|
+| BC01 | Google Chrome | Application displays and functions correctly | Application displayed and functioned as expected | Pass |
+| BC02 | Safari | Application displays and functions correctly | Application displayed and functioned as expected | Pass |
+| BC03 | Mozilla Firefox | Application displays and functions correctly | Application displayed and functioned as expected | Pass |
+
+No browser-specific compatibility issues were identified during the testing performed.
+
+### Browser Compatibility Screenshot Evidence
+
+#### Google Chrome
+
+![UniNotes browser compatibility testing using Google Chrome](../static/images/testing/browser-testing/chrome-browser-testing.png)
+
+*Figure: UniNotes displaying correctly within Google Chrome.*
+
+#### Safari
+
+![UniNotes browser compatibility testing using Safari](../static/images/testing/browser-testing/safari-browser-testing.png)
+
+*Figure: UniNotes displaying correctly within Safari.*
+
+#### Mozilla Firefox
+
+![UniNotes browser compatibility testing using Mozilla Firefox](../static/images/testing/browser-testing/firefox-browser-testing.png)
+
+*Figure: UniNotes displaying correctly within Mozilla Firefox.*
+
+### Browser Compatibility Testing Summary
+
+| Testing Criteria | Result |
+|---|---|
+| Testing Method | Manual Browser Compatibility Testing |
+| Operating System | macOS |
+| Browsers Tested | 3 |
+| Browser Rendering Engines Tested | 3 |
+| Tests Passed | 3 |
+| Tests Failed | 0 |
+| Browser-Specific Issues Identified | 0 |
+| Corrections Required | None identified |
+| Overall Testing Status | Passed |
+
+### Browser Compatibility Testing Evaluation
+
+Browser compatibility testing allowed me to assess whether UniNotes provided a consistent user experience across different web browsers.
+
+Testing Google Chrome, Safari and Mozilla Firefox was particularly valuable because each browser uses a different rendering engine.
+
+The successful testing outcomes provided evidence that the HTML, CSS and JavaScript used within UniNotes were compatible with the three browsers tested.
+
+No browser-specific issues were identified during the testing process, and therefore no additional browser compatibility corrections were required.
+
+However, one limitation of this testing approach was that testing was restricted to the browsers and operating system available within my development environment.
+
+Microsoft Edge and browsers running on Windows, Linux, Android and iOS were not included within this testing process.
+
+Consequently, although the application passed the browser compatibility tests performed, these results do not guarantee compatibility with every browser version, operating system or physical device.
+
+In future projects, I would consider using automated browser testing tools such as Playwright or Selenium to perform compatibility testing across a wider range of browsers and environments.
+
+This would improve testing coverage, reduce repetitive manual testing and help identify browser-specific issues earlier in the development process.
+
+Overall, browser compatibility testing was successful, with all three tested browsers passing and no compatibility issues identified within the scope of the testing performed.
