@@ -2092,3 +2092,102 @@ application is redeployed.
 The new download view serves available attachments after checking
 ownership. Persistent file storage is still needed to retain uploaded
 attachments across restarts and redeployments.
+
+
+### Navigation Bar Overlapping at Smaller Screen Widths
+
+#### Bug Identified
+
+During responsive design testing, I identified an issue where the navigation bar elements began to overlap as the viewport width was reduced.
+
+Although UniNotes already included a responsive mobile navigation menu, the original breakpoint of 860px meant that the desktop navigation remained visible when there was insufficient horizontal space to accommodate all navigation options.
+
+This negatively affected the visual presentation, readability and usability of the navigation bar.
+
+#### Before Correction
+
+![Navigation bar overlapping before correction](../static/images/in-dep-bugs/nav-bar-bug.png)
+
+*Figure: Navigation bar elements overlapping at a reduced viewport width before the CSS correction.*
+
+#### Cause of the Issue
+
+After reviewing the CSS responsible for the navigation bar, I identified three potential contributing factors:
+
+- The responsive navigation breakpoint was set to 860px.
+- The navigation links used `flex-wrap: wrap`, allowing elements to wrap when horizontal space became limited.
+- The logo used absolute positioning, meaning that it did not reserve space within the normal flexbox layout.
+
+The original navigation styling was:
+
+```css
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+```
+
+The original responsive navigation breakpoint was:
+
+```css
+@media (max-width: 860px) {
+```
+
+#### Bug Fix
+
+To address this issue, I identified the following CSS modifications.
+
+The navigation links were updated to prevent unnecessary wrapping:
+
+```css
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+```
+
+The navigation-specific responsive breakpoint was increased from 860px to 1200px:
+
+```css
+@media (max-width: 1200px) {
+```
+
+Increasing the breakpoint allows the hamburger menu to appear earlier, before the desktop navigation has insufficient horizontal space.
+
+The navigation-specific media query was also separated from the remaining responsive layout rules, allowing other components, such as subject cards, note cards, forms and hero sections, to retain their original 860px breakpoint.
+
+This approach was selected to minimise unnecessary changes to other areas of the application and reduce the risk of introducing additional responsive layout issues.
+
+#### After Correction
+
+![Navigation bar following responsive CSS correction](../static/images/in-dep-bugs/nav-bar-bug%20fixed.png)
+
+*Figure: Navigation bar following the responsive breakpoint and CSS modifications.*
+
+#### Retesting
+
+Following the correction, the navigation bar should be retested across multiple viewport widths to confirm that:
+
+- Navigation elements no longer overlap.
+- The hamburger menu appears at the revised breakpoint.
+- The mobile navigation menu opens and closes correctly.
+- Navigation links remain readable and accessible.
+- Other responsive application layouts remain unaffected.
+
+**Status:** Awaiting confirmation of successful retesting.
+
+#### Lessons Learned
+
+This issue improved my understanding of CSS Flexbox, absolute positioning and responsive media queries.
+
+It also demonstrated the importance of testing intermediate viewport widths rather than relying exclusively on standard desktop, tablet and mobile dimensions.
+
+In future projects, I would determine responsive breakpoints based on the space required by the content rather than relying solely on conventional device dimensions.
+
+This would help identify potential layout issues earlier in the development process and improve the overall responsiveness of the application.
+
