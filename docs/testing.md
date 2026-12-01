@@ -32,6 +32,7 @@
 - [PEP8 Validation](#python-pep8-validation)
 - [Resposniveness Testing](#responsive-design-testing)
 - [Browser Compatability Testing](#browser-compatibility-testing)
+- [Accessibility Testing](#accessibility-testing)
 ---
 
 ### Testing Strategy
