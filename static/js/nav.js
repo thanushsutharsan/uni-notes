@@ -57,7 +57,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     window.addEventListener("resize", function () {
-        if (window.innerWidth > 860) {
+        if (window.innerWidth > 1200) {
             closeMenu();
         }
     });
