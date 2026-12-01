@@ -22,6 +22,7 @@
   - [Useful Deployment Commands](#useful-deployment-commands)
   - [Authentication Error](#jump-authentication-error)
   - [Attachment Error](#revision-attachment-returned-a-404-on-heroku)
+  - [Nav-bar Error](#navigation-bar-overlapping-at-smaller-screen-widths)
 
 ---
 
@@ -2094,9 +2095,9 @@ ownership. Persistent file storage is still needed to retain uploaded
 attachments across restarts and redeployments.
 
 
-### Navigation Bar Overlapping at Smaller Screen Widths
+## Navigation Bar Overlapping at Smaller Screen Widths
 
-#### Bug Identified
+### Bug Identified
 
 During responsive design testing, I identified an issue where the navigation bar elements began to overlap as the viewport width was reduced.
 
@@ -2104,13 +2105,13 @@ Although UniNotes already included a responsive mobile navigation menu, the orig
 
 This negatively affected the visual presentation, readability and usability of the navigation bar.
 
-#### Before Correction
+### Before Correction
 
 ![Navigation bar overlapping before correction](../static/images/in-dep-bugs/nav-bar-bug.png)
 
 *Figure: Navigation bar elements overlapping at a reduced viewport width before the CSS correction.*
 
-#### Cause of the Issue
+### Cause of the Issue
 
 After reviewing the CSS responsible for the navigation bar, I identified three potential contributing factors:
 
@@ -2135,7 +2136,7 @@ The original responsive navigation breakpoint was:
 @media (max-width: 860px) {
 ```
 
-#### Bug Fix
+### Bug Fix
 
 To address this issue, I identified the following CSS modifications.
 
@@ -2163,13 +2164,13 @@ The navigation-specific media query was also separated from the remaining respon
 
 This approach was selected to minimise unnecessary changes to other areas of the application and reduce the risk of introducing additional responsive layout issues.
 
-#### After Correction
+### After Correction
 
 ![Navigation bar following responsive CSS correction](../static/images/in-dep-bugs/nav-bar-bug%20fixed.png)
 
 *Figure: Navigation bar following the responsive breakpoint and CSS modifications.*
 
-#### Retesting
+### Retesting
 
 Following the correction, the navigation bar should be retested across multiple viewport widths to confirm that:
 
@@ -2181,7 +2182,7 @@ Following the correction, the navigation bar should be retested across multiple 
 
 **Status:** Awaiting confirmation of successful retesting.
 
-#### Lessons Learned
+### Lessons Learned
 
 This issue improved my understanding of CSS Flexbox, absolute positioning and responsive media queries.
 
