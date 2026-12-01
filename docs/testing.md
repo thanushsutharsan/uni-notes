@@ -30,6 +30,7 @@
   - [CSS Validation Results](#css-validation-results)
 - [JavaScript Validation](#javascript-validation)
 - [PEP8 Validation](#python-pep8-validation)
+- [Resposniveness Testing](#responsive-design-testing)
 ---
 
 ### Testing Strategy
@@ -1661,3 +1662,117 @@ In future projects, I would consider integrating Flake8 into a continuous integr
 This would help identify coding violations earlier in the development process and support the long-term maintainability of the application.
 
 Overall, Python validation was successful, with zero reported violations and no additional coding corrections identified as necessary.
+
+
+## Responsive Design Testing
+
+### Purpose of Responsive Design Testing
+
+I carried out responsive design testing to ensure that UniNotes provided a consistent, accessible and user-friendly experience across different screen sizes.
+
+As UniNotes is an educational e-commerce platform, users may access the application using mobile phones, tablets, laptops and desktop computers.
+
+It was therefore important to ensure that the application adapted to different viewport dimensions without negatively affecting its functionality, readability, visual presentation or usability.
+
+### Testing Methodology
+
+I used Google Chrome Developer Tools to simulate different viewport dimensions and assess the responsive behaviour of the application.
+
+I also manually increased and decreased the viewport width to identify potential layout issues occurring between standard device dimensions.
+
+During responsive design testing, I focused on the following areas:
+
+- Navigation bar layout and functionality.
+- Responsive mobile navigation.
+- Text readability and content alignment.
+- Image scaling and positioning.
+- Subject and note card layouts.
+- Button positioning and usability.
+- Form layouts.
+- Horizontal scrolling and content overflow.
+- Overall visual consistency.
+
+### Responsive Design Implementation
+
+UniNotes uses several CSS techniques to support responsive design, including:
+
+- **CSS Flexbox:** Used to organise and align navigation elements, buttons and other interface components.
+- **CSS Grid:** Used to create responsive subject cards, note cards and page layouts.
+- **CSS Media Queries:** Used to adjust application layouts according to the available viewport width.
+- **Flexible Containers:** Used to prevent content from exceeding the available screen space.
+- **Responsive Images:** Used to ensure images scale appropriately within their containers.
+- **CSS Clamp Function:** Used to dynamically adjust typography and selected image dimensions.
+- **Responsive Navigation:** Used to provide a collapsible navigation menu at smaller viewport widths.
+
+These techniques allow UniNotes to adapt its interface according to the available screen space rather than relying entirely on fixed dimensions.
+
+### Responsive Testing Results
+
+| Test ID | Component | Expected Result | Actual Result | Status |
+|---|---|---|---|---|
+| RD01 | General page layout | Page layouts adapt to different screen sizes | Layouts adapted as expected | Pass |
+| RD02 | Text and content | Text remains readable and appropriately aligned | Content displayed correctly | Pass |
+| RD03 | Images | Images scale appropriately within their containers | Images displayed correctly | Pass |
+| RD04 | Subject cards | Subject cards adapt to the available screen space | Subject card layouts adjusted correctly | Pass |
+| RD05 | Note cards | Note cards adapt to different viewport widths | Note card layouts adjusted correctly | Pass |
+| RD06 | Forms | Forms remain usable at smaller viewport widths | Forms displayed correctly | Pass |
+| RD07 | Buttons | Buttons remain visible and usable | Buttons displayed correctly | Pass |
+| RD08 | Horizontal scrolling | No unintended horizontal page scrolling | No unintended horizontal scrolling identified | Pass |
+| RD09 | Navigation bar | Navigation elements remain separated and readable | Navigation elements initially overlapped | Fail - Corrected |
+| RD10 | Responsive navigation retesting | Navigation adapts without overlapping | Navigation displayed correctly following correction | Pass |
+
+### Responsive Design Issue Identified
+
+During the initial responsive design testing, I identified an issue where the navigation bar elements began to overlap when the viewport width was gradually reduced.
+
+Although the remaining application layouts adapted as expected, the navigation issue negatively affected the visual presentation and usability of the application at certain intermediate viewport widths.
+
+Following the identification of this issue, I reviewed the CSS responsible for the navigation layout and made adjustments to the responsive navigation styling.
+
+The application was subsequently retested to confirm that the navigation issue had been resolved.
+
+The full technical investigation, original CSS, revised CSS, explanation of the correction and before-and-after screenshot evidence are documented separately within the Bugs and Fixes section.
+
+**See:** [Navigation Bar Overlapping at Smaller Screen Widths](bug-fixes.md#navigation-bar-overlapping-at-smaller-screen-widths)
+
+### Responsive Design Retesting
+
+Following the correction of the navigation bar issue, I repeated the responsive design testing to assess whether the application adapted correctly when the viewport width was increased or decreased.
+
+The navigation bar displayed correctly following the correction, and the previously identified overlapping issue was resolved.
+
+No further responsive layout issues were identified during the subsequent testing.
+
+The navigation correction also retained the responsive behaviour of the remaining application components.
+
+### Responsive Testing Summary
+
+| Testing Criteria | Result |
+|---|---|
+| Testing Tool | Google Chrome Developer Tools |
+| Testing Type | Manual Responsive Design Testing |
+| Initial Responsive Issues Identified | 1 |
+| Responsive Issues Corrected | 1 |
+| Outstanding Responsive Issues Identified | 0 |
+| Retesting Outcome | Passed |
+| Overall Responsive Testing Status | Passed |
+
+### Responsive Design Evaluation
+
+Responsive design testing was an important part of the UniNotes development process because it allowed me to assess the adaptability and usability of the application across different viewport dimensions.
+
+Although the majority of the application displayed correctly during the initial testing, the navigation bar issue demonstrated the importance of testing intermediate screen widths rather than relying exclusively on predefined mobile, tablet and desktop dimensions.
+
+Identifying and correcting this issue improved my understanding of CSS Flexbox, absolute positioning, responsive media queries and the importance of selecting appropriate responsive breakpoints.
+
+The testing process also demonstrated the importance of regression testing following changes to application styling.
+
+By repeating the responsive testing after correcting the navigation issue, I was able to assess whether the modification resolved the original problem without negatively affecting the remaining application layouts.
+
+One limitation of this testing approach is that Chrome Developer Tools simulates different viewport dimensions rather than reproducing every aspect of a physical device.
+
+Physical device testing could provide additional evidence relating to touch interactions, device-specific rendering and real-world usability.
+
+In future projects, I would consider introducing automated responsive testing using browser automation tools such as Playwright. This would allow responsive layouts to be assessed across multiple viewport dimensions more efficiently and consistently.
+
+Overall, responsive design testing was successful. The identified navigation issue was corrected, subsequent responsive testing passed, and no further responsive layout issues were identified within the scope of the testing performed.
