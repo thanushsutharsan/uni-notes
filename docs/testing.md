@@ -1887,3 +1887,110 @@ In future projects, I would consider using automated browser testing tools such 
 This would improve testing coverage, reduce repetitive manual testing and help identify browser-specific issues earlier in the development process.
 
 Overall, browser compatibility testing was successful, with all three tested browsers passing and no compatibility issues identified within the scope of the testing performed.
+
+
+## Accessibility Testing
+
+### Purpose of Accessibility Testing
+
+I carried out accessibility testing to assess whether UniNotes provided an accessible and inclusive user experience.
+
+As UniNotes is an educational platform, it is important that users with different accessibility requirements can navigate the application, access educational resources and interact with its features.
+
+The Web Content Accessibility Guidelines (WCAG) were used as a reference for considering accessibility throughout the development and testing process.
+
+Further information is available at:
+
+[Web Content Accessibility Guidelines (WCAG)](https://www.w3.org/WAI/standards-guidelines/wcag/)
+
+### Accessibility Implementation
+
+Several accessibility features were incorporated into UniNotes to improve usability.
+
+These include:
+
+- Semantic HTML elements.
+- Descriptive page headings.
+- Alternative text for relevant images.
+- Accessible form labels.
+- Visible keyboard focus indicators.
+- Keyboard-accessible navigation.
+- A skip-to-content link.
+- Accessible navigation buttons.
+- ARIA attributes for the mobile navigation menu.
+- Responsive layouts.
+- Readable typography.
+- Clear form validation messages.
+
+These features were intended to reduce accessibility barriers and improve the overall user experience.
+
+### Accessibility Testing Methodology
+
+I manually assessed the accessibility of UniNotes by reviewing the application's interface and interacting with its available components.
+
+The testing focused on whether users could navigate the application, understand its content and interact with its features without encountering significant accessibility barriers.
+
+### Accessibility Testing Results
+
+| Test ID | Accessibility Feature | Expected Result | Actual Result | Status |
+|---|---|---|---|---|
+| AC01 | Keyboard navigation | Interactive elements can be accessed using the keyboard | Navigation worked as expected | Pass |
+| AC02 | Focus indicators | Selected interactive elements display a visible focus indicator | Focus indicators displayed correctly | Pass |
+| AC03 | Skip-to-content link | Users can bypass the main navigation | Skip link functioned correctly | Pass |
+| AC04 | Alternative text | Relevant images contain appropriate alternative text | Alternative text was present | Pass |
+| AC05 | Form labels | Form fields have identifiable labels | Form labels displayed correctly | Pass |
+| AC06 | Heading structure | Headings follow a logical structure | Heading structure was appropriate | Pass |
+| AC07 | Text readability | Text remains clear and readable | Text displayed correctly | Pass |
+| AC08 | Colour contrast | Text remains distinguishable from its background | No issues identified during manual inspection | Pass |
+| AC09 | Mobile navigation | Navigation can be accessed and operated | Navigation functioned correctly | Pass |
+| AC10 | Form validation | Validation messages are clear and understandable | Validation messages displayed correctly | Pass |
+| AC11 | Responsive accessibility | Content remains accessible at different viewport widths | Content remained accessible | Pass |
+| AC12 | Buttons and links | Interactive elements are identifiable and usable | Buttons and links functioned correctly | Pass |
+
+### Accessibility Screenshot Evidence
+
+#### Keyboard Focus Indicator
+
+![Visible keyboard focus indicator](../static/images/testing/accessibility-testing/keyboard-testing-focus.png)
+*Figure: Visible focus indicator when navigating UniNotes using the keyboard.*
+
+#### Skip-to-Content Link
+
+![Accessible skip-to-content link](../static/images/testing/accessibility-testing/skip-link.png)
+
+*Figure: Skip-to-content link becoming visible during keyboard navigation.*
+
+
+
+
+### Accessibility Testing Summary
+
+| Testing Criteria | Result |
+|---|---|
+| Testing Method | Manual Accessibility Testing |
+| Accessibility Reference | WCAG |
+| Tests Conducted | 12 |
+| Tests Passed | 12 |
+| Tests Failed | 0 |
+| Accessibility Issues Identified | 0 |
+| Corrections Required | None identified |
+| Overall Testing Status | Passed |
+
+### Accessibility Testing Evaluation
+
+Accessibility testing allowed me to assess whether UniNotes incorporated accessibility features that supported a more inclusive user experience.
+
+The successful testing outcomes demonstrated that the accessibility features included within the scope of manual testing functioned as expected.
+
+Features such as keyboard navigation, visible focus indicators, semantic HTML, form labels and the skip-to-content link were particularly important because they help users navigate and interact with the application without relying entirely on a mouse.
+
+However, passing manual accessibility testing does not necessarily demonstrate full compliance with the Web Content Accessibility Guidelines.
+
+Manual inspection may not identify every accessibility issue, particularly those affecting users who rely on screen readers or other assistive technologies.
+
+
+Automated accessibility assessment using Google Lighthouse provides an additional method of identifying potential accessibility issues.
+
+The Lighthouse testing will be tested next.
+
+Overall, the manual accessibility testing performed was successful, with no outstanding accessibility issues identified within the scope of the tests conducted.
