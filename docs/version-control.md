@@ -7,6 +7,7 @@
 
 - [Version Control and Commit Conventions](#version-control-and-commit-conventions)
 - [Git Commit Evidence](#git-commit-evidence)
+  - [Test-Driven Development Commit Evidence](#test-driven-development-commit-evidence)
 - [Git Ignore Configuration](#git-ignore-configuration)
 - [Changes During Development](#changes-during-development)
 - [Version Control Evaluation](#version-control-evaluation)
@@ -88,6 +89,73 @@ a55d211 | 2026-10-22 |  docs: add security section to README.md file
 
 ### Git Commit History Evidence
 ![commit-log-evidence](../static/images/commit-log-evidence.png)
+
+
+### Test-Driven Development Commit Evidence
+
+During the development of Stripe Checkout API error handling, I used separate Git commits to demonstrate the sequence of the test-driven development process.
+
+Rather than implementing the correction and automated test within a single commit, I committed the failing test before introducing the exception handling functionality.
+
+This provided evidence that the expected behaviour was defined before the correction was implemented.
+
+#### RED Stage Commit
+
+The first commit introduced an automated test that simulated a Stripe API connection failure.
+
+The purpose of this commit was to establish the expected behaviour of the application when Stripe Checkout session creation was unsuccessful.
+
+At this stage, the automated test produced an error because the required exception handling functionality had not yet been implemented.
+
+#### GREEN Stage Commit
+
+The second commit introduced the exception handling functionality within the checkout view.
+
+Following the implementation, the previously unsuccessful automated test passed.
+
+Separating these changes into individual commits provided a clear record of the development process.
+
+#### TDD Commit History
+
+| Commit Hash | Date | Commit Message | Development Stage |
+|---|---|---|---|
+fa27c2a | 2026-12-04 |  chore: add tdd testing folder with screenshots
+937cce9 | 2026-12-04 | fix: handle Stripe checkout API errors with user feedback | Green
+974e5fa | 2026-12-04 | test: add failing test for Stripe checkout API error  handling | Red
+
+
+![Test-driven development commit history](../static/images/testing/tdd-testing/stripe-tdd-commits.png)
+
+*Figure: Git commit history demonstrating that the automated test was committed before the implementation of the Stripe exception handling functionality.*
+
+#### Justification for Separate Commits
+
+I used separate commits because combining the test and correction into a single commit would make it more difficult to demonstrate that a test-first development approach had been followed.
+
+The individual commits allowed the development history to show:
+
+- The original missing functionality.
+- The introduction of the automated test.
+- The implementation of the correction.
+- The relationship between the test and the resulting functionality.
+
+I used the `test:` prefix to identify changes relating to automated testing and the `fix:` prefix to identify corrections to existing application functionality.
+
+Following the successful implementation, I reviewed the code and executed the complete automated test suite before pushing the completed changes to GitHub.
+
+This avoided deploying the intentionally incomplete RED stage to the production environment.
+
+The full testing procedure is documented within the [Test-Driven Development](testing.md#test-driven-development-tdd) section.
+
+#### Version Control Evaluation
+
+Using separate Git commits for the test-driven development process improved the transparency of the development history.
+
+It demonstrated how an identified limitation was converted into a testable requirement before being addressed through changes to the application code.
+
+This approach also made it easier to identify the purpose of each individual change and understand the order in which the changes were implemented.
+
+In future projects, I would apply this approach more consistently when developing new functionality and correcting existing defects.
 
 
 ## Git Ignore Configuration

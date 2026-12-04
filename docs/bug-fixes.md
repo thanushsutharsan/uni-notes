@@ -23,6 +23,8 @@
   - [Authentication Error](#jump-authentication-error)
   - [Attachment Error](#revision-attachment-returned-a-404-on-heroku)
   - [Nav-bar Error](#navigation-bar-overlapping-at-smaller-screen-widths)
+ - [Lessons Learned](#lessons-learned)
+ - [Stripe Checkout API Error Handling](#stripe-checkout-api-error-handling)
 
 ---
 
@@ -2191,4 +2193,132 @@ It also demonstrated the importance of testing intermediate viewport widths rath
 In future projects, I would determine responsive breakpoints based on the space required by the content rather than relying solely on conventional device dimensions.
 
 This would help identify potential layout issues earlier in the development process and improve the overall responsiveness of the application.
+
+
+## Stripe Checkout API Error Handling
+
+### Issue Identified
+
+During the review of the Stripe API integration, I identified a limitation within the `create_checkout_session()` function.
+
+Although the payment verification functionality contained exception handling, the checkout session creation functionality did not contain equivalent defensive programming.
+
+If Stripe became unavailable or returned an API error during checkout session creation, the application could encounter an unhandled exception.
+
+This could result in an internal server error rather than providing the user with helpful feedback.
+
+### Cause of the Issue
+
+The original implementation called the Stripe Checkout session creation method directly without surrounding the request with a `try` and `except` statement.
+
+The affected functionality was located within:
+
+`checkout/views.py`
+
+The original implementation followed this structure:
+
+```python
+session = stripe.checkout.Session.create(
+    ...
+)
+
+return HttpResponseRedirect(session.url, status=303)
+```
+
+Although this implementation worked when Stripe responded successfully, it did not handle unsuccessful API requests during session creation.
+
+### Impact on the Application
+
+Stripe is an external service, meaning that UniNotes cannot guarantee that every API request will be successful.
+
+Potential issues include connection failures, temporary service interruptions and API-related errors.
+
+Without appropriate exception handling, these situations could negatively affect the checkout experience.
+
+This was particularly important because the checkout functionality is responsible for initiating purchases of educational resources.
+
+### Evidence of the Issue
+
+To reproduce the issue in a controlled environment, I created an automated test that simulated a Stripe API connection failure.
+
+![Stripe API error before correction](../static/images/testing/tdd-testing/stripe-tdd-red.png)
+
+*Figure: Automated test demonstrating the original unhandled Stripe API exception.*
+
+The initial automated test produced an error because the application did not handle the simulated Stripe connection failure.
+
+### Correction Implemented
+
+I introduced a `try` and `except` statement around the Stripe Checkout session creation request.
+
+The exception handling functionality was implemented using:
+
+```python
+except stripe.error.StripeError:
+    messages.error(
+        request,
+        "Unable to connect to Stripe. Please try again later.",
+    )
+    return redirect(note.get_absolute_url())
+```
+
+The `try` statement attempts to execute the Stripe API request.
+
+If a Stripe-related exception occurs, the `except` statement handles the exception and prevents it from propagating through the checkout view.
+
+Django's messaging framework is then used to generate a helpful error message.
+
+The user is redirected to the relevant study note page rather than receiving an unhandled server error.
+
+### Justification for the Correction
+
+I selected this approach because exception handling is an appropriate defensive programming technique when communicating with external APIs.
+
+I specifically used Stripe's `StripeError` exception class rather than catching every possible Python exception.
+
+This allows the application to handle Stripe-related failures without unnecessarily suppressing unrelated programming errors.
+
+I also retained the existing successful checkout response to minimise unnecessary modifications to the payment workflow.
+
+This correction was prioritised because payment-related errors could negatively affect user confidence and the reliability of the application.
+
+### Retesting
+
+Following the correction, I repeated the automated test that simulated the Stripe API connection failure.
+
+The test passed, confirming that the application redirected the user correctly, generated the expected error message and did not create an unsuccessful purchase record.
+
+![Stripe API error handling after correction](../static/images/testing/tdd-testing/stripe-tdd-green.png)
+
+*Figure: Successful automated test following the implementation of Stripe API exception handling.*
+
+I also executed the complete Django automated test suite to check whether the correction affected existing application functionality.
+
+All 16 automated tests passed.
+
+The complete test-driven development process and regression testing evidence are documented within the [Testing and Evidence](testing.md#test-driven-development-tdd) documentation.
+
+### Remaining Limitations
+
+Although the correction handles Stripe-related exceptions during session creation, it does not guarantee that every possible external payment failure has been tested.
+
+The automated test simulates a Stripe connection error rather than testing every possible API error response.
+
+Further automated and integration testing could provide additional coverage of other payment-related failure scenarios.
+
+However, I prioritised correcting the identified unhandled exception and preserving the existing successful payment workflow within the current development timeframe.
+
+### Lessons Learned
+
+This issue improved my understanding of the importance of defensive programming when integrating external services.
+
+Although an external API may function correctly during normal testing, unexpected failures must also be considered during development.
+
+The correction also demonstrated the importance of providing clear user feedback rather than exposing technical exceptions to the user.
+
+Applying a test-driven development approach allowed me to define the expected behaviour before implementing the correction and subsequently verify that the implementation satisfied the requirements.
+
+In future projects, I would consider external API failure scenarios earlier in development and incorporate automated tests for unsuccessful responses alongside successful API requests.
+
+**Status:** Resolved for the identified Stripe API error handling scenario.
 

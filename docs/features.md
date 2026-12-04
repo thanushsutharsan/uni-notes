@@ -2504,6 +2504,45 @@ An improvement would be to add error handling around `stripe.checkout.Session.cr
 
 This would allow the application to display a suitable message and return the user to the study resource page.
 
+
+#### Failed API Requests
+
+Failed API requests are an important consideration within defensive programming because external services cannot always be guaranteed to respond successfully.
+
+UniNotes implements exception handling during both Stripe Checkout session creation and payment verification.
+
+If a Stripe-related exception occurs during checkout session creation, the following exception handling functionality is executed:
+
+```python
+except stripe.error.StripeError:
+    messages.error(
+        request,
+        "Unable to connect to Stripe. Please try again later.",
+    )
+    return redirect(note.get_absolute_url())
+```
+
+This prevents the Stripe exception from propagating through the checkout view and potentially resulting in an internal server error.
+
+Instead, the application provides helpful feedback and redirects the user to the relevant study note page.
+
+The payment verification functionality also contains exception handling to manage unsuccessful Stripe Checkout session retrieval requests.
+
+This provides a more robust approach to external API integration because unsuccessful requests are considered alongside successful responses.
+
+The checkout session creation exception handling functionality was developed using a test-driven development approach.
+
+An automated test was created to simulate a Stripe API connection failure before the correction was implemented.
+
+Following the implementation, the test was repeated successfully.
+
+Regression testing was also conducted to ensure that the correction did not negatively affect existing tested application functionality.
+
+The full development and testing process is documented within the [Test-Driven Development](testing.md#test-driven-development-tdd) section.
+
+Further information regarding the original issue and correction is available within [Stripe Checkout API Error Handling](bug-fixes.md#stripe-checkout-api-error-handling).
+
+
 ##### Failed Stripe API Request Screenshot
 
 ![Failed Stripe API request](../static/images/testing/api-testing/api-error-response.png)
@@ -2654,7 +2693,7 @@ Using Python mocking also allowed me to test selected API behaviours without pro
 
 However, the integration has some limitations.
 
-The current checkout session creation view does not handle every possible Stripe API error.
+The checkout session creation and payment verification views now contain exception handling for Stripe-related errors. However, additional automated and integration testing could provide broader coverage of external API failure scenarios.
 
 The payment verification process also depends on users returning to the success page.
 

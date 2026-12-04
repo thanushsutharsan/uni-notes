@@ -7,7 +7,14 @@
 - [Testing Strategy](#testing-strategy)
   - [Automated Testing](#automated-testing)
   - [Manual Testing](#manual-testing)
-  - [Test-Driven Development (TDD)](#test-driven-development-tdd)
+    - [Test-Driven Development (TDD)](#test-driven-development-tdd)
+    - [Identification of the Stripe Checkout Limitation](#identification-of-the-stripe-checkout-limitation)
+    - [RED Stage](#red-stage---writing-the-failing-test)
+    - [GREEN Stage](#green-stage---implementing-the-correction)
+    - [REFACTOR Stage](#refactor-stage---code-quality-review)
+    - [Regression Testing](#regression-testing)
+    - [TDD Version Control Evidence](#tdd-version-control-evidence)
+    - [Test-Driven Development Evaluation](#test-driven-development-evaluation)
 - [Automated Django Tests](#jump-automated-django-tests)
   - [Automated Testing Overview](#automated-testing-overview)
   - [Django Test Environment](#django-test-environment)
@@ -104,31 +111,233 @@ Unlike automated tests, manual testing allows me to observe the application from
 
 The detailed manual testing results are documented separately in the Manual Testing section.
 
+
 #### Test-Driven Development (TDD)
 
-Test-driven development is an approach where automated tests are written before the functionality they are intended to test.
+Test-Driven Development is a software development approach where automated tests are written before implementing the functionality they are intended to assess.
 
-The process normally follows three stages:
+The process consists of three main stages:
 
-1. **Red:** Write a test that fails because the required functionality has not yet been implemented.
-2. **Green:** Write the code required to make the test pass.
-3. **Refactor:** Improve the code while keeping the tests passing.
+1. **Red:** Write an automated test that fails because the required functionality has not yet been implemented.
+2. **Green:** Implement the functionality required to make the test pass.
+3. **Refactor:** Review and improve the implementation whilst ensuring that the tests continue to pass.
 
-This approach can help developers identify expected behaviour before writing the implementation.
+Although I did not consistently follow a strict test-first approach throughout the initial development of UniNotes, I applied a structured TDD approach when improving the defensive programming of the Stripe Checkout integration.
 
-Although UniNotes contains automated tests, I did not consistently follow a strict test-first approach throughout the project.
+This allowed me to define the expected behaviour before implementing the correction.
 
-I therefore cannot claim that all functionality was developed using TDD.
+##### Identification of the Stripe Checkout Limitation
 
-Instead, the automated tests were used to check important application functionality and identify problems during development.
+During the review of the Stripe API integration, I identified that the `create_checkout_session()` function did not contain exception handling around the Stripe Checkout session creation request.
 
-For example, automated testing identified issues with the Stripe redirect response and the static file storage configuration.
+If Stripe became unavailable or returned an API error, the exception could result in an internal server error instead of providing the user with helpful feedback.
 
-These problems required investigation and changes to the code.
+I decided to address this limitation using a test-driven development approach.
 
-This demonstrated the value of automated testing, even when a project has not followed a complete test-driven development process.
+The expected behaviour was that:
 
-In future projects, I would like to apply TDD more consistently.
+- Stripe API errors should be handled gracefully.
+- The user should receive a helpful error message.
+- The user should be redirected to the relevant study note page.
+- An unsuccessful checkout session should not create a purchase record.
+
+##### RED Stage - Writing the Failing Test
+
+Before modifying the checkout view, I created a new automated test within:
+
+`checkout/tests.py`
+
+The test was added to the existing `CheckoutTests` class.
+
+The following test was implemented:
+
+```python
+@override_settings(STRIPE_SECRET_KEY="sk_test_example")
+@patch("checkout.views.stripe.checkout.Session.create")
+def test_checkout_handles_stripe_api_error(self, mock_create):
+    mock_create.side_effect = stripe.error.APIConnectionError(
+        "Stripe connection failed."
+    )
+
+    response = self.client.post(
+        reverse("checkout:buy", args=[self.note.pk])
+    )
+
+    self.assertRedirects(
+        response,
+        self.note.get_absolute_url(),
+    )
+
+    feedback = [
+        str(message)
+        for message in get_messages(response.wsgi_request)
+    ]
+
+    self.assertIn(
+        "Unable to connect to Stripe. Please try again later.",
+        feedback,
+    )
+
+    self.assertFalse(
+        Purchase.objects.filter(
+            user=self.user,
+            note=self.note,
+        ).exists()
+    )
+```
+
+I used Python's mocking functionality to simulate a Stripe API connection failure without communicating with the external Stripe API.
+
+The `side_effect` attribute was used to raise a Stripe exception when the checkout session creation method was called.
+
+This allowed me to reproduce the failure in a controlled testing environment without processing a real payment.
+
+I executed the test using:
+
+```bash
+python3 manage.py test checkout.tests.CheckoutTests.test_checkout_handles_stripe_api_error
+```
+
+The initial test produced an error because the checkout view did not handle the Stripe exception.
+
+This was the expected outcome of the RED stage.
+
+![Stripe TDD RED stage](../static/images/testing/tdd-testing/stripe-tdd-red.png)
+
+*Figure: Initial automated test demonstrating the unhandled Stripe API connection error.*
+
+I committed the failing test separately before implementing the correction.
+
+This provided version control evidence that the test was written before the functionality required to make it pass.
+
+##### GREEN Stage - Implementing the Correction
+
+Following the unsuccessful test, I modified the `create_checkout_session()` function within:
+
+`checkout/views.py`
+
+I introduced a `try` and `except` statement around the Stripe Checkout session creation request.
+
+The `try` statement attempts to create the Stripe Checkout session, whilst the `except` statement handles exceptions belonging to Stripe's `StripeError` exception class.
+
+The exception handling implementation provides the user with the following message:
+
+```python
+except stripe.error.StripeError:
+    messages.error(
+        request,
+        "Unable to connect to Stripe. Please try again later.",
+    )
+    return redirect(note.get_absolute_url())
+```
+
+Rather than allowing the exception to propagate and potentially generate an internal server error, the application redirects the user to the relevant study note page.
+
+The user is also provided with feedback explaining that the checkout process could not be completed.
+
+Following the implementation, I executed the same automated test again.
+
+The test passed, demonstrating that the application handled the simulated Stripe API failure according to the expected behaviour defined during the RED stage.
+
+![Stripe TDD GREEN stage](../static/images/testing/tdd-testing/stripe-tdd-green.png)
+
+*Figure: Successful automated test following the implementation of Stripe exception handling.*
+
+I committed the correction separately from the original failing test.
+
+##### REFACTOR Stage - Code Quality Review
+
+Following the successful GREEN stage, I reviewed the implementation to assess its readability, maintainability and consistency with the existing codebase.
+
+I considered:
+
+- Python naming conventions.
+- Code indentation and formatting.
+- Unnecessary duplication.
+- Exception handling.
+- Consistency with Django's existing messaging functionality.
+- Consistency with the existing checkout process.
+
+I also reviewed the use of Stripe's exception classes to ensure that the application handled Stripe-related errors without unnecessarily suppressing unrelated programming errors.
+
+The implementation was kept relatively simple because the required behaviour could be achieved without introducing additional functions or unnecessary dependencies.
+
+I used Flake8 to assess the Python code:
+
+```bash
+python3 -m flake8 checkout/views.py checkout/tests.py
+```
+
+No additional refactoring was considered necessary because the implementation was readable and followed the existing structure of the checkout view.
+
+##### Regression Testing
+
+Following the implementation of Stripe exception handling, I executed the complete Django automated test suite using:
+
+```bash
+python3 manage.py test
+```
+
+The purpose of regression testing was to ensure that the correction did not negatively affect existing application functionality.
+
+This was particularly important because the modification was made within the checkout view, which is responsible for initiating payments.
+
+| Testing Area | Result |
+|---|---|
+| Existing automated tests | 15 passed |
+| New Stripe error handling test | 1 passed |
+| Total automated tests | 16 |
+| Failed tests | 0 |
+| Errors | 0 |
+| Overall result | PASS |
+
+![Stripe TDD regression testing](../static/images/testing/tdd-testing/stripe-tdd-regression.png)
+
+*Figure: Successful execution of the complete Django automated test suite following the implementation of Stripe exception handling.*
+
+The successful regression testing demonstrated that the new exception handling functionality worked without negatively affecting the existing functionality covered by the automated test suite.
+
+##### TDD Version Control Evidence
+
+To demonstrate that the automated test was written before the correction was implemented, I created separate Git commits for the RED and GREEN stages.
+
+| Stage | Commit Purpose | Outcome |
+|---|---|---|
+| RED | Introduced an automated test for Stripe API error handling | Expected failure |
+| GREEN | Implemented Stripe exception handling and user feedback | Test passed |
+| REFACTOR | Reviewed code quality and executed regression testing | Existing and new tests passed |
+
+![Stripe TDD Git commit evidence](../static/images/testing/tdd-testing/stripe-tdd-commits.png)
+
+*Figure: Git commit history demonstrating the sequence of test-driven development.*
+
+Further information regarding the individual commits is available within the [Version Control and Development](version-control.md#test-driven-development-commit-evidence) documentation.
+
+The original issue and technical correction are documented within [Stripe Checkout API Error Handling](bug-fixes.md#stripe-checkout-api-error-handling).
+
+##### Test-Driven Development Evaluation
+
+Applying test-driven development to the Stripe Checkout error handling functionality allowed me to define the expected behaviour before modifying the existing application code.
+
+This was beneficial because the automated test provided a clear requirement that the correction needed to satisfy.
+
+Using Python mocking also allowed me to simulate an external API failure without relying on Stripe becoming unavailable or processing a real payment.
+
+The RED stage demonstrated that the required defensive functionality was missing.
+
+The GREEN stage demonstrated that the implementation satisfied the expected behaviour.
+
+The subsequent code review and regression testing helped establish that the correction remained consistent with the existing application and did not introduce regressions within the tested functionality.
+
+One limitation of this approach is that the automated test simulates a Stripe API failure rather than reproducing every possible error that could occur when communicating with the real Stripe API.
+
+Additional tests could be introduced to cover other scenarios, including invalid payment session information, authentication failures and unsuccessful session retrieval requests.
+
+Although I did not apply a strict test-first approach to every feature during the initial development of UniNotes, this improvement demonstrates a complete test-first development cycle supported by automated testing and separate Git commits.
+
+In future projects, I would apply this approach earlier in the development lifecycle and use it more consistently when implementing new functionality.
+
+Overall, applying TDD improved my understanding of automated testing, defensive programming, external API error handling and regression testing.
 
 ---
 
@@ -157,8 +366,8 @@ The tests are organised into the following classes:
 | `RevisionNoteFormTests` | notes | 1 |
 | `AuthenticationAndAccessTests` | notes | 5 |
 | `RevisionCrudTests` | notes | 5 |
-| `CheckoutTests` | checkout | 2 |
-| **Total** | | **15** |
+| `CheckoutTests` | checkout | 3 |
+| **Total** | | **16** |
 
 Organising tests into separate classes helped me keep related functionality together.
 
@@ -564,6 +773,31 @@ self.assertTrue(
 This tests the purchase creation process using mocked Stripe information.
 
 It does not represent a real Stripe transaction.
+
+
+##### Stripe Checkout API Error Handling Test
+
+The third checkout test is:
+
+```text
+test_checkout_handles_stripe_api_error
+```
+
+This test assesses whether the application handles an unsuccessful Stripe Checkout session creation request gracefully.
+
+Python's mocking functionality is used to simulate a Stripe API connection error.
+
+The test verifies that:
+
+- The user is redirected to the relevant study note page.
+- A helpful error message is generated.
+- An unsuccessful checkout request does not create a purchase record.
+
+The test was developed using a test-driven development approach, where the failing test was created and committed before the exception handling functionality was implemented.
+
+**Result:** PASS
+
+Further details and supporting evidence are available within the [Test-Driven Development](#test-driven-development-tdd) section.
 
 #### Previously Identified Automated Test Problems
 
@@ -2369,6 +2603,7 @@ Throughout development and testing, several issues were identified and corrected
 | Navigation bar elements overlapping at smaller viewport widths | Adjusted responsive navigation styling and breakpoints | Resolved |
 | JavaScript validation warnings | Refactored JavaScript and corrected formatting issues | Resolved |
 | Insufficient image compression | Compressed all application images and repeated Lighthouse testing | Improved - further optimisation possible |
+| Unhandled Stripe Checkout API exceptions | Implemented Stripe exception handling and user feedback using test-driven development | Resolved for the tested failure scenario |
 
 These issues were prioritised because they directly affected application usability, code quality or performance.
 
