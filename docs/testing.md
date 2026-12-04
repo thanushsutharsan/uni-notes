@@ -34,6 +34,20 @@
 - [Browser Compatability Testing](#browser-compatibility-testing)
 - [Accessibility Testing](#accessibility-testing)
 - [Lighthouse Testing](#lighthouse-testing)
+- [Known Issues and Limitations](#known-issues-and-limitations)
+  - [Overview of Known Issues and Limitations](#overview-of-known-issues-and-limitations)
+  - [Known Issues](#known-issues)
+    - [Mobile Performance Optimisation](#mobile-performance-optimisation)
+  - [Resolved Issues](#resolved-issues)
+  - [Testing Limitations](#testing-limitations)
+    - [Browser Compatibility Limitations](#browser-compatibility-limitations)
+    - [Responsive Design Testing Limitations](#responsive-design-testing-limitations)
+    - [Accessibility Testing Limitations](#accessibility-testing-limitations)
+    - [Automated Testing Limitations](#automated-testing-limitations)
+    - [Performance Testing Coverage Limitations](#performance-testing-coverage-limitations)
+    - [Scalability and Load Testing Limitations](#scalability-and-load-testing-limitations)
+  - [Prioritisation of Remaining Limitations](#prioritisation-of-remaining-limitations)
+  - [Known Issues and Limitations Evaluation](#known-issues-and-limitations-evaluation)
 ---
 
 ### Testing Strategy
@@ -2289,3 +2303,296 @@ I would also consider introducing automated performance testing, modern image fo
 Overall, Lighthouse testing was successful because it allowed me to identify a genuine performance issue, investigate its cause, implement an appropriate correction, collect supporting evidence and evaluate the effectiveness of the optimisation.
 
 Although further mobile performance improvements remain possible, the testing process demonstrated measurable improvements and highlighted the importance of iterative testing and continuous improvement throughout the software development lifecycle.
+
+
+## Known Issues and Limitations
+
+### Overview of Known Issues and Limitations
+
+Throughout the development and testing of UniNotes, I identified, investigated and corrected several technical issues.
+
+However, due to the project timeframe, available resources and the defined scope of the application, not every potential improvement was implemented.
+
+I prioritised issues that directly affected the functionality, security, usability and reliability of the application.
+
+The remaining limitations were evaluated according to their impact on the application, the risks associated with leaving them unresolved and the additional development time required to address them.
+
+### Known Issues
+
+#### Mobile Performance Optimisation
+
+**Issue Identified**
+
+Following application-wide image compression, mobile Lighthouse performance scores improved to approximately 75-80, whilst both the homepage and subjects page achieved desktop performance scores of 96 out of 100.
+
+Although the mobile performance improved, the results remained below the threshold of 90 required to achieve the good performance classification.
+
+**Impact on the Application**
+
+Users accessing UniNotes through slower mobile network connections may experience longer page loading times compared to desktop users.
+
+However, no functional issues were identified as a result of the remaining performance limitation.
+
+**Justification for Not Fully Resolving the Issue**
+
+I decided not to undertake further extensive performance optimisation within the current development timeframe because the application remained functional and usable across the tested device configurations.
+
+The initial image compression process had already demonstrated measurable improvements in mobile performance.
+
+Further optimisation would require additional investigation into server response times, resource loading, caching strategies and image delivery methods.
+
+Implementing these changes could also require additional regression testing to ensure that existing application functionality was not negatively affected.
+
+I therefore prioritised completing and validating the core application functionality, including authentication, educational resource management and payment functionality, rather than attempting to achieve a perfect Lighthouse performance score.
+
+**Future Improvement**
+
+Future development could include:
+
+- Converting images to modern formats such as WebP or AVIF.
+- Implementing responsive image delivery.
+- Introducing lazy loading where appropriate.
+- Reviewing render-blocking CSS and JavaScript resources.
+- Investigating server response times.
+- Improving browser caching strategies.
+
+**Status:** Partially resolved - performance improved, with further mobile optimisation identified as a future improvement.
+
+**See:** [Lighthouse Testing](#lighthouse-testing)
+
+### Resolved Issues
+
+Throughout development and testing, several issues were identified and corrected.
+
+| Issue | Correction Implemented | Status |
+|---|---|---|
+| Navigation bar elements overlapping at smaller viewport widths | Adjusted responsive navigation styling and breakpoints | Resolved |
+| JavaScript validation warnings | Refactored JavaScript and corrected formatting issues | Resolved |
+| Insufficient image compression | Compressed all application images and repeated Lighthouse testing | Improved - further optimisation possible |
+
+These issues were prioritised because they directly affected application usability, code quality or performance.
+
+The full technical investigations, corrections and supporting evidence are documented separately.
+
+**See:** [Bugs and Fixes](bug-fixes.md)
+
+### Testing Limitations
+
+#### Browser Compatibility Limitations
+
+**Limitation**
+
+Browser compatibility testing was conducted using Google Chrome, Safari and Mozilla Firefox.
+
+Microsoft Edge and a wider range of browser versions and operating systems were not included within the testing process.
+
+**Impact**
+
+Although UniNotes functioned correctly across the three tested browsers, compatibility across every browser and operating system cannot be guaranteed.
+
+**Justification**
+
+I selected Google Chrome, Safari and Mozilla Firefox because they were available within my development environment and represented three different browser rendering engines: Blink, WebKit and Gecko.
+
+Testing across these three rendering engines provided a reasonable level of browser compatibility coverage within the available project timeframe.
+
+Although Microsoft Edge was not independently tested, it uses the Blink rendering engine, which is also used by Google Chrome.
+
+This reduced the priority of additional Edge testing, although it does not guarantee identical behaviour between the two browsers.
+
+I therefore prioritised testing across different rendering engines rather than testing every available browser.
+
+**Future Improvement**
+
+Future development could include automated cross-browser testing using Playwright or Selenium and additional testing across different operating systems and browser versions.
+
+#### Responsive Design Testing Limitations
+
+**Limitation**
+
+Responsive design testing was primarily conducted using Google Chrome Developer Tools rather than a comprehensive range of physical devices.
+
+**Impact**
+
+Although the application adapted correctly across the tested viewport dimensions, simulated device testing does not reproduce every aspect of a physical device.
+
+Differences in touch interactions, hardware capabilities and browser behaviour may affect the user experience.
+
+**Justification**
+
+Testing across a comprehensive range of physical devices would require access to additional mobile phones, tablets and operating systems.
+
+Google Chrome Developer Tools provided an accessible and efficient method of testing different viewport dimensions within my existing development environment.
+
+This approach successfully identified the navigation bar overlapping issue, which was subsequently corrected and retested.
+
+As no further responsive layout issues were identified within the testing performed, I considered the available responsive testing sufficient for the current project scope.
+
+I prioritised correcting the identified navigation issue rather than attempting to test every possible physical device configuration.
+
+**Future Improvement**
+
+Future development could include physical device testing and automated responsive testing across a wider range of screen sizes and device configurations.
+
+#### Accessibility Testing Limitations
+
+**Limitation**
+
+Accessibility testing was conducted through manual inspection and automated Lighthouse assessments.
+
+Comprehensive screen reader testing and accessibility testing involving users with different accessibility requirements were not included.
+
+**Impact**
+
+Although the accessibility features tested functioned as expected, the results do not guarantee full compliance with the Web Content Accessibility Guidelines (WCAG).
+
+Certain accessibility barriers may remain unidentified.
+
+**Justification**
+
+I prioritised implementing and testing fundamental accessibility features, including semantic HTML, keyboard navigation, visible focus indicators, accessible form labels and alternative text.
+
+These features provided a foundation for an accessible application within the available development timeframe.
+
+A comprehensive accessibility assessment would require additional specialist testing, knowledge of assistive technologies and potentially participation from users with different accessibility requirements.
+
+As this level of assessment extended beyond the testing scope of the current project, I documented it as a limitation rather than claiming full accessibility compliance without sufficient supporting evidence.
+
+**Future Improvement**
+
+Future development could include:
+
+- Screen reader testing using VoiceOver or NVDA.
+- Specialist accessibility testing using axe DevTools.
+- Formal colour contrast measurements.
+- Accessibility testing involving users with different accessibility requirements.
+- A more comprehensive assessment against WCAG success criteria.
+
+#### Automated Testing Limitations
+
+**Limitation**
+
+Automated testing was used to assess selected areas of the application's functionality.
+
+However, not every possible user interaction, input combination or unexpected scenario was covered by automated tests.
+
+**Impact**
+
+Certain edge cases or regression issues may remain unidentified, particularly in scenarios that were not included within the automated testing process.
+
+**Justification**
+
+I prioritised automated tests for important areas of the application where failures could negatively affect core functionality.
+
+Developing automated tests for every possible interaction would require significant additional development time and ongoing test maintenance.
+
+To provide broader testing coverage, I combined automated testing with manual functionality testing, user story acceptance testing and other validation methods.
+
+This allowed me to assess important application features without relying entirely on a single testing methodology.
+
+Given the available development timeframe, I considered a combination of automated and manual testing more appropriate than attempting to automate every possible test scenario.
+
+**Future Improvement**
+
+Future development could include expanding automated test coverage, introducing additional edge-case tests and implementing automated end-to-end browser testing.
+
+#### Performance Testing Coverage Limitations
+
+**Limitation**
+
+The documented Lighthouse assessments focused on selected representative pages, including the homepage, subjects page and login page.
+
+A comprehensive Lighthouse assessment of every individual page was not documented.
+
+**Impact**
+
+The performance results cannot be used to guarantee that every page within UniNotes achieves the same level of performance.
+
+**Justification**
+
+I selected the homepage and subjects page because they contained several image assets and were particularly relevant to the identified performance issue.
+
+The login page was selected as a comparison because it did not contain the same volume of image content.
+
+This allowed me to investigate the relationship between image file sizes and application performance.
+
+Rather than repeating and documenting identical assessments across every page, I prioritised investigating the identified performance issue, implementing image compression throughout the application and collecting meaningful before-and-after evidence.
+
+This provided evidence of the effectiveness of the correction whilst keeping the performance testing process proportionate to the project scope.
+
+**Future Improvement**
+
+Future development could include automated Lighthouse assessments across all application pages and continuous performance monitoring to identify performance regressions.
+
+#### Scalability and Load Testing Limitations
+
+**Limitation**
+
+Dedicated load and stress testing was not conducted to establish how UniNotes would perform under a large number of simultaneous users.
+
+**Impact**
+
+Although the application functioned correctly within the testing environment, its ability to maintain performance under significantly increased traffic has not been established.
+
+**Justification**
+
+The primary objective of the current project was to develop and demonstrate a functional educational e-commerce application rather than establish its capacity for large-scale commercial usage.
+
+I therefore prioritised functionality, usability, security and deployment testing over large-scale infrastructure testing.
+
+Conducting meaningful load and stress testing would require defining expected traffic levels, configuring an appropriate testing environment and monitoring server and database performance.
+
+Without established production traffic requirements, large-scale load testing would provide limited evidence of whether the application met its intended usage requirements.
+
+I therefore identified scalability testing as a future development activity that could be undertaken when realistic usage requirements have been established.
+
+**Future Improvement**
+
+Future development could include using tools such as Locust or Apache JMeter to assess:
+
+- Application response times.
+- Concurrent user capacity.
+- Database performance.
+- Server resource consumption.
+- Application behaviour under increased traffic.
+- Recovery following periods of high demand.
+
+### Prioritisation of Remaining Limitations
+
+The remaining limitations were prioritised according to their potential impact on the application and its users.
+
+| Limitation | Potential Impact | Reason for Deferral | Future Priority |
+|---|---|---|---|
+| Mobile performance optimisation | Longer loading times for some mobile users | Performance improved and core functionality remained usable | High |
+| Browser compatibility coverage | Potential browser-specific issues | Three major rendering engines were successfully tested | Medium |
+| Physical device testing | Potential device-specific usability issues | Simulated viewport testing provided useful responsive coverage | Medium |
+| Comprehensive accessibility testing | Potential unidentified accessibility barriers | Additional specialist testing and resources required | High |
+| Expanded automated testing | Potential unidentified edge cases | Core functionality was assessed through multiple testing methods | Medium |
+| Comprehensive performance testing | Potential unidentified page-specific performance issues | Representative pages were selected to investigate the identified issue | Medium |
+| Load and stress testing | Unverified performance under increased traffic | Large-scale usage was outside the current project scope | Medium |
+
+The priorities represent the recommended order in which these limitations could be investigated during future development.
+
+They do not indicate that the application is free from all possible defects.
+
+### Known Issues and Limitations Evaluation
+
+Documenting known issues and limitations was an important part of the UniNotes development process because it allowed me to critically evaluate the application rather than relying solely on successful testing outcomes.
+
+Throughout development, I recognised that attempting to implement every possible improvement within the available timeframe would not necessarily represent an effective use of development resources.
+
+I therefore prioritised issues according to their impact on core application functionality, usability, security and reliability.
+
+Issues that directly affected the user experience, such as the navigation bar overlapping at smaller viewport widths, were investigated and corrected.
+
+Performance issues were also investigated through Lighthouse testing, resulting in application-wide image compression and measurable improvements in mobile performance.
+
+However, where further improvements required additional development time, specialist resources or expanded testing environments, I documented them as limitations and identified appropriate future development opportunities.
+
+This approach allowed me to balance the quality of the application against the available development timeframe and defined project scope.
+
+It also improved my understanding of technical debt, development prioritisation, risk management and the importance of making justified development decisions.
+
+Leaving a limitation unresolved does not necessarily mean that it has been ignored. Instead, it requires an assessment of its potential impact, the risks associated with deferring it and the resources required to address it.
+
+Overall, the remaining limitations provide a clear foundation for future development whilst maintaining transparency regarding the current capabilities of UniNotes.
