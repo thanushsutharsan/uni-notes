@@ -1,3 +1,5 @@
+import stripe
+from django.contrib.messages import get_messages
 from decimal import Decimal
 from unittest.mock import MagicMock, patch
 
@@ -72,4 +74,37 @@ class CheckoutTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertTrue(
             Purchase.objects.filter(user=self.user, note=self.note).exists()
+        )
+
+    @override_settings(STRIPE_SECRET_KEY="sk_test_example")
+    @patch("checkout.views.stripe.checkout.Session.create")
+    def test_checkout_handles_stripe_api_error(self, mock_create):
+        mock_create.side_effect = stripe.error.APIConnectionError(
+            "Stripe connection failed."
+        )
+
+        response = self.client.post(
+            reverse("checkout:buy", args=[self.note.pk])
+        )
+
+        self.assertRedirects(
+            response,
+            self.note.get_absolute_url(),
+        )
+
+        feedback = [
+            str(message)
+            for message in get_messages(response.wsgi_request)
+        ]
+
+        self.assertIn(
+            "Unable to connect to Stripe. Please try again later.",
+            feedback,
+        )
+
+        self.assertFalse(
+            Purchase.objects.filter(
+                user=self.user,
+                note=self.note,
+            ).exists()
         )
