@@ -33,6 +33,7 @@
 - [Resposniveness Testing](#responsive-design-testing)
 - [Browser Compatability Testing](#browser-compatibility-testing)
 - [Accessibility Testing](#accessibility-testing)
+- [Lighthouse Testing](#lighthouse-testing)
 ---
 
 ### Testing Strategy
@@ -1995,3 +1996,296 @@ Automated accessibility assessment using Google Lighthouse provides an additiona
 The Lighthouse testing will be tested next.
 
 Overall, the manual accessibility testing performed was successful, with no outstanding accessibility issues identified within the scope of the tests conducted.
+
+
+## Lighthouse Testing
+
+### Purpose of Lighthouse Testing
+
+I used Google Lighthouse to evaluate the performance, accessibility, best practices and search engine optimisation (SEO) of UniNotes.
+
+The purpose of Lighthouse testing was to identify potential technical issues and optimisation opportunities that were not immediately apparent during manual functionality, responsive design and browser compatibility testing.
+
+As UniNotes is an educational e-commerce platform, it is important that the application provides an efficient and accessible user experience across different devices.
+
+### Testing Methodology
+
+I conducted Lighthouse testing using Google Chrome Developer Tools, using both mobile and desktop device configurations.
+
+The initial testing focused on mobile performance because mobile users may experience slower network connections and have access to devices with more limited processing capabilities.
+
+I selected the following pages for testing:
+
+- Homepage.
+- Subjects page.
+- Login page.
+
+The homepage and subjects page contained several image assets, whereas the login page did not contain the same volume of image content.
+
+This allowed me to compare the performance of pages containing images against a page without substantial image content.
+
+The following Lighthouse categories were assessed:
+
+- **Performance:** Assesses page loading speed and responsiveness.
+- **Accessibility:** Identifies potential accessibility issues.
+- **Best Practices:** Assesses whether the application follows recommended web development practices.
+- **SEO:** Assesses basic search engine optimisation requirements.
+
+### Lighthouse Scoring Criteria
+
+Lighthouse provides a score between 0 and 100 for each assessment category.
+
+| Score Range | Classification |
+|---|---|
+| 0-49 | Poor |
+| 50-89 | Needs improvement |
+| 90-100 | Good |
+
+These classifications were used to evaluate the results and identify areas requiring further optimisation.
+
+### Initial Lighthouse Testing
+
+#### Homepage - Mobile
+
+![Initial homepage mobile Lighthouse results](../static/images/testing/lighthouse-testing/lighthouse-home-mobile-before.png)
+
+*Figure: Initial mobile Lighthouse assessment of the homepage before image optimisation.*
+
+The initial homepage Lighthouse assessment produced a performance score of approximately 70.
+
+Although the application remained functional, the performance score indicated that further optimisation was required.
+
+The Lighthouse report identified image optimisation as an area requiring improvement.
+
+#### Subjects Page - Mobile
+
+![Initial subjects page mobile Lighthouse results](../static/images/testing/lighthouse-testing/lighthouse-subjects-mobile-before.png)
+
+*Figure: Initial mobile Lighthouse assessment of the subjects page before image optimisation.*
+
+The subjects page also received a lower performance score.
+
+This indicated that the performance issue was not restricted to the homepage and that other pages containing images could benefit from further optimisation.
+
+#### Login Page - Mobile
+
+![Login page mobile Lighthouse results](../static/images/testing/lighthouse-testing/lighthouse-login-mobile.png)
+
+*Figure: Mobile Lighthouse assessment of the login page.*
+
+The login page achieved a stronger performance result compared to the homepage and subjects page.
+
+As the login page did not contain the same volume of image assets, it provided a useful comparison when investigating the potential causes of reduced performance on other pages.
+
+The difference between the results supported the investigation into image file sizes and their impact on application performance.
+
+### Performance Issue Identified
+
+During the analysis of the initial Lighthouse reports, I identified that insufficiently compressed images were contributing to the reduced performance scores.
+
+Several images used throughout UniNotes had been incorporated into the application without sufficient optimisation.
+
+Although these images displayed correctly and did not affect the functionality of the application, their file sizes increased the amount of data required to load the pages.
+
+This was particularly relevant to mobile users who may access the application through slower network connections.
+
+The main performance issue identified during this investigation was insufficient image optimisation.
+
+### Image Optimisation
+
+To address the identified performance issue, I used an online image compression tool to reduce the file sizes of the images used throughout UniNotes.
+
+**Tool used:** [Image Compressor](https://imagecompressor.com/)
+
+The image optimisation process involved:
+
+1. Identifying the images used throughout the application.
+2. Selecting the original image files.
+3. Uploading the images to the image compression tool.
+4. Compressing the images to reduce their file sizes.
+5. Reviewing the compression results.
+6. Replacing the original images with their compressed versions.
+7. Retesting the application using Google Lighthouse.
+
+Rather than only compressing the images used on the homepage and subjects page, I extended the optimisation process to all application images.
+
+This was a preventative approach intended to reduce unnecessary image file sizes throughout UniNotes and minimise the likelihood of similar performance issues occurring on other pages.
+
+The full technical investigation, correction process and image compression evidence are documented separately within the Bugs and Fixes documentation.
+
+**See:** [Image Optimisation and Performance Improvements](bug-fixes.md#image-optimisation-and-performance-improvements)
+
+### Mobile Lighthouse Retesting
+
+Following the image optimisation process, I repeated the Lighthouse assessments on the homepage and subjects page using the mobile device configuration.
+
+The purpose of retesting was to determine whether reducing image file sizes improved the performance of the affected pages.
+
+#### Homepage - Mobile After Optimisation
+
+![Homepage mobile Lighthouse results after image optimisation](../static/images/testing/lighthouse-testing/lighthouse-home-mobile-after.png)
+
+*Figure: Mobile Lighthouse assessment of the homepage following image optimisation.*
+
+The subsequent Lighthouse assessment demonstrated an improvement in homepage performance following the image compression process.
+
+Although the performance score improved, it remained below the threshold of 90 required to achieve the good performance classification.
+
+#### Subjects Page - Mobile After Optimisation
+
+![Subjects page mobile Lighthouse results after image optimisation](../static/images/testing/lighthouse-testing/lighthouse-subjects-mobile-after.png)
+
+*Figure: Mobile Lighthouse assessment of the subjects page following image optimisation.*
+
+The subjects page also demonstrated improved performance following image compression.
+
+The mobile performance scores reached approximately 75-80 following the optimisation process.
+
+Although this represented an improvement compared to the initial Lighthouse assessments, further mobile performance optimisation could be beneficial.
+
+### Desktop Lighthouse Testing
+
+Following the image optimisation process, I conducted additional Lighthouse assessments using the desktop device configuration.
+
+The purpose of desktop testing was to assess application performance under different simulated device conditions and compare the results against the mobile assessments.
+
+#### Homepage - Desktop
+
+![Homepage desktop Lighthouse results](../static/images/testing/lighthouse-testing/lighthouse-home-desktop.png)
+
+*Figure: Desktop Lighthouse assessment of the homepage following image optimisation.*
+
+The homepage achieved a desktop performance score of 96 out of 100.
+
+This falls within the good performance classification and demonstrates that the homepage performed effectively under the desktop testing conditions.
+
+#### Subjects Page - Desktop
+
+![Subjects page desktop Lighthouse results](../static/images/testing/lighthouse-testing/lighthouse-subject-desktop.png)
+
+*Figure: Desktop Lighthouse assessment of the subjects page following image optimisation.*
+
+The subjects page also achieved a desktop performance score of 96 out of 100.
+
+This demonstrated that both image-heavy pages achieved good performance results under the desktop testing conditions.
+
+#### Login Page - Desktop
+
+![Login page desktop Lighthouse results](../static/images/testing/lighthouse-testing/lighthouse-login-desktop.png)
+
+*Figure: Desktop Lighthouse assessment of the login page.*
+
+The desktop login page assessment was conducted to provide additional evidence of application performance across different page types and device configurations.
+
+The login page was included as a comparison against the homepage and subjects page because it did not contain the same volume of image assets.
+
+### Lighthouse Testing Results
+
+| Test ID | Page | Device | Testing Stage | Performance Score | Outcome |
+|---|---|---|---|---|---|
+| LH01 | Homepage | Mobile | Before optimisation | Approximately 70 | Needs improvement |
+| LH02 | Subjects | Mobile | Before optimisation | Below 70 | Needs improvement |
+| LH03 | Login | Mobile | Initial testing | Above 90 | Good |
+| LH04 | Homepage | Mobile | After optimisation | Approximately 75-80 | Improved - needs further optimisation |
+| LH05 | Subjects | Mobile | After optimisation | Approximately 75-80 | Improved - needs further optimisation |
+| LH06 | Homepage | Desktop | After optimisation | 96 | Good |
+| LH07 | Subjects | Desktop | After optimisation | 96 | Good |
+| LH08 | Login | Desktop | Desktop testing | See screenshot evidence | Assessment completed |
+
+The Lighthouse testing results demonstrated that the image optimisation process improved mobile performance on the homepage and subjects page.
+
+Both pages also achieved a desktop performance score of 96 out of 100 following the optimisation process.
+
+However, mobile performance remained within the range classified by Lighthouse as requiring improvement.
+
+This demonstrated that although image compression was beneficial, additional performance optimisation could further improve the mobile user experience.
+
+### Lighthouse Testing Summary
+
+| Testing Criteria | Result |
+|---|---|
+| Testing Tool | Google Lighthouse |
+| Browser | Google Chrome |
+| Device Configurations | Mobile and Desktop |
+| Pages Assessed | Homepage, Subjects and Login |
+| Documented Lighthouse Assessments | 8 |
+| Initial Performance Issue | Insufficient image optimisation |
+| Correction Implemented | Application-wide image compression |
+| Optimisation Tool | Image Compressor |
+| Homepage Desktop Performance | 96/100 |
+| Subjects Desktop Performance | 96/100 |
+| Mobile Performance After Optimisation | Approximately 75-80/100 |
+| Desktop Performance Classification for Homepage and Subjects | Good |
+| Mobile Performance Classification for Homepage and Subjects | Needs improvement |
+| Mobile Retesting Outcome | Performance improved |
+| Further Optimisation Required | Mobile performance |
+| Overall Optimisation Outcome | Successful improvement with remaining mobile performance limitations |
+
+### Remaining Performance Limitations
+
+Although the image optimisation process improved mobile performance, the application did not consistently achieve a mobile performance score of 90 or above.
+
+This indicated that image compression alone may not be sufficient to achieve optimal performance across all device configurations.
+
+Potential areas for further investigation include:
+
+- Server response times.
+- Render-blocking CSS and JavaScript resources.
+- Browser caching configuration.
+- Responsive image delivery.
+- Image dimensions.
+- Modern image formats such as WebP and AVIF.
+- Lazy loading of images outside the initial viewport.
+- Optimisation of static resources.
+
+These represent potential areas for future investigation rather than confirmed causes of the remaining mobile performance limitations.
+
+Further mobile performance optimisation has been identified as a future development opportunity.
+
+### Lighthouse Testing Limitations
+
+Although Lighthouse provided valuable automated testing evidence, there were several limitations associated with the testing process.
+
+Lighthouse results may vary depending on network conditions, server response times, browser configuration and available processing resources.
+
+The mobile device configuration simulates mobile testing conditions rather than reproducing every aspect of a physical mobile device.
+
+Additionally, the documented Lighthouse assessments were conducted on selected representative pages rather than every individual page within UniNotes.
+
+The initial performance assessments focused on mobile devices, meaning that a direct before-and-after desktop performance comparison was not available.
+
+Automated Lighthouse accessibility assessments also do not guarantee full compliance with the Web Content Accessibility Guidelines.
+
+Therefore, Lighthouse testing was used alongside manual accessibility, functionality, responsive design and browser compatibility testing rather than as a replacement for these testing methods.
+
+### Lighthouse Testing Evaluation
+
+Lighthouse testing was an important part of the UniNotes development and testing process because it allowed me to identify performance issues that were not immediately apparent during manual testing.
+
+Although the application displayed and functioned correctly, the initial Lighthouse assessments demonstrated that some pages required further performance optimisation.
+
+Comparing the homepage and subjects page against the login page helped me investigate the relationship between image file sizes and website performance.
+
+The Lighthouse recommendations provided further evidence that image optimisation was an area requiring improvement.
+
+Rather than limiting the correction to the images associated with the initially identified performance issues, I compressed all application images.
+
+This demonstrated a preventative approach to software development, where improvements were applied throughout the application to reduce the likelihood of similar issues occurring elsewhere.
+
+Following the optimisation process, I repeated the mobile Lighthouse assessments and observed improved performance on both the homepage and subjects page.
+
+The additional desktop assessments demonstrated that both pages achieved a performance score of 96 out of 100.
+
+However, the mobile performance scores remained approximately 75-80, demonstrating that further optimisation could improve the mobile user experience.
+
+This process improved my understanding of the relationship between image file sizes, network data transfer, resource loading and web application performance.
+
+It also demonstrated that successful functionality testing does not necessarily mean that an application has been fully optimised.
+
+In future projects, I would incorporate image optimisation earlier in the development lifecycle rather than waiting until the performance testing stage.
+
+I would also consider introducing automated performance testing, modern image formats, responsive image delivery and improved caching strategies.
+
+Overall, Lighthouse testing was successful because it allowed me to identify a genuine performance issue, investigate its cause, implement an appropriate correction, collect supporting evidence and evaluate the effectiveness of the optimisation.
+
+Although further mobile performance improvements remain possible, the testing process demonstrated measurable improvements and highlighted the importance of iterative testing and continuous improvement throughout the software development lifecycle.
