@@ -36,26 +36,34 @@ def create_checkout_session(request, pk):
         reverse("checkout:cancel", args=[note.pk])
     )
 
-    session = stripe.checkout.Session.create(
-        mode="payment",
-        customer_email=request.user.email or None,
-        line_items=[
-            {
-                "price_data": {
-                    "currency": "gbp",
-                    "product_data": {"name": note.title},
-                    "unit_amount": int(note.price * Decimal("100")),
-                },
-                "quantity": 1,
-            }
-        ],
-        metadata={
-            "user_id": str(request.user.pk),
-            "note_id": str(note.pk),
-        },
-        success_url=success_url,
-        cancel_url=cancel_url,
-    )
+    try:
+        session = stripe.checkout.Session.create(
+            mode="payment",
+            customer_email=request.user.email or None,
+            line_items=[
+                {
+                    "price_data": {
+                        "currency": "gbp",
+                        "product_data": {"name": note.title},
+                        "unit_amount": int(note.price * Decimal("100")),
+                    },
+                    "quantity": 1,
+                }
+            ],
+            metadata={
+                "user_id": str(request.user.pk),
+                "note_id": str(note.pk),
+            },
+            success_url=success_url,
+            cancel_url=cancel_url,
+        )
+    except stripe.error.StripeError:
+        messages.error(
+            request,
+            "Unable to connect to Stripe. Please try again later.",
+        )
+        return redirect(note.get_absolute_url())
+
     return HttpResponseRedirect(session.url, status=303)
 
 
