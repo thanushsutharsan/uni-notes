@@ -105,3 +105,112 @@ For manual testing, use two test accounts and a signed-out browser window.
 
 Full test results, screenshots and deployment checks are documented in
 [Testing and evidence](docs/testing.md).
+
+## Project Structure
+
+```text
+uni-notes-main/
+│
+├── assets/
+│   └── wireframes/
+│       ├── desktop-wireframes.png
+│       ├── tablet-wireframes.png
+│       └── mobile-wireframes.png
+│
+├── checkout/
+│   ├── __init__.py
+│   ├── apps.py
+│   ├── models.py
+│   ├── tests.py
+│   ├── urls.py
+│   ├── views.py
+│   └── migrations/
+│
+├── docs/
+│   ├── architecture.md
+│   ├── bug-fixes.md
+│   ├── code-quality.md
+│   ├── design.md
+│   ├── features.md
+│   ├── planning.md
+│   ├── project-background.md
+│   ├── research.md
+│   ├── testing.md
+│   ├── user-stories.md
+│   └── version-control.md
+│
+├── media/
+│   └── study_notes/
+│       ├── business_finance.pdf
+│       ├── calculus_fundamentals.pdf
+│       ├── cognitive_psychology.pdf
+│       ├── contract_law.pdf
+│       ├── data_structures.pdf
+│       ├── database_systems.pdf
+│       ├── marketing_principles.pdf
+│       └── microeconomics.pdf
+│
+├── notes/
+│   ├── __init__.py
+│   ├── apps.py
+│   ├── decorators.py
+│   ├── forms.py
+│   ├── models.py
+│   ├── tests.py
+│   ├── urls.py
+│   ├── views.py
+│   ├── fixtures/
+│   │   ├── studynotes.json
+│   │   └── subjects.json
+│   ├── management/
+│   │   └── commands/
+│   │       └── seed_demo.py
+│   └── migrations/
+│
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── nav.js
+│   └── images/
+│       ├── subjects/
+│       ├── testing/
+│       ├── in-dev-bugs/
+│       ├── in-dep-bugs/
+│       ├── uninotes-home-hero.png
+│       └── uninotes-logo-pdf.png
+│
+├── templates/
+│   ├── base.html
+│   ├── checkout/
+│   │   ├── cancel.html
+│   │   └── success.html
+│   ├── notes/
+│   │   ├── browse.html
+│   │   ├── detail.html
+│   │   ├── home.html
+│   │   ├── my_purchases.html
+│   │   ├── partials_note_card.html
+│   │   ├── revision_confirm_delete.html
+│   │   ├── revision_detail.html
+│   │   ├── revision_form.html
+│   │   └── revision_list.html
+│   └── registration/
+│       ├── login.html
+│       └── register.html
+│
+├── uninotes/
+│   ├── __init__.py
+│   ├── asgi.py
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+│
+├── .env.example
+├── .gitignore
+├── LICENCE.md
+├── manage.py
+├── Procfile
+├── README.md
+├── requirements.txt
+└── runtime.txt
