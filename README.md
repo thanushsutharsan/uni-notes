@@ -31,6 +31,7 @@ UniNotes uses Django, Python, HTML, CSS and JavaScript together with a relationa
 | 8 | [Security and code quality](docs/code-quality.md) | Security, defensive programming and code organisation |
 | 9 | [Testing and evidence](docs/testing.md) | Testing strategy and automated Django tests |
 | 10 | [Bug fixes and deployment](docs/bug-fixes.md) | Development fixes and Heroku deployment troubleshooting |
+| 11 | [Version control and development](docs/version-control.md) | Git commits, development history and test-driven development evidence |
 
 ## Deployment notes
 
@@ -80,7 +81,9 @@ The configuration checks will be repeated following the final deployment to conf
 
 ### Testing
 
-The recorded full Django test run passed all 15 tests. See [Testing and evidence](docs/testing.md) for the automated results and manual checks.
+The latest recorded full Django test run passed all 16 automated tests with zero failures and zero errors, following the implementation of Stripe exception handling.
+
+See [Testing and evidence](docs/testing.md) for the automated testing results, manual testing procedures and supporting evidence.
 
 From the project root, with the virtual environment activated, run:
 
