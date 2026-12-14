@@ -1402,6 +1402,33 @@ I captured the VS Code terminal output after running the Django verification com
 
 The second image is the final verification after fixing bugs on the 10/11/2026 at 4.10 PM.
 
+#### Production Configuration Testing Results
+
+The purpose of this test was to make sure that UniNotes was correctly and securely configured in the production environment. I ran the Django verification command directly on Heroku rather than testing against my local development environment.
+
+| Configuration tested | Expected result | Actual result | Status |
+| --- | --- | --- | --- |
+| DEBUG mode | False | False | Pass |
+| PostgreSQL database connection | Successfully connected | Successfully connected | Pass |
+| SECRET_KEY configured | True | True | Pass |
+
+#### Explanation of Results
+
+- **DEBUG mode:** The terminal output confirmed that `DEBUG` was set to `False` in the deployed application. This is important because enabling DEBUG in production could expose detailed error messages and sensitive information about the application to users.
+- **Database connection:** The output confirmed that UniNotes successfully connected to the PostgreSQL database on Heroku rather than using the local SQLite database.
+- **Secret key:** The output confirmed that Django had a configured secret key. I used a Boolean check to verify that the key existed without displaying its actual value in the terminal or exposing it in my documentation.
+
+#### Security Configuration
+
+Sensitive configuration values are designed to be managed through environment variables in `settings.py`. The local `.env` file is excluded from version control through `.gitignore`.
+
+Further information about the security measures implemented throughout the application can be found in my [Code Quality and Security documentation](code-quality.md).
+
+#### Conclusion
+
+Both screenshots provide evidence that the tested Heroku deployment was running with DEBUG disabled and PostgreSQL successfully connected. The second screenshot also confirms that a Django secret key was configured.
+
+These checks will be repeated following the final deployment to ensure that the submitted version continues to use the correct production configuration.
 ## HTML Validation
 
 To validate my HTML, I opened the deployed UniNotes website on Heroku. For each page I checked, I right-clicked and selected **View Page Source**. I copied the HTML into the **Text Input** field of the [W3C Nu HTML Checker](https://validator.w3.org/nu/) and clicked **Check**. This let me validate the final HTML that Django generated for the browser.
