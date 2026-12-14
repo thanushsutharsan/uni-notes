@@ -58,6 +58,26 @@ UniNotes is deployed on Heroku. The production application uses PostgreSQL, whil
 
 See [Heroku troubleshooting](docs/bug-fixes.md#jump-bugs-during-deployment) for the database, migration, and checkout issues encountered during deployment.
 
+### Production Security Verification
+
+To ensure that UniNotes was securely configured on Heroku, I carried out production configuration checks directly within the deployed environment rather than relying on my local development settings.
+
+The verification carried out on 10 November 2026 confirmed that:
+
+- `DEBUG` was set to `False`.
+- The application successfully connected to PostgreSQL.
+- Django had a configured `SECRET_KEY`.
+- Sensitive configuration is designed to be loaded through environment variables.
+- The local `.env` file and database files are excluded from version control through `.gitignore`.
+
+Disabling DEBUG in production prevents users from viewing detailed Django error pages containing technical information about the application.
+
+The production verification results and supporting screenshots can be found in [Configuration Evidence](docs/testing.md#configuration-evidence).
+
+Further details about environment variables, secret key protection and security settings are available in [Security and Code Quality](docs/code-quality.md).
+
+The configuration checks will be repeated following the final deployment to confirm that the submitted version uses the expected production settings.
+
 ### Testing
 
 The recorded full Django test run passed all 15 tests. See [Testing and evidence](docs/testing.md) for the automated results and manual checks.
