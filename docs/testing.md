@@ -55,6 +55,7 @@
     - [Scalability and Load Testing Limitations](#scalability-and-load-testing-limitations)
   - [Prioritisation of Remaining Limitations](#prioritisation-of-remaining-limitations)
   - [Known Issues and Limitations Evaluation](#known-issues-and-limitations-evaluation)
+  - [Final Deployment and Verification](#final-deployment-and-verification)
 ---
 
 ### Testing Strategy
@@ -2884,3 +2885,120 @@ It also improved my understanding of technical debt, development prioritisation,
 Leaving a limitation unresolved does not necessarily mean that it has been ignored. Instead, it requires an assessment of its potential impact, the risks associated with deferring it and the resources required to address it.
 
 Overall, the remaining limitations provide a clear foundation for future development whilst maintaining transparency regarding the current capabilities of UniNotes.
+
+### Final Deployment and Verification
+
+Following the completion of the remaining development tasks, I deployed the final version of UniNotes to Heroku on 14 December 2026.
+
+I repeated the main application tests in both the local development environment and the deployed production environment to ensure that the functionality remained consistent and that the latest changes had not introduced any new errors.
+
+#### Final Deployment Information
+
+| Deployment information | Details |
+| --- | --- |
+| Deployment date | 14 December 2026 |
+| Deployment time | 03:37:04 AM (GMT) |
+| Heroku release | v115 |
+| Deployed Git commit | d70f5ae1 |
+| Hosting platform | Heroku |
+| Production database | PostgreSQL |
+| DEBUG mode | False |
+| Live application | [UniNotes](https://uni-notes-09bbb519e883.herokuapp.com/) |
+| GitHub repository | [UniNotes Repository](https://github.com/thanushsutharsan/uni-notes) |
+
+The Heroku release history confirms that release v115 was deployed using Git commit d70f5ae1.
+
+The release history also shows that the SECRET_KEY environment variable was configured in release v112 before the final application deployment.
+
+#### Final Application Verification
+
+The main application functionality was tested again in both environments to confirm that the deployed application behaved consistently with the local development version.
+
+| Test | Local result | Heroku result | Status |
+| --- | --- | --- | --- |
+| Homepage and navigation | Working | Working | PASS |
+| Browse study notes | Working | Working | PASS |
+| Search functionality | Working | Working | PASS |
+| Subject filtering | Working | Working | PASS |
+| User registration | Working | Working | PASS |
+| User login | Working | Working | PASS |
+| User logout | Working | Working | PASS |
+| Create revision notes | Working | Working | PASS |
+| Read revision notes | Working | Working | PASS |
+| Update revision notes | Working | Working | PASS |
+| Delete revision notes | Working | Working | PASS |
+| Attachment downloads | Working | Working | PASS |
+| User ownership restrictions | Working | Working | PASS |
+| Successful Stripe payments | Working | Working | PASS |
+| Cancelled Stripe payments | Working | Working | PASS |
+| Purchased resource downloads | Working | Working | PASS |
+| Internal navigation links | Working | Working | PASS |
+
+The results confirmed that the main functionality of UniNotes worked consistently across both the local development and production environments.
+
+#### Final Code Review and Internal Links
+
+Before completing the final deployment, I reviewed the source code to identify unnecessary commented-out executable code and broken internal links.
+
+| Area reviewed | Expected result | Actual result | Status |
+| --- | --- | --- | --- |
+| Python files | No unnecessary commented-out code | None identified | PASS |
+| HTML templates | No unnecessary commented-out code | None identified | PASS |
+| CSS files | No unnecessary commented-out code | None identified | PASS |
+| JavaScript files | No unnecessary commented-out code | None identified | PASS |
+| Internal navigation links | All tested links work correctly | Working | PASS |
+
+Relevant explanatory comments were retained throughout the source code to improve readability and maintainability.
+
+The final navigation checks confirmed that users could access the main pages and features without encountering broken internal links.
+
+#### Final Production Security Verification
+
+I repeated the production configuration checks directly within the Heroku environment to ensure that UniNotes was using the correct production settings.
+
+During the initial security check, I identified that the Django SECRET_KEY was not being loaded from a Heroku environment variable.
+
+Although a secret key was configured, the verification showed that it was not being retrieved from the expected environment variable.
+
+To resolve this issue, I generated a new Django secret key and configured it securely through the Heroku configuration variables. This change was recorded in Heroku release v112.
+
+I then repeated the production security verification.
+
+| Security check | Expected result | Actual result | Status |
+| --- | --- | --- | --- |
+| DEBUG mode | False | False | PASS |
+| Production database | PostgreSQL | PostgreSQL | PASS |
+| SECRET_KEY from environment | True | True | PASS |
+| Stripe secret configured | True | True | PASS |
+| Secure session cookies | True | True | PASS |
+| Secure CSRF cookies | True | True | PASS |
+
+The verification command was designed to confirm that the sensitive configuration values were correctly configured without displaying the actual secret keys.
+
+The local .env file is excluded from version control through the .gitignore file.
+
+Further information regarding environment variables, security measures and application configuration can be found in the [Code Quality documentation](code-quality.md).
+
+#### Final Deployment Evidence
+
+![Final Heroku Deployment](../static/images/testing/final-heroku-deployment.png)
+
+The screenshot above shows the Heroku release history, including the final verified deployment v115, Git commit d70f5ae1 and the SECRET_KEY configuration change recorded in release v112.
+
+![Final Production Security Verification](../static/images/testing/production-security-final.png)
+
+The screenshot above demonstrates that DEBUG was disabled, PostgreSQL was connected, the Django secret key was loaded from an environment variable and secure cookies were enabled.
+
+#### Final Deployment Conclusion
+
+The final deployment verification confirmed that the main functionality of UniNotes worked as expected in both the local development and Heroku production environments.
+
+No broken internal application links or unnecessary commented-out executable code were identified during the final review.
+
+The production security verification confirmed that the application was running with DEBUG disabled and that the Django secret key was retrieved from a protected environment variable.
+
+All final verification checks listed above passed successfully.
+
+This completed the final deployment and verification stage of the UniNotes development process.
+
+Any subsequent documentation-only commits may produce a newer Heroku release without changing the application functionality verified in release v115.
