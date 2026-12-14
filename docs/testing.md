@@ -2404,9 +2404,9 @@ Rather than only compressing the images used on the homepage and subjects page, 
 
 This was a preventative approach intended to reduce unnecessary image file sizes throughout UniNotes and minimise the likelihood of similar performance issues occurring on other pages.
 
-The full technical investigation, correction process and image compression evidence are documented separately within the Bugs and Fixes documentation.
+The image optimisation process was followed by further Lighthouse testing to determine whether the changes improved mobile performance.
 
-**See:** [Image Optimisation and Performance Improvements](bug-fixes.md#image-optimisation-and-performance-improvements)
+**See:** [Mobile Lighthouse Retesting](#mobile-lighthouse-retesting)
 
 ### Mobile Lighthouse Retesting
 
