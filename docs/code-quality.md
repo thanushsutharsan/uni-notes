@@ -496,7 +496,7 @@ The `Purchase` model includes a unique database constraint covering the user and
 
 However, the current payment implementation has limitations.
 
-The success view does not independently verify the paid amount and currency against the expected resource price.
+The success view verifies that the payment amount matches the expected resource price and that the payment currency is GBP before granting access to the purchased resource. Incorrect payment amounts or currencies are rejected, and the user receives an appropriate error message.
 
 The application also does not currently process verified Stripe webhooks.
 
@@ -604,7 +604,6 @@ The most important improvements include:
 - Verifying HTTPS and reverse-proxy configuration on Heroku.
 - Checking HSTS settings against the deployment domain.
 - Implementing verified Stripe webhooks.
-- Validating payment amounts and currency before granting access.
 - Using private persistent storage for purchased resources and personal attachments.
 - Adding more automated security and permission tests.
 - Improving file validation beyond extensions and size limits.
@@ -1034,7 +1033,7 @@ The Purchase model also contains a database uniqueness constraint covering the c
 
 However, the current implementation has limitations.
 
-It does not independently verify the returned payment amount and currency against the expected price of the resource.
+The payment verification process checks the returned payment amount and currency before creating a purchase record. This provides additional protection against invalid transactions and prevents access from being granted when the payment details cannot be verified.
 
 It also does not use verified Stripe webhooks to record purchases independently of the browser returning to the website.
 
@@ -1206,7 +1205,6 @@ Future improvements include:
 
 - More comprehensive Stripe API error handling.
 - Verified Stripe webhooks.
-- Payment amount and currency verification.
 - Additional uploaded file security checks.
 - Private persistent storage for purchased resources.
 - Custom 400, 403, 404 and 500 error pages.
@@ -2127,3 +2125,44 @@ Future improvements include:
 These improvements would help make UniNotes easier to maintain and extend.
 
 Overall, the current project structure demonstrates how separate Django applications, organised directories, reusable functionality, readable Python code and structured version control practices can improve the quality of a full-stack web application.
+
+## Final Code Robustness Evaluation
+
+Throughout the development of UniNotes, I implemented defensive programming techniques to improve the reliability, security and maintainability of the application.
+
+| Robustness measure | Implementation | Supporting evidence |
+| --- | --- | --- |
+| Input validation | Django forms and attachment validation | Manual and automated testing |
+| Authentication | Django authentication and login restrictions | Authentication testing |
+| Authorisation | Ownership checks on personal revision notes | Permission testing |
+| Database integrity | Relational models and unique constraints | Database schema and CRUD testing |
+| Duplicate purchase prevention | Existing purchase checks and database constraints | Checkout implementation |
+| External API errors | Stripe exception handling | TDD and regression testing |
+| Payment validation | Payment status, user identity, amount and currency verification | Checkout implementation |
+| Missing resources | HTTP 404 responses and exception handling | Defensive testing |
+| Production security | Protected environment variables, disabled DEBUG and secure cookies | Final production verification |
+| Regression testing | Automated Django test suite | Automated testing results |
+
+The application has been tested throughout development using manual testing, automated testing and test-driven development.
+
+Identified errors were investigated, corrected and retested, with the development process recorded through Git commits and supporting screenshots.
+
+Further evidence is available in:
+
+- [Testing and Evidence](testing.md)
+- [Bugs and Fixes](bug-fixes.md)
+- [Version Control and Development](version-control.md)
+
+### Remaining Limitation
+
+Heroku uses a temporary filesystem, which means uploaded attachments may not remain available following an application restart or redeployment.
+
+The revision note records themselves are stored in PostgreSQL. Attachment downloads are protected through authentication and ownership checks, and unavailable files are handled using an HTTP 404 response rather than an unhandled application error.
+
+Persistent private file storage would be required to resolve this limitation fully.
+
+This limitation has been identified and documented rather than presenting the application as having permanent attachment storage.
+
+### Conclusion
+
+The implemented validation, authentication, authorisation, database constraints, exception handling and testing procedures demonstrate how I have improved the robustness of UniNotes throughout its development.
