@@ -60,6 +60,7 @@ class CheckoutTests(TestCase):
         session.id = "cs_test_paid"
         session.payment_status = "paid"
         session.amount_total = 500
+        session.currency = "gbp"
         session.metadata = {
             "user_id": str(self.user.pk),
             "note_id": str(self.note.pk),

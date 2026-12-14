@@ -91,7 +91,13 @@ def payment_success(request):
 
     note = get_object_or_404(StudyNote, pk=note_id)
     amount_paid = Decimal(session.amount_total or 0) / Decimal("100")
-
+    # Verify the payment amount and currency before granting access.
+    if amount_paid != note.price or session.currency != "gbp":
+        messages.error(
+           request,
+           "The payment amount or currency could not be verified.",
+         )
+        return redirect("notes:browse")
     Purchase.objects.get_or_create(
         user=request.user,
         note=note,
