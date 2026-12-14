@@ -356,7 +356,7 @@ notes/tests.py
 checkout/tests.py
 ```
 
-The current test suite contains 15 test methods divided between the two Django applications.
+The current test suite contains 16 test methods divided between the two Django applications.
 
 The tests are organised into the following classes:
 
@@ -1064,6 +1064,16 @@ I ran `python manage.py test -v 2` after correcting the checkout redirect and te
 
 The terminal output is shown in Picture 49 under Full Django Test Suite.
 
+Following the implementation of Stripe API exception handling, I executed the complete Django automated test suite again to ensure that the new functionality did not negatively affect existing features.
+
+The latest recorded results are:
+
+| Tests run | Passed | Failures | Errors | Overall result |
+| --- | --- | --- | --- | --- |
+| 16 | 16 | 0 | 0 | PASS |
+
+The updated terminal output and supporting evidence can be found in the [Regression Testing](#regression-testing) section.
+
 ##### Notes Application Test Results
 
 The initial notes application test run produced the following confirmed results:
@@ -1082,7 +1092,9 @@ The three errors were caused by the missing static file manifest entry.
 
 The test configuration was subsequently updated using `override_settings()`.
 
-The final outcome will be confirmed using a fresh test run.
+Following the corrections to the test configuration, I executed the complete automated test suite again.
+
+All 13 notes application tests passed successfully without any failures or errors. This confirmed that the previously identified static file configuration errors had been resolved.
 
 ##### Checkout Application Test Results
 
@@ -1093,11 +1105,11 @@ The earlier checkout test run identified:
 
 Changes were made to address these issues.
 
-The final results must be confirmed by rerunning:
+Following the corrections to the checkout redirect and static file configuration, the checkout application tests passed successfully as part of the complete automated test suite.
 
-```bash
-python manage.py test checkout -v 2
-```
+I later introduced an additional automated test using a Test-Driven Development approach to test how the application handles Stripe API errors.
+
+The latest regression testing confirmed that all three checkout application tests passed without any failures or errors.
 
 ###### Checkout Automated Testing Screenshot
 
@@ -1115,11 +1127,17 @@ python manage.py test -v 2
 
 This command runs the Django tests discovered across the project.
 
-The current repository contains 15 defined automated test methods.
+The current repository contains 16 defined automated test methods, consisting of 13 notes application tests and 3 checkout application tests.
 
 The command is useful for checking whether changes to one part of the application have affected other functionality.
 
-The overall result will be recorded after the complete test suite has been executed and the terminal output has been reviewed.
+The initial successful full test run contained 15 automated tests. Following the implementation of Stripe API exception handling, I executed the complete test suite again.
+
+The latest recorded results confirmed that all 16 automated tests passed with zero failures and zero errors.
+
+The supporting evidence for the latest test run can be found in the [Regression Testing](#regression-testing) section.
+
+The complete automated test suite will be executed again before the final deployment to ensure that any further changes have not introduced regressions.
 
 ###### Full Automated Test Suite Screenshot
 
