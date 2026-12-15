@@ -39,11 +39,209 @@ UniNotes uses Django, Python, HTML, CSS and JavaScript together with a relationa
 
 UniNotes is deployed on Heroku. The production application uses PostgreSQL, while local development uses SQLite by default.
 
+The following instructions explain how to download, configure, run and deploy an independent copy of UniNotes.
+
+### Prerequisites
+
+Before setting up the application, ensure that the following are installed or available:
+
+- Python 3.13
+- Git
+- GitHub account
+- Heroku account
+- Heroku CLI
+- Stripe account with test API keys
+- A suitable code editor, such as Visual Studio Code
+
+### Clone or Download the Repository
+
+1. Navigate to the [UniNotes GitHub repository](https://github.com/thanushsutharsan/uni-notes).
+2. Select the green `Code` button.
+3. Copy the HTTPS repository URL.
+4. Open a terminal on your local machine.
+5. Navigate to the directory where you want to store the project.
+6. Clone the repository using the following command:
+
+   ```bash
+   git clone https://github.com/thanushsutharsan/uni-notes.git
+   ```
+
+7. Navigate into the project directory:
+
+   ```bash
+   cd uni-notes
+   ```
+
+Alternatively, select `Download ZIP` from the GitHub repository and extract the files onto your local machine.
+
+### Local Development Setup
+
+1. Open the project using your preferred code editor.
+
+2. Create a virtual environment to isolate the project dependencies:
+
+   ```bash
+   python3 -m venv .venv
+   ```
+
+3. Activate the virtual environment.
+
+   For macOS and Linux:
+
+   ```bash
+   source .venv/bin/activate
+   ```
+
+   For Windows PowerShell:
+
+   ```powershell
+   .venv\Scripts\Activate.ps1
+   ```
+
+4. Install the required dependencies from the project's `requirements.txt` file:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+5. Create a local `.env` file using the provided `.env.example` file.
+
+   For macOS and Linux:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   For Windows PowerShell:
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+6. Generate a unique Django secret key:
+
+   ```bash
+   python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+   ```
+
+7. Configure the environment variables within the `.env` file.
+
+   | Environment variable | Purpose |
+   | --- | --- |
+   | `SECRET_KEY` | Unique Django secret key |
+   | `ALLOWED_HOSTS` | Permitted application hostnames |
+   | `CSRF_TRUSTED_ORIGINS` | Trusted application origins |
+   | `STRIPE_PUBLIC_KEY` | Stripe test publishable key |
+   | `STRIPE_SECRET_KEY` | Stripe test secret key |
+   | `STRIPE_WEBHOOK_SECRET` | Stripe webhook secret, if required |
+
+   For local development, set `ALLOWED_HOSTS` to `localhost,127.0.0.1`.
+
+   Sensitive credentials must not be committed to GitHub. The `.env` file is excluded from version control through `.gitignore`.
+
+8. For local development, temporarily set `DEBUG = True` within `uninotes/settings.py`.
+
+   Before committing or deploying any changes, restore `DEBUG = False`.
+
+9. Apply the database migrations:
+
+   ```bash
+   python manage.py migrate
+   ```
+
+10. For a fresh database, load the demo subjects and study notes:
+
+    ```bash
+    python manage.py loaddata subjects studynotes
+    ```
+
+11. Start the Django development server:
+
+    ```bash
+    python manage.py runserver
+    ```
+
+12. Open the application in your browser using:
+
+    [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
+
+The application should now be accessible locally. Developers can make changes to the application using their preferred code editor.
+
+### Creating a GitHub Repository
+
+To deploy an independent copy of UniNotes, the project can be uploaded to a new GitHub repository.
+
+1. Sign into [GitHub](https://github.com/).
+2. Select the `+` icon and select `New repository`.
+3. Enter a repository name and description.
+4. Select the preferred repository visibility.
+5. Leave the README, licence and `.gitignore` initialisation options unselected, as these files may already be included within the project.
+6. Select `Create repository`.
+7. Copy the HTTPS URL of the newly created repository.
+
+Alternatively, the original UniNotes repository can be forked directly through GitHub.
+
+### Push the Project to GitHub
+
+If the project was cloned from the original repository, update the remote repository URL:
+
+```bash
+git remote set-url origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+```
+
+If the project was downloaded as a ZIP file, initialise Git and connect the new repository:
+
+```bash
+git init
+git branch -M main
+git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+```
+
+Replace `YOUR-USERNAME` and `YOUR-REPOSITORY` with the appropriate GitHub username and repository name.
+
+Before committing any changes, ensure that `DEBUG` is set to `False` and that sensitive credentials are excluded from version control.
+
+Check the current repository status:
+
+```bash
+git status
+```
+
+Stage the project files:
+
+```bash
+git add .
+```
+
+
+Commit the changes using a descriptive commit message:
+
+```bash
+git commit -m "chore: prepare application for deployment"
+```
+
+Push the project to GitHub:
+
+```bash
+git push origin main
+```
+
+The project is now available through the new GitHub repository and can be connected to Heroku for deployment.
+
+### Create a Heroku Application
+
+1. Navigate to the [Heroku Dashboard](https://dashboard.heroku.com/).
+2. Sign into your Heroku account.
+3. Select `New` and then `Create new app`.
+4. Enter a unique application name.
+5. Select the preferred region.
+6. Select `Create app`.
+
 ### Deploy to Heroku
 
 1. Connect the UniNotes GitHub repository to your Heroku app and select the branch you want to deploy.
 2. Attach a Heroku PostgreSQL database and confirm that `DATABASE_URL` is available in the app's Config Vars.
-3. Set `DEBUG=False`, add the Heroku hostname to `ALLOWED_HOSTS`, and configure `SECRET_KEY` and the Stripe test keys in Config Vars.
+3. Ensure that `DEBUG = False` is set within `uninotes/settings.py`, add the Heroku hostname to `ALLOWED_HOSTS`, and configure `CSRF_TRUSTED_ORIGINS`, `SECRET_KEY` and the Stripe test keys in Config Vars.
 4. Deploy the selected branch. The project's `Procfile` starts Django with Gunicorn.
 5. Apply the database migrations from your terminal. Replace `YOUR_HEROKU_APP_NAME` with the app name shown in your Heroku dashboard.
 
