@@ -86,7 +86,7 @@ The main areas I considered during testing were:
 
 Automated Django testing is documented in this section, while manual testing, browser compatibility and validation are documented separately.
 
-#### Automated Testing
+#### ▸ Automated Testing
 
 Automated testing involves writing code that checks whether specific parts of an application behave as expected.
 
@@ -100,7 +100,7 @@ This helps identify regressions, where previously working functionality stops be
 
 I organised the tests into separate classes to make them easier to understand and maintain.
 
-#### Manual Testing
+#### ▸ Manual Testing
 
 Manual testing involves interacting with the application through a browser to check whether features work correctly.
 
@@ -113,7 +113,7 @@ Unlike automated tests, manual testing allows me to observe the application from
 The detailed manual testing results are documented separately in the Manual Testing section.
 
 
-#### Test-Driven Development (TDD)
+#### ▸ Test-Driven Development (TDD)
 
 Test-Driven Development is a software development approach where automated tests are written before implementing the functionality they are intended to assess.
 
@@ -127,7 +127,7 @@ Although I did not consistently follow a strict test-first approach throughout t
 
 This allowed me to define the expected behaviour before implementing the correction.
 
-##### Identification of the Stripe Checkout Limitation
+##### ▸ Identification of the Stripe Checkout Limitation
 
 During the review of the Stripe API integration, I identified that the `create_checkout_session()` function did not contain exception handling around the Stripe Checkout session creation request.
 
@@ -142,7 +142,7 @@ The expected behaviour was that:
 - The user should be redirected to the relevant study note page.
 - An unsuccessful checkout session should not create a purchase record.
 
-##### RED Stage - Writing the Failing Test
+##### ▸ RED Stage - Writing the Failing Test
 
 Before modifying the checkout view, I created a new automated test within:
 
@@ -211,7 +211,7 @@ I committed the failing test separately before implementing the correction.
 
 This provided version control evidence that the test was written before the functionality required to make it pass.
 
-##### GREEN Stage - Implementing the Correction
+##### ▸ GREEN Stage - Implementing the Correction
 
 Following the unsuccessful test, I modified the `create_checkout_session()` function within:
 
@@ -246,7 +246,7 @@ The test passed, demonstrating that the application handled the simulated Stripe
 
 I committed the correction separately from the original failing test.
 
-##### REFACTOR Stage - Code Quality Review
+##### ▸ REFACTOR Stage - Code Quality Review
 
 Following the successful GREEN stage, I reviewed the implementation to assess its readability, maintainability and consistency with the existing codebase.
 
@@ -271,7 +271,7 @@ python3 -m flake8 checkout/views.py checkout/tests.py
 
 No additional refactoring was considered necessary because the implementation was readable and followed the existing structure of the checkout view.
 
-##### Regression Testing
+##### ▸ Regression Testing
 
 Following the implementation of Stripe exception handling, I executed the complete Django automated test suite using:
 
@@ -298,7 +298,7 @@ This was particularly important because the modification was made within the che
 
 The successful regression testing demonstrated that the new exception handling functionality worked without negatively affecting the existing functionality covered by the automated test suite.
 
-##### TDD Version Control Evidence
+##### ▸ TDD Version Control Evidence
 
 To demonstrate that the automated test was written before the correction was implemented, I created separate Git commits for the RED and GREEN stages.
 
@@ -316,7 +316,7 @@ Further information regarding the individual commits is available within the [Ve
 
 The original issue and technical correction are documented within [Stripe Checkout API Error Handling](bug-fixes.md#stripe-checkout-api-error-handling).
 
-##### Test-Driven Development Evaluation
+##### ▸ Test-Driven Development Evaluation
 
 Applying test-driven development to the Stripe Checkout error handling functionality allowed me to define the expected behaviour before modifying the existing application code.
 
@@ -346,7 +346,7 @@ Overall, applying TDD improved my understanding of automated testing, defensive 
 
 ### Automated Django Tests
 
-#### Automated Testing Overview
+#### ▸ Automated Testing Overview
 
 I used Django's `TestCase` class to test important parts of UniNotes.
 
@@ -376,7 +376,7 @@ For example, the `RevisionCrudTests` class focuses on creating, reading, updatin
 
 The `CheckoutTests` class focuses on the Stripe payment workflow.
 
-#### Django Test Environment
+#### ▸ Django Test Environment
 
 Django provides a separate test environment so that automated tests do not permanently change the application's normal development database.
 
@@ -418,7 +418,7 @@ notes/tests.py
 
 The `StudyNoteModelTests` class contains two tests.
 
-##### Study Note String Representation
+##### ▸ Study Note String Representation
 
 The first test checks whether converting a study resource into a string returns its title.
 
@@ -432,7 +432,7 @@ def test_note_string_returns_title(self):
 
 This is useful because Django uses string representations in areas such as the administration interface.
 
-##### Study Note Absolute URL
+##### ▸ Study Note Absolute URL
 
 The second test checks whether the study resource generates the correct detail page URL.
 
@@ -451,7 +451,7 @@ This verifies that the model's `get_absolute_url()` method returns the expected 
 
 These tests check two important behaviours of the `StudyNote` model.
 
-#### Form Validation Tests
+#### ▸ Form Validation Tests
 
 The `RevisionNoteFormTests` class contains a test that checks whether valid revision note information is accepted.
 
@@ -476,13 +476,13 @@ The test is important because creating personal revision notes is one of the mai
 
 Additional automated tests could be introduced for missing fields, invalid attachments and file size restrictions.
 
-#### Authentication and Access Tests
+#### ▸ Authentication and Access Tests
 
 The `AuthenticationAndAccessTests` class contains five tests.
 
 These check whether users are redirected correctly and whether protected features require appropriate access.
 
-##### Purchase History Requires Login
+##### ▸ Purchase History Requires Login
 
 The first test checks that anonymous users cannot directly access purchase history.
 
@@ -497,7 +497,7 @@ def test_purchase_page_requires_login(self):
 
 The expected response is HTTP 302 because anonymous users should be redirected to the login page.
 
-##### Revision Notes Require Login
+##### ▸ Revision Notes Require Login
 
 The second test checks that anonymous users are redirected when trying to access the personal revision notes list.
 
@@ -512,7 +512,7 @@ def test_revision_page_requires_login(self):
 
 This helps verify that personal revision notes are protected by authentication.
 
-##### Registration Redirects Logged-In Users
+##### ▸ Registration Redirects Logged-In Users
 
 The third test checks that a user who is already authenticated is redirected away from the registration page.
 
@@ -535,7 +535,7 @@ def test_register_page_redirects_logged_in_user(self):
 
 This tests the behaviour implemented using the custom `anonymous_required` decorator.
 
-##### Login Redirects Logged-In Users
+##### ▸ Login Redirects Logged-In Users
 
 The fourth test checks that users who are already logged in are redirected away from the login page.
 
@@ -558,7 +558,7 @@ def test_login_page_redirects_logged_in_user(self):
 
 This verifies the expected navigation behaviour for authenticated users.
 
-##### Download Requires a Purchase
+##### ▸ Download Requires a Purchase
 
 The fifth test checks that a logged-in user cannot download a paid study resource without a matching purchase record.
 
@@ -586,13 +586,13 @@ The expected response is HTTP 404 because the user does not have a matching purc
 
 This tests an important access restriction within the application.
 
-#### Revision Note CRUD Tests
+#### ▸ Revision Note CRUD Tests
 
 The `RevisionCrudTests` class contains five tests.
 
 These check the main CRUD operations and ownership protection for personal revision notes.
 
-##### Create Revision Note
+##### ▸Create Revision Note
 
 The creation test sends a POST request containing revision note information.
 
@@ -617,7 +617,7 @@ self.assertEqual(
 
 This helps verify that the view saves the revision note and assigns ownership correctly.
 
-##### Read Revision Note
+##### ▸ Read Revision Note
 
 The read test creates a revision note belonging to the authenticated user.
 
@@ -639,7 +639,7 @@ self.assertEqual(
 
 This checks that the user can access their own revision note.
 
-##### Update Revision Note
+##### ▸ Update Revision Note
 
 The update test creates a revision note and submits new information through the edit view.
 
@@ -656,7 +656,7 @@ self.assertEqual(
 
 This confirms that the submitted title was updated in the database.
 
-##### Delete Revision Note
+##### ▸ Delete Revision Note
 
 The deletion test creates a revision note and sends a POST request to the deletion view.
 
@@ -672,7 +672,7 @@ self.assertFalse(
 
 This verifies that the deletion operation removes the expected record.
 
-##### Ownership Protection
+##### ▸ Ownership Protection
 
 The final CRUD test checks that one user cannot access another user's revision note.
 
@@ -698,7 +698,7 @@ The expected response is HTTP 404 because the note does not belong to the authen
 
 This tests the ownership protection implemented in the revision note views.
 
-#### Stripe Checkout Tests
+#### ▸ Stripe Checkout Tests
 
 The checkout tests are stored in:
 
@@ -712,7 +712,7 @@ These use Python's `unittest.mock` functionality to simulate Stripe API response
 
 This allows the application to be tested without making real payments.
 
-##### Checkout Session Redirect Test
+##### ▸ Checkout Session Redirect Test
 
 The first test is:
 
@@ -742,7 +742,7 @@ self.assertEqual(
 
 This checks that the checkout view returns the correct redirect response.
 
-##### Successful Payment Creates Purchase
+##### ▸ Successful Payment Creates Purchase
 
 The second test is:
 
@@ -776,7 +776,7 @@ This tests the purchase creation process using mocked Stripe information.
 It does not represent a real Stripe transaction.
 
 
-##### Stripe Checkout API Error Handling Test
+##### ▸ Stripe Checkout API Error Handling Test
 
 The third checkout test is:
 
@@ -800,7 +800,7 @@ The test was developed using a test-driven development approach, where the faili
 
 Further details and supporting evidence are available within the [Test-Driven Development](#test-driven-development-tdd) section.
 
-#### Previously Identified Automated Test Problems
+#### ▸ Previously Identified Automated Test Problems
 
 During development, automated testing helped me identify unexpected behaviour and configuration problems.
 
@@ -808,7 +808,7 @@ Some problems were related to the application code, while others involved the te
 
 I investigated the errors by reading the terminal output and reviewing the affected Python files.
 
-##### Bug 1: Missing Static File Manifest During Notes Testing
+##### ▸ Bug 1: Missing Static File Manifest During Notes Testing
 
 When I ran the notes application tests, I encountered three errors.
 
@@ -844,13 +844,13 @@ Ran 13 tests in 4.895s
 FAILED (errors=3)
 ```
 
-###### Original Error Screenshot
+###### ▸ Original Error Screenshot
 
 ![Original Notes Test Errors](../static/images/testing/automated-testing/notes-tests-staticfiles-error.png)
 
 *Picture 46: The original automated notes test run reported three errors caused by a missing static file manifest entry for css/style.css. The remaining 10 tests passed.*
 
-###### Why the Error Occurred
+###### ▸ Why the Error Occurred
 
 After reviewing the traceback, I identified that the errors were related to the static file storage configuration.
 
@@ -872,7 +872,7 @@ The revision note detail test encountered the same error because it attempted to
 
 This showed that the three errors were related to the test environment rather than failed permission assertions.
 
-###### How I Fixed the Error
+###### ▸ How I Fixed the Error
 
 To resolve the problem, I updated:
 
@@ -954,7 +954,7 @@ It addresses the manifest error encountered when rendering the revision note det
 
 I did not change the existing test methods because their intended functionality remained the same.
 
-###### Why I Chose This Solution
+###### ▸ Why I Chose This Solution
 
 I chose `override_settings()` because I wanted to solve the testing problem without changing how UniNotes serves static files in production.
 
@@ -970,7 +970,7 @@ This means the fix is limited to the test environment.
 
 It also avoids unnecessary changes to the application's views, models and templates.
 
-###### Retesting the Notes Application
+###### ▸ Retesting the Notes Application
 
 After updating `notes/tests.py`, the relevant command for retesting is:
 
@@ -984,13 +984,13 @@ The changes have been made to the test code.
 
 The final retest result must be recorded using the actual output from the new test run.
 
-###### Notes Automated Tests After Fix
+###### ▸ Notes Automated Tests After Fix
 
 ![Notes Automated Tests After Fix](../static/images/testing/automated-testing/notes-tests.png)
 
 *Picture 47: The notes application automated tests were rerun after updating the storage configuration. The terminal output provides evidence of the actual retest results.*
 
-###### What I Learned
+###### ▸ What I Learned
 
 This bug helped me understand the difference between production settings and automated testing settings.
 
@@ -1002,7 +1002,7 @@ This demonstrated the importance of reading the full error message rather than a
 
 I also learned how Django's `override_settings()` decorator can be used to create a suitable test environment without changing the production configuration.
 
-##### Bug 2: Stripe Checkout Redirect Status
+##### ▸ Bug 2: Stripe Checkout Redirect Status
 
 During an earlier checkout test run, the following test failed:
 
@@ -1037,7 +1037,7 @@ The test checks both the redirect status and the destination URL.
 
 A successful retest is required to verify that the updated implementation behaves as expected.
 
-##### Bug 3: Static File Manifest During Checkout Tests
+##### ▸ Bug 3: Static File Manifest During Checkout Tests
 
 The earlier checkout tests also encountered a missing static file manifest error.
 
@@ -1053,9 +1053,9 @@ The test-specific configuration prevents manifest-based static file storage from
 
 The production WhiteNoise configuration remains separate.
 
-#### Automated Test Results
+#### ▸ Automated Test Results
 
-##### Confirmed full-suite result
+##### ▸ Confirmed full-suite result
 
 I ran `python manage.py test -v 2` after correcting the checkout redirect and test static-file configuration.
 
@@ -1075,7 +1075,7 @@ The latest recorded results are:
 
 The updated terminal output and supporting evidence can be found in the [Regression Testing](#regression-testing) section.
 
-##### Notes Application Test Results
+##### ▸ Notes Application Test Results
 
 The initial notes application test run produced the following confirmed results:
 
@@ -1097,7 +1097,7 @@ Following the corrections to the test configuration, I executed the complete aut
 
 All 13 notes application tests passed successfully without any failures or errors. This confirmed that the previously identified static file configuration errors had been resolved.
 
-##### Checkout Application Test Results
+##### ▸ Checkout Application Test Results
 
 The earlier checkout test run identified:
 
@@ -1112,13 +1112,13 @@ I later introduced an additional automated test using a Test-Driven Development 
 
 The latest regression testing confirmed that all three checkout application tests passed without any failures or errors.
 
-###### Checkout Automated Testing Screenshot
+###### ▸ Checkout Automated Testing Screenshot
 
 ![Checkout Automated Tests](../static/images/testing/automated-testing/checkout-tests.png)
 
 *Picture 48: The checkout application automated tests were executed to evaluate Stripe Checkout redirection and purchase creation. The terminal output shows the recorded test outcomes.*
 
-##### Full Django Test Suite
+##### ▸ Full Django Test Suite
 
 The complete test suite can be executed using:
 
@@ -1140,13 +1140,13 @@ The supporting evidence for the latest test run can be found in the [Regression 
 
 The complete automated test suite will be executed again before the final deployment to ensure that any further changes have not introduced regressions.
 
-###### Full Automated Test Suite Screenshot
+###### ▸ Full Automated Test Suite Screenshot
 
 ![Complete Django Test Suite](../static/images/testing/automated-testing/full-test-suite.png)
 
 *Picture 49: The full Django automated test suite was executed to check the application's test cases together. The terminal output provides evidence of the overall results.*
 
-#### Automated Testing Limitations
+#### ▸ Automated Testing Limitations
 
 Although UniNotes contains tests for important features, the automated test suite does not cover every possible situation.
 
@@ -1169,7 +1169,7 @@ Additional tests could be introduced for:
 
 These tests would improve coverage and help identify more problems during development.
 
-#### Automated Testing Evaluation
+#### ▸ Automated Testing Evaluation
 
 Overall, automated testing helped me evaluate important functionality within UniNotes.
 
@@ -1353,7 +1353,7 @@ both versions behaved consistently.
 
 ### Local Terminal Issue and Resolution
 
-#### Problem
+#### ▸ Problem
 
 When preparing to run the local Django checks, I entered:
 
@@ -1370,12 +1370,12 @@ zsh: command not found: python
 
 I repeated the commands several times, but the same error appeared.
 
-#### Cause
+#### ▸ Cause
 
 The project's virtual environment was not active. The terminal could
 not find the `python` command in the current shell environment.
 
-#### Fix
+#### ▸ Fix
 
 I opened the project folder and activated its virtual environment:
 
@@ -1400,7 +1400,7 @@ To start the local application, I used:
 python manage.py runserver
 ```
 
-#### Result
+#### ▸ Result
 
 Activating the virtual environment resolved the
 `zsh: command not found: python` error. The commands could run, and
@@ -1421,7 +1421,7 @@ I captured the VS Code terminal output after running the Django verification com
 
 The second image is the final verification after fixing bugs on the 10/11/2026 at 4.10 PM.
 
-#### Final Production Security Verification
+#### ▸ Final Production Security Verification
 
 Following the production security review, I verified that the Django SECRET_KEY was loaded directly from a protected environment variable on Heroku.
 
@@ -1429,7 +1429,7 @@ The results confirmed that DEBUG was disabled, PostgreSQL was connected, the sec
 
 ![Final Production Security Verification](../static/images/testing/production-security-final.png)
 
-#### Production Configuration Testing Results
+#### ▸ Production Configuration Testing Results
 
 The purpose of this test was to make sure that UniNotes was correctly and securely configured in the production environment. I ran the Django verification command directly on Heroku rather than testing against my local development environment.
 
@@ -1439,19 +1439,19 @@ The purpose of this test was to make sure that UniNotes was correctly and secure
 | PostgreSQL database connection | Successfully connected | Successfully connected | Pass |
 | SECRET_KEY configured | True | True | Pass |
 
-#### Explanation of Results
+####▸  Explanation of Results
 
 - **DEBUG mode:** The terminal output confirmed that `DEBUG` was set to `False` in the deployed application. This is important because enabling DEBUG in production could expose detailed error messages and sensitive information about the application to users.
 - **Database connection:** The output confirmed that UniNotes successfully connected to the PostgreSQL database on Heroku rather than using the local SQLite database.
 - **Secret key:** The output confirmed that Django had a configured secret key. I used a Boolean check to verify that the key existed without displaying its actual value in the terminal or exposing it in my documentation.
 
-#### Security Configuration
+#### ▸ Security Configuration
 
 Sensitive configuration values are designed to be managed through environment variables in `settings.py`. The local `.env` file is excluded from version control through `.gitignore`.
 
 Further information about the security measures implemented throughout the application can be found in my [Code Quality and Security documentation](code-quality.md).
 
-#### Conclusion
+#### ▸ Conclusion
 
 Both screenshots provide evidence that the tested Heroku deployment was running with DEBUG disabled and PostgreSQL successfully connected. The second screenshot also confirms that a Django secret key was configured.
 
@@ -1497,7 +1497,7 @@ The note titles stayed as `h3` headings because the shared card template is also
 
 After deploying the fix, I copied the live Browse page source again and reran the checker. The heading error cleared and the final check reported **0 HTML errors**.
 
-#### HTML09 – Revision Detail Heading Warnings
+#### ▸ HTML09 – Revision Detail Heading Warnings
 
 I forgot to take a screenshot of the initial check, so I recorded the two warnings in writing:
 
@@ -1548,7 +1548,7 @@ The main responsibilities of the JavaScript code include:
 
 The purpose of carrying out JavaScript validation was to identify potential coding issues and improve the overall quality, readability and maintainability of the JavaScript code.
 
-#### Initial JavaScript Validation
+#### ▸ Initial JavaScript Validation
 
 During the initial validation, JSLint identified a total of 15 warnings within the JavaScript code.
 
@@ -1568,7 +1568,7 @@ Although these warnings did not necessarily indicate that the JavaScript was una
 
 *Figure: Initial JavaScript validation results showing 15 warnings identified by JSLint.*
 
-#### Correction 1 - Undeclared Document and Window Objects
+#### ▸ Correction 1 - Undeclared Document and Window Objects
 
 One of the main issues identified during JavaScript validation was that JSLint reported the `document` and `window` objects as undeclared.
 
@@ -1617,7 +1617,7 @@ Instead, configuring JSLint allowed the validator to recognise the intended exec
 
 This helped me understand the importance of configuring validation tools according to the environment in which the code is intended to execute.
 
-#### Correction 2 - Arrow Function Complexity
+#### ▸ Correction 2 - Arrow Function Complexity
 
 Another issue identified during JavaScript validation was the use of arrow functions within several event listeners and supporting functions.
 
@@ -1669,7 +1669,7 @@ Therefore, replacing the arrow functions with traditional functions did not inte
 
 This change can be considered a form of code refactoring because I improved the structure and readability of the existing code without introducing additional functionality.
 
-#### Correction 3 - Line Length
+#### ▸ Correction 3 - Line Length
 
 JSLint also identified a conditional statement that exceeded the recommended maximum line length of 80 characters.
 
@@ -1706,7 +1706,7 @@ Therefore, this change only affected the formatting of the code rather than its 
 
 This also improves maintainability because individual conditions can be reviewed and modified more easily during future development.
 
-#### Correction 4 - Ternary Operator Formatting
+#### ▸ Correction 4 - Ternary Operator Formatting
 
 After making the initial corrections, I carried out further JavaScript validation to identify whether the original warnings had been resolved.
 
@@ -1750,7 +1750,7 @@ The condition and both possible outcomes remained unchanged.
 
 Therefore, this correction did not intentionally change how the navigation menu operated or how its accessibility label was updated.
 
-#### JavaScript Retesting
+#### ▸ JavaScript Retesting
 
 After making the corrections, I submitted the updated JavaScript code to JSLint again to check whether the identified warnings had been resolved.
 
@@ -1769,7 +1769,7 @@ The following screenshot shows the final JavaScript validation results after the
 
 *Figure: Final JavaScript validation results following the correction of the warnings identified by JSLint.*
 
-#### JavaScript Validation Summary
+#### ▸ JavaScript Validation Summary
 
 | Testing Criteria | Result |
 |---|---|
@@ -1783,7 +1783,7 @@ The following screenshot shows the final JavaScript validation results after the
 | Ternary Operator Warnings | Resolved |
 | Overall Validation Status | Passed |
 
-#### JavaScript Validation Evaluation
+#### ▸ JavaScript Validation Evaluation
 
 Carrying out JavaScript validation helped me identify several areas where the quality, readability and consistency of my JavaScript code could be improved.
 
@@ -1830,14 +1830,14 @@ As UniNotes was developed using the Django framework, Python is responsible for 
 
 Therefore, maintaining consistent Python coding standards was important throughout the development of the application.
 
-#### Validation Tool
+#### ▸ Validation Tool
 
 I used Flake8 to carry out Python validation across the UniNotes project.
 
 
 I selected Flake8 because it allowed me to validate multiple Python files simultaneously through the terminal rather than manually submitting each Python file to an online validator.
 
-#### Validation Environment
+#### ▸ Validation Environment
 
 Before carrying out the validation, I activated the virtual environment associated with the UniNotes project using the following command:
 
@@ -1865,7 +1865,7 @@ The following versions were identified during the validation process:
 
 Using the project's virtual environment allowed me to carry out validation within an isolated Python environment without unnecessarily modifying the global Python environment.
 
-#### Python Validation Process
+#### ▸ Python Validation Process
 
 I executed the following command from the root directory of the UniNotes project:
 
@@ -1892,7 +1892,7 @@ I excluded these directories because the purpose of the validation was to assess
 
 This helped ensure that the validation process remained focused on the relevant application code.
 
-#### Python Validation Results
+#### ▸ Python Validation Results
 
 After executing the initial Flake8 validation command, no coding violations were displayed within the terminal.
 
@@ -1916,7 +1916,7 @@ This confirmed that Flake8 did not identify any coding violations within the Pyt
 
 Unlike the JavaScript validation process, no additional coding corrections were required following Python validation because no violations were reported.
 
-#### Python Validation Evidence
+#### ▸ Python Validation Evidence
 
 The screenshot below demonstrates the activation of the Python virtual environment, confirmation of the installed Flake8 dependencies, execution of the validation commands and the final result of zero reported coding violations.
 
@@ -1924,7 +1924,7 @@ The screenshot below demonstrates the activation of the Python virtual environme
 
 *Figure: Python PEP8 validation using Flake8, demonstrating zero reported coding violations within the selected Python source files of the UniNotes project.*
 
-#### Python Validation Summary
+#### ▸ Python Validation Summary
 
 | Validation Criteria | Result |
 |---|---|
@@ -1938,7 +1938,7 @@ The screenshot below demonstrates the activation of the Python virtual environme
 | Coding Corrections Required | None identified |
 | Overall Validation Status | Passed |
 
-#### Python Validation Evaluation
+#### ▸ Python Validation Evaluation
 
 Carrying out Python validation allowed me to assess the quality, consistency and maintainability of the Python source code developed for UniNotes.
 
@@ -2139,19 +2139,19 @@ No browser-specific compatibility issues were identified during the testing perf
 
 ### Browser Compatibility Screenshot Evidence
 
-#### Google Chrome
+#### ▸ Google Chrome
 
 ![UniNotes browser compatibility testing using Google Chrome](../static/images/testing/browser-testing/chrome-browser-testing.png)
 
 *Figure: UniNotes displaying correctly within Google Chrome.*
 
-#### Safari
+#### ▸ Safari
 
 ![UniNotes browser compatibility testing using Safari](../static/images/testing/browser-testing/safari-browser-testing.png)
 
 *Figure: UniNotes displaying correctly within Safari.*
 
-#### Mozilla Firefox
+#### ▸ Mozilla Firefox
 
 ![UniNotes browser compatibility testing using Mozilla Firefox](../static/images/testing/browser-testing/firefox-browser-testing.png)
 
@@ -2254,12 +2254,12 @@ The testing focused on whether users could navigate the application, understand 
 
 ### Accessibility Screenshot Evidence
 
-#### Keyboard Focus Indicator
+#### ▸ Keyboard Focus Indicator
 
 ![Visible keyboard focus indicator](../static/images/testing/accessibility-testing/keyboard-testing-focus.png)
 *Figure: Visible focus indicator when navigating UniNotes using the keyboard.*
 
-#### Skip-to-Content Link
+#### ▸ Skip-to-Content Link
 
 ![Accessible skip-to-content link](../static/images/testing/accessibility-testing/skip-link.png)
 
@@ -2348,7 +2348,7 @@ These classifications were used to evaluate the results and identify areas requi
 
 ### Initial Lighthouse Testing
 
-#### Homepage - Mobile
+#### ▸ Homepage - Mobile
 
 ![Initial homepage mobile Lighthouse results](../static/images/testing/lighthouse-testing/lighthouse-home-mobile-before.png)
 
@@ -2360,7 +2360,7 @@ Although the application remained functional, the performance score indicated th
 
 The Lighthouse report identified image optimisation as an area requiring improvement.
 
-#### Subjects Page - Mobile
+#### ▸ Subjects Page - Mobile
 
 ![Initial subjects page mobile Lighthouse results](../static/images/testing/lighthouse-testing/lighthouse-subjects-mobile-before.png)
 
@@ -2370,7 +2370,7 @@ The subjects page also received a lower performance score.
 
 This indicated that the performance issue was not restricted to the homepage and that other pages containing images could benefit from further optimisation.
 
-#### Login Page - Mobile
+#### ▸ Login Page - Mobile
 
 ![Login page mobile Lighthouse results](../static/images/testing/lighthouse-testing/lighthouse-login-mobile.png)
 
@@ -2424,7 +2424,7 @@ Following the image optimisation process, I repeated the Lighthouse assessments 
 
 The purpose of retesting was to determine whether reducing image file sizes improved the performance of the affected pages.
 
-#### Homepage - Mobile After Optimisation
+#### ▸ Homepage - Mobile After Optimisation
 
 ![Homepage mobile Lighthouse results after image optimisation](../static/images/testing/lighthouse-testing/lighthouse-home-mobile-after.png)
 
@@ -2434,7 +2434,7 @@ The subsequent Lighthouse assessment demonstrated an improvement in homepage per
 
 Although the performance score improved, it remained below the threshold of 90 required to achieve the good performance classification.
 
-#### Subjects Page - Mobile After Optimisation
+#### ▸ Subjects Page - Mobile After Optimisation
 
 ![Subjects page mobile Lighthouse results after image optimisation](../static/images/testing/lighthouse-testing/lighthouse-subjects-mobile-after.png)
 
@@ -2452,7 +2452,7 @@ Following the image optimisation process, I conducted additional Lighthouse asse
 
 The purpose of desktop testing was to assess application performance under different simulated device conditions and compare the results against the mobile assessments.
 
-#### Homepage - Desktop
+#### ▸ Homepage - Desktop
 
 ![Homepage desktop Lighthouse results](../static/images/testing/lighthouse-testing/lighthouse-home-desktop.png)
 
@@ -2462,7 +2462,7 @@ The homepage achieved a desktop performance score of 96 out of 100.
 
 This falls within the good performance classification and demonstrates that the homepage performed effectively under the desktop testing conditions.
 
-#### Subjects Page - Desktop
+#### ▸ Subjects Page - Desktop
 
 ![Subjects page desktop Lighthouse results](../static/images/testing/lighthouse-testing/lighthouse-subject-desktop.png)
 
@@ -2472,7 +2472,7 @@ The subjects page also achieved a desktop performance score of 96 out of 100.
 
 This demonstrated that both image-heavy pages achieved good performance results under the desktop testing conditions.
 
-#### Login Page - Desktop
+#### ▸ Login Page - Desktop
 
 ![Login page desktop Lighthouse results](../static/images/testing/lighthouse-testing/lighthouse-login-desktop.png)
 
@@ -2482,7 +2482,7 @@ The desktop login page assessment was conducted to provide additional evidence o
 
 The login page was included as a comparison against the homepage and subjects page because it did not contain the same volume of image assets.
 
-### Lighthouse Testing Results
+###  Lighthouse Testing Results
 
 | Test ID | Page | Device | Testing Stage | Performance Score | Outcome |
 |---|---|---|---|---|---|
@@ -2608,7 +2608,7 @@ The remaining limitations were evaluated according to their impact on the applic
 
 ### Known Issues
 
-#### Mobile Performance Optimisation
+#### ▸ Mobile Performance Optimisation
 
 **Issue Identified**
 
@@ -2668,7 +2668,7 @@ The full technical investigations, corrections and supporting evidence are docum
 
 ### Testing Limitations
 
-#### Browser Compatibility Limitations
+#### ▸ Browser Compatibility Limitations
 
 **Limitation**
 
@@ -2696,7 +2696,7 @@ I therefore prioritised testing across different rendering engines rather than t
 
 Future development could include automated cross-browser testing using Playwright or Selenium and additional testing across different operating systems and browser versions.
 
-#### Responsive Design Testing Limitations
+#### ▸ Responsive Design Testing Limitations
 
 **Limitation**
 
@@ -2724,7 +2724,7 @@ I prioritised correcting the identified navigation issue rather than attempting 
 
 Future development could include physical device testing and automated responsive testing across a wider range of screen sizes and device configurations.
 
-#### Accessibility Testing Limitations
+#### ▸ Accessibility Testing Limitations
 
 **Limitation**
 
@@ -2758,7 +2758,7 @@ Future development could include:
 - Accessibility testing involving users with different accessibility requirements.
 - A more comprehensive assessment against WCAG success criteria.
 
-#### Automated Testing Limitations
+#### ▸ Automated Testing Limitations
 
 **Limitation**
 
@@ -2786,7 +2786,7 @@ Given the available development timeframe, I considered a combination of automat
 
 Future development could include expanding automated test coverage, introducing additional edge-case tests and implementing automated end-to-end browser testing.
 
-#### Performance Testing Coverage Limitations
+#### ▸ Performance Testing Coverage Limitations
 
 **Limitation**
 
@@ -2814,7 +2814,7 @@ This provided evidence of the effectiveness of the correction whilst keeping the
 
 Future development could include automated Lighthouse assessments across all application pages and continuous performance monitoring to identify performance regressions.
 
-#### Scalability and Load Testing Limitations
+#### ▸ Scalability and Load Testing Limitations
 
 **Limitation**
 
@@ -2893,7 +2893,7 @@ Following the completion of the remaining development tasks, I deployed the fina
 
 I repeated the main application tests in both the local development environment and the deployed production environment to ensure that the functionality remained consistent and that the latest changes had not introduced any new errors.
 
-#### Final Deployment Information
+#### ▸ Final Deployment Information
 
 | Deployment information | Details |
 | --- | --- |
@@ -2911,7 +2911,7 @@ The Heroku release history confirms that release v115 was deployed using Git com
 
 The release history also shows that the SECRET_KEY environment variable was configured in release v112 before the final application deployment.
 
-#### Final Application Verification
+#### ▸ Final Application Verification
 
 The main application functionality was tested again in both environments to confirm that the deployed application behaved consistently with the local development version.
 
@@ -2937,7 +2937,7 @@ The main application functionality was tested again in both environments to conf
 
 The results confirmed that the main functionality of UniNotes worked consistently across both the local development and production environments.
 
-#### Final Code Review and Internal Links
+#### ▸ Final Code Review and Internal Links
 
 Before completing the final deployment, I reviewed the source code to identify unnecessary commented-out executable code and broken internal links.
 
@@ -2953,7 +2953,7 @@ Relevant explanatory comments were retained throughout the source code to improv
 
 The final navigation checks confirmed that users could access the main pages and features without encountering broken internal links.
 
-#### Final Production Security Verification
+#### ▸ Final Production Security Verification
 
 I repeated the production configuration checks directly within the Heroku environment to ensure that UniNotes was using the correct production settings.
 
@@ -2980,7 +2980,7 @@ The local .env file is excluded from version control through the .gitignore file
 
 Further information regarding environment variables, security measures and application configuration can be found in the [Code Quality documentation](code-quality.md).
 
-#### Final Deployment Evidence
+#### ▸ Final Deployment Evidence
 
 ![Final Heroku Deployment](../static/images/testing/final-heroku-deployment.png)
 
@@ -2990,7 +2990,7 @@ The screenshot above shows the Heroku release history, including the final verif
 
 The screenshot above demonstrates that DEBUG was disabled, PostgreSQL was connected, the Django secret key was loaded from an environment variable and secure cookies were enabled.
 
-#### Final Deployment Conclusion
+#### ▸ Final Deployment Conclusion
 
 The final deployment verification confirmed that the main functionality of UniNotes worked as expected in both the local development and Heroku production environments.
 

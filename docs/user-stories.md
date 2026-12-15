@@ -177,7 +177,7 @@ Creating user stories for both audiences helped ensure that the application cons
 
 ### First-Time Visitor Goals
 
-#### User Story 1 – Primary User
+#### ▸ User Story 1 – Primary User
 
 **As a university student looking for revision resources, I want to browse the available study notes so that I can see whether UniNotes contains material that is relevant to my studies.**
 
@@ -186,7 +186,7 @@ This user story relates to the **primary target audience** because university st
 The Browse area allows users to view the available study notes without needing to search through unrelated areas of the website.
 
 
-#### User Story 2 – Secondary User
+#### ▸ User Story 2 – Secondary User
 
 **As a student visiting UniNotes for the first time, I want to explore the available subjects and study notes before creating an account so that I can decide whether the platform is useful to me.**
 
@@ -195,7 +195,7 @@ This user story relates to the **secondary target audience** because these users
 Allowing visitors to explore the available resources first reduces unnecessary barriers and helps them understand what the application provides.
 
 
-#### User Story 3 – Primary User
+#### ▸ User Story 3 – Primary User
 
 **As a university student looking for a specific revision topic, I want to search for study notes using keywords so that I can find relevant resources quickly.**
 
@@ -204,7 +204,7 @@ This relates to the **primary target audience** because students may already kno
 The search functionality reduces the amount of unrelated content users need to manually browse.
 
 
-#### User Story 4 – Secondary User
+#### ▸ User Story 4 – Secondary User
 
 **As a student exploring the platform, I want to filter study notes by subject so that I can quickly see whether resources are available for an area I am studying.**
 
@@ -213,14 +213,14 @@ This relates to the **secondary target audience** because a potential user may w
 Subject filtering provides a simple way of narrowing the available resources.
 
 
-#### User Story 5 – Primary User
+#### ▸ User Story 5 – Primary User
 
 **As a university student, I want to view detailed information about a study note so that I can understand what the resource contains before deciding whether to purchase it.**
 
 This relates to the **primary target audience** because students need enough information to make an informed decision before purchasing a digital resource.
 
 
-#### User Story 6 – Secondary User
+#### ▸ User Story 6 – Secondary User
 
 **As a first-time visitor, I want the website navigation to be clear and understandable so that I can easily discover the main areas of the application without needing instructions.**
 
@@ -231,7 +231,7 @@ Clear navigation helps these users move between areas such as the homepage and s
 
 ### Registered User Goals
 
-#### User Story 7 – Primary User
+#### ▸ User Story 7 – Primary User
 
 **As a registered university student, I want to purchase a study note securely so that I can access revision material that supports my studies.**
 
@@ -240,7 +240,7 @@ This directly relates to the **primary target audience** because purchasing revi
 Stripe Checkout provides the payment process while the application records the completed purchase against the user's account.
 
 
-#### User Story 8 – Secondary User
+#### ▸ User Story 8 – Secondary User
 
 **As a student who has explored UniNotes and decided that it is useful, I want to register for an account so that I can access the personalised features of the website.**
 
@@ -249,7 +249,7 @@ This represents the transition of a **secondary user** from exploring the applic
 Registration allows the student to move beyond browsing resources and access functionality such as purchases and private revision notes.
 
 
-#### User Story 9 – Primary User
+#### ▸ User Story 9 – Primary User
 
 **As a registered student, I want to create my own revision notes so that I can organise personal study material within UniNotes.**
 
@@ -258,7 +258,7 @@ This relates to the **primary target audience** because students may want to com
 Users can create revision notes containing information such as a title, subject and written content.
 
 
-#### User Story 10 – Secondary User
+#### ▸ User Story 10 – Secondary User
 
 **As a student who has recently registered, I want the personalised areas of the website to be easy to identify so that I can understand the additional features available through my account.**
 
@@ -267,14 +267,14 @@ This relates to users who originally belonged to the **secondary target audience
 Areas such as **Revision** and **My Purchases** provide additional functionality once the user has an account.
 
 
-#### User Story 11 – Primary User
+#### ▸ User Story 11 – Primary User
 
 **As a registered student, I want to upload a supporting file to a revision note so that I can keep related revision material together.**
 
 This relates to the **primary target audience** because students may have additional files that support the written revision information stored within their notes.
 
 
-#### User Story 12 – Primary User
+#### ▸ User Story 12 – Primary User
 
 **As a registered student, I want my personal revision notes to remain private so that other users cannot view, edit or delete my study material.**
 
@@ -285,7 +285,7 @@ UniNotes uses authentication and ownership checks when users access or modify pe
 
 ### Returning User Goals
 
-#### User Story 13 – Primary User
+#### ▸ User Story 13 – Primary User
 
 **As a returning student, I want to view the study notes I have previously purchased so that I can access my revision resources again without purchasing them a second time.**
 
@@ -294,7 +294,7 @@ This directly relates to the **primary target audience** because students are li
 The **My Purchases** section provides a centralised location for previously purchased study notes.
 
 
-#### User Story 14 – Secondary User
+#### ▸ User Story 14 – Secondary User
 
 **As a returning visitor who previously explored the platform without registering, I want to search and browse the available resources again so that I can decide whether there is now a resource I want to use.**
 
@@ -303,7 +303,7 @@ This relates to the **secondary target audience** because not every visitor will
 Keeping browsing and searching accessible allows these users to continue evaluating the platform when they return.
 
 
-#### User Story 15 – Primary User
+#### ▸ User Story 15 – Primary User
 
 **As a returning registered student, I want to edit an existing revision note so that I can update my revision material as my knowledge develops.**
 
@@ -312,21 +312,21 @@ This relates to the **primary target audience** because revision material often 
 The Update functionality allows existing revision notes to be modified rather than requiring the student to create a completely new note.
 
 
-#### User Story 16 – Primary User
+#### ▸ User Story 16 – Primary User
 
 **As a returning registered student, I want to delete revision notes that I no longer need so that my personal revision area remains organised and relevant.**
 
 This relates to the **primary target audience** because students need control over the content stored within their personal revision area.
 
 
-#### User Story 17 – Secondary User
+#### ▸ User Story 17 – Secondary User
 
 **As a returning visitor, I want to continue exploring the website using clear and consistent navigation so that I can quickly return to the resources that interest me.**
 
 This relates to the **secondary target audience** because returning visitors who have not yet registered should still be able to use the main browsing functionality without difficulty.
 
 
-#### User Story 18 – Primary User
+#### ▸ User Story 18 – Primary User
 
 **As a returning registered student, I want to access and download a resource I have already purchased so that I can continue using it during future revision sessions.**
 

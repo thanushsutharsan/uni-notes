@@ -487,7 +487,7 @@ CRUD functionality is provided through the personal revision-note system.
 CRUD stands for **Create, Read, Update and Delete** and gives users full control over revision content associated with their account.
 
 
-#### Create
+#### ▸ Create
 
 Authenticated users must be able to create new revision notes.
 
@@ -503,7 +503,7 @@ The Create functionality must:
 - Provide feedback after successful creation
 
 
-#### Read
+#### ▸ Read
 
 Authenticated users must be able to view their saved revision notes.
 
@@ -518,7 +518,7 @@ The Read functionality must:
 - Protect private content from inappropriate access
 
 
-#### Update
+#### ▸ Update
 
 Authenticated users must be able to modify revision notes they previously created.
 
@@ -534,7 +534,7 @@ The Update functionality must:
 - Prevent another user from updating the note
 
 
-#### Delete
+#### ▸ Delete
 
 Authenticated users must be able to remove revision notes they no longer require.
 
@@ -555,7 +555,7 @@ Authentication is required to separate public functionality from personalised us
 UniNotes uses Django's authentication system to identify users and control access to protected areas.
 
 
-#### Anonymous User Permissions
+#### ▸ Anonymous User Permissions
 
 Users who are not logged in should be able to:
 
@@ -579,7 +579,7 @@ Anonymous users should not be able to:
 - Complete account-specific functionality without authentication
 
 
-#### Registered User Permissions
+#### ▸ Registered User Permissions
 
 Authenticated users should be able to:
 
@@ -599,7 +599,7 @@ Authenticated users should be able to:
 - Log out of their account
 
 
-#### Ownership Requirements
+#### ▸ Ownership Requirements
 
 Ownership requirements are necessary to protect personalised information.
 
@@ -622,7 +622,7 @@ The e-commerce functionality within UniNotes focuses on the sale and distributio
 The application does not sell physical products and therefore does not require functionality such as delivery addresses, shipping calculations or physical stock management.
 
 
-#### Products / Services / Purchases
+#### ▸ Products / Services / Purchases
 
 Within UniNotes, the digital **study notes** act as the products available for purchase.
 
@@ -644,7 +644,7 @@ Purchase records must:
 The application should also check for an existing purchase during the normal purchase journey to reduce unnecessary duplicate transactions.
 
 
-#### Checkout Requirements
+#### ▸ Checkout Requirements
 
 The checkout process must:
 
@@ -662,7 +662,7 @@ The checkout process must:
 12. Provide access to the resource through My Purchases.
 
 
-#### Payment Requirements
+#### ▸ Payment Requirements
 
 The payment system must:
 
@@ -864,7 +864,7 @@ The page hierarchy prioritises the areas users are most likely to need.
 
 The structure of UniNotes supports several important user journeys.
 
-#### First-Time Visitor Flow
+#### ▸ First-Time Visitor Flow
 
 ```text
 Home
@@ -882,7 +882,7 @@ Login / Authenticated Session
 Purchase or Use Revision Features
 ```
 
-#### Study Resource Purchase Flow
+#### ▸ Study Resource Purchase Flow
 
 ```text
 Browse
@@ -902,7 +902,7 @@ My Purchases
 Download Resource
 ```
 
-#### Revision Note Flow
+#### ▸ Revision Note Flow
 
 ```text
 Login
@@ -920,7 +920,7 @@ Save Changes
 
 Users can also choose to delete revision material they no longer require.
 
-#### Returning User Flow
+#### ▸ Returning User Flow
 
 ```text
 Login
@@ -974,7 +974,7 @@ Django URL routing is used to connect browser URLs to the correct views.
 UniNotes uses named URLs so that templates and Python code can refer to routes by name rather than repeatedly hard-coding URL strings.
 
 
-#### URL Naming Conventions
+#### ▸ URL Naming Conventions
 
 The project follows predictable URL naming conventions.
 
@@ -993,7 +993,7 @@ The project follows predictable URL naming conventions.
 | Authentication | `/accounts/login/` | Logs a user into the application |
 
 
-#### App URLs
+#### ▸ App URLs
 
 The main URL routes within UniNotes are:
 
@@ -1017,7 +1017,7 @@ The main URL routes within UniNotes are:
 | `/accounts/logout/` | User logout | `logout` |
 
 
-#### Dynamic URLs
+#### ▸ Dynamic URLs
 
 Dynamic URLs are used when the application needs to identify a particular database record.
 
@@ -1109,7 +1109,7 @@ UniNotes contains two custom Django apps.
 Each app has a defined responsibility within the wider project.
 
 
-#### App 1
+#### ▸ App 1
 
 The **`notes`** application contains most of the core UniNotes functionality.
 
@@ -1137,7 +1137,7 @@ The main models located within this application are:
 - `Purchase`
 
 
-#### App 2
+#### ▸ App 2
 
 The **`checkout`** application is responsible specifically for the payment process.
 
@@ -1154,7 +1154,7 @@ It manages:
 - Handling cancelled payments
 
 
-#### Why the Project Was Split Into Multiple Apps
+#### ▸ Why the Project Was Split Into Multiple Apps
 
 The project was separated into multiple Django apps to provide a clearer **separation of concerns**.
 
@@ -1191,7 +1191,7 @@ Rendered Response
 ```
 
 
-#### Models
+#### ▸ Models
 
 Models define the structure of information stored within the database.
 
@@ -1214,7 +1214,7 @@ Models define:
 - Database constraints
 
 
-#### Views
+#### ▸ Views
 
 Views contain the server-side application logic.
 
@@ -1244,7 +1244,7 @@ payment_success
 ```
 
 
-#### Templates
+#### ▸ Templates
 
 Templates control how information is presented to the user.
 
@@ -1278,7 +1278,7 @@ templates/
 `base.html` provides shared page structure so repeated elements such as navigation do not need to be recreated in every template.
 
 
-#### URLs
+#### ▸ URLs
 
 URL configuration connects each browser request with the correct Django view.
 
@@ -1422,7 +1422,7 @@ The main database fields are shown below.
 The database models were planned around the information required to support the main user journeys.
 
 
-#### Model 1
+#### ▸ Model 1
 
 The `StudyNote` model represents a digital study resource available through UniNotes.
 
@@ -1439,7 +1439,7 @@ It stores:
 - Creation date
 
 
-#### Model 2
+#### ▸ Model 2
 
 The `RevisionNote` model represents personal revision content created by an authenticated user.
 
@@ -1454,7 +1454,7 @@ It stores:
 - Last updated date
 
 
-#### Additional Models
+#### ▸ Additional Models
 
 Additional models required by UniNotes include:
 
@@ -1497,14 +1497,14 @@ It provides:
 The database uses relationships to connect related information and reduce duplication.
 
 
-#### One-to-One Relationships
+#### ▸ One-to-One Relationships
 
 The current version of UniNotes does **not require any one-to-one database relationships**.
 
 No custom model needs to have exactly one corresponding record in another model.
 
 
-#### One-to-Many Relationships
+#### ▸ One-to-Many Relationships
 
 UniNotes uses several one-to-many relationships.
 
@@ -1518,7 +1518,7 @@ UniNotes uses several one-to-many relationships.
 These relationships are implemented using Django `ForeignKey` fields.
 
 
-#### Many-to-Many Relationships
+#### ▸ Many-to-Many Relationships
 
 There are no direct Django `ManyToManyField` relationships within the current database.
 
@@ -1582,7 +1582,7 @@ User Response
 ```
 
 
-#### Front-End to Back-End Data Flow
+#### ▸ Front-End to Back-End Data Flow
 
 When a user submits information, data travels from the browser to Django.
 
@@ -1615,7 +1615,7 @@ note.owner = request.user
 This means ownership is not trusted to information supplied by the browser.
 
 
-#### Database Query Flow
+#### ▸ Database Query Flow
 
 When browsing study notes:
 
@@ -1644,7 +1644,7 @@ Search terms can match information such as:
 - Subject name
 
 
-#### CRUD Data Flow
+#### ▸ CRUD Data Flow
 
 The personal revision-note system provides the main CRUD workflow.
 

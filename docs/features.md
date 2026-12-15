@@ -30,7 +30,7 @@
 
 ### CRUD Functionality
 
-#### CRUD Overview
+#### ▸ CRUD Overview
 
 One of the main features I developed for UniNotes is the ability for registered users to create and manage their own revision notes.
 
@@ -55,7 +55,7 @@ I used Django's ModelForm functionality to handle creating and editing records r
 
 This helped reduce repeated code and made the forms easier to maintain.
 
-#### Create
+#### ▸ Create
 
 The Create functionality allows registered users to add new revision notes to their accounts.
 
@@ -140,13 +140,13 @@ If the form contains invalid information, Django displays the form again with va
 This feature gives students a way to save their own revision materials within UniNotes.
 
 
-##### Create Revision Note Screenshot
+##### ▸ Create Revision Note Screenshot
 
 ![Create Revision Note](../static/images/testing/crud-testing/revision-create.png)
 
 *Picture 1: The Create form allows registered users to add personal revision notes, including a title, subject, content and optional attachment.*
 
-#### Read
+#### ▸ Read
 
 The Read functionality allows users to retrieve and view information already stored in the database.
 
@@ -236,21 +236,21 @@ For example:
 These functions demonstrate how Django's ORM is used throughout the application to retrieve relevant information.
 
 
-##### Revision Notes List Screenshot
+##### ▸ Revision Notes List Screenshot
 
 ![Revision Notes List](../static/images/testing/crud-testing/revison-list.png)
 
 *Picture 2: The revision notes page displays notes belonging to the logged-in user, with options to view, edit or delete them.*
 
 
-##### Individual Revision Note Screenshot
+##### ▸ Individual Revision Note Screenshot
 
 ![Revision Note Details](../static/images/testing/crud-testing/revision-detail.png)
 
 *Picture 3: The detail page displays the selected revision note, including its title, subject and saved content.*
 
 
-#### Update
+#### ▸ Update
 
 The Update functionality allows registered users to edit revision notes they have already created.
 
@@ -357,7 +357,7 @@ This field automatically records the time of the most recent save, helping users
 *Picture 4: The Update form displays existing revision note information, allowing users to make changes and save them.*
 
 
-#### Delete
+#### ▸ Delete
 
 The Delete functionality allows registered users to permanently remove revision notes they no longer need.
 
@@ -443,14 +443,14 @@ This additional confirmation step reduces the likelihood of a user accidentally 
 Deleting the database record is permanent. The current view does not implement a recycle bin or recovery feature.
 
 
-##### Delete Confirmation Screenshot
+##### ▸ Delete Confirmation Screenshot
 
 ![Delete Revision Note](../static/images/testing/crud-testing/revision-delete.png)
 
 *Picture 5: The Delete confirmation page asks users to confirm their decision before permanently removing a revision note.*
 
 
-#### CRUD User Interface Feedback
+#### ▸ CRUD User Interface Feedback
 
 I wanted users to understand what happens when they create, edit or delete a revision note.
 
@@ -478,14 +478,14 @@ When a user has no revision notes, the application displays an empty-state messa
 These features help make the CRUD functionality easier to understand and use.
 
 
-##### CRUD Success Message Screenshot
+##### ▸ CRUD Success Message Screenshot
 
 ![CRUD Success Message](../static/images/testing/crud-testing/revision-success.png)
 
 *Picture 6: A success message confirms that a revision note has been successfully saved or updated.*
 
 
-#### CRUD Permissions
+#### ▸ CRUD Permissions
 
 The revision note CRUD functionality is restricted to authenticated users.
 
@@ -543,7 +543,7 @@ are stored on Heroku's temporary filesystem and can be lost after a
 restart or redeployment. Private persistent storage is needed to retain
 these files reliably.
 
-#### CRUD Testing
+#### ▸ CRUD Testing
 
 I created automated Django tests for the revision note functionality in `notes/tests.py`.
 
@@ -610,7 +610,7 @@ python manage.py test notes
 
 The complete test results, additional permission tests, manual testing evidence and any corrections made during testing will be documented in the Testing section of this README.
 
-#### CRUD Evaluation
+#### ▸ CRUD Evaluation
 
 Overall, the CRUD functionality provides registered users with a way to create and manage personal revision notes within UniNotes.
 
@@ -638,7 +638,7 @@ The current implementation provides the four main database operations needed for
 
 ### Forms and Validation
 
-#### Django Forms
+#### ▸ Django Forms
 
 I used Django forms to collect, process and validate information submitted by users.
 
@@ -655,11 +655,11 @@ I created two main forms:
 
 Using Django forms helped me organise the validation logic separately from the HTML templates and backend views.
 
-#### Create Forms
+#### ▸ Create Forms
 
 I implemented two forms that allow users to submit new information to the application.
 
-##### User Registration Form
+##### ▸ User Registration Form
 
 I created a registration form to allow visitors to create a UniNotes account.
 
@@ -706,7 +706,7 @@ If the form is invalid, the user remains on the registration page and receives v
 
 *Picture 7: The UniNotes registration form allows new users to create an account using their username, email address and password.*
 
-##### Revision Note Creation Form
+##### ▸ Revision Note Creation Form
 
 I also created a form that allows registered users to add personal revision notes.
 
@@ -763,7 +763,7 @@ This is important because the owner field should be controlled by the backend ra
 
 *Picture 8: The revision note creation form allows registered users to enter a title, subject, content and optional file attachment.*
 
-#### Edit Forms
+#### ▸ Edit Forms
 
 I reused the `RevisionNoteForm` to allow registered users to edit existing revision notes.
 
@@ -799,13 +799,13 @@ This reduced duplicated code and made the forms easier to maintain.
 
 *Picture 9: The Edit form displays the previously saved revision note information, allowing users to update their content.*
 
-#### Form Validation
+#### ▸ Form Validation
 
 I implemented validation to prevent incomplete or invalid information from being accepted through the application's forms.
 
 Django provides built-in validation for common requirements, while custom validation methods can be used for more specific checks.
 
-##### Required Fields
+##### ▸ Required Fields
 
 Some fields must contain information before the form can be submitted successfully.
 
@@ -836,7 +836,7 @@ This helps prevent incomplete revision notes from being saved.
 
 *Picture 10: Required field validation prevents an incomplete revision note form from being accepted and identifies the fields that need information.*
 
-##### Format Validation
+##### ▸ Format Validation
 
 I used Django's built-in field types and validators to check the format of submitted information.
 
@@ -914,7 +914,7 @@ The `StudyNote` model includes a minimum price validator of £0.50.
 
 These checks help prevent invalid values and unnecessarily large submissions.
 
-##### Custom Validation
+##### ▸ Custom Validation
 
 I created custom validation methods for registration emails and revision note attachments.
 
@@ -988,7 +988,7 @@ I added this restriction to prevent users from uploading unnecessarily large doc
 
 *Picture 13: The attachment validation displays an error when a user attempts to upload a file larger than the permitted size.*
 
-#### Model-Level Validation
+#### ▸ Model-Level Validation
 
 I also used Django model validators to define restrictions directly in the database models.
 
@@ -1016,7 +1016,7 @@ However, saving a model directly through the ORM does not automatically run ever
 
 Therefore, validation should also be considered when records are created or modified outside the application's normal forms.
 
-#### User Feedback for Invalid Data
+#### ▸ User Feedback for Invalid Data
 
 I wanted the forms to provide clear feedback when users submitted invalid information.
 
@@ -1116,7 +1116,7 @@ The authentication system is connected to the following files:
 - `templates/registration/` - Registration and login templates.
 - `templates/base.html` - Navigation links based on login status.
 
-#### Registration
+#### ▸ Registration
 
 I created a registration page that allows new visitors to create a UniNotes account.
 
@@ -1180,7 +1180,7 @@ I also used a custom `anonymous_required` decorator to prevent users who are alr
 
 *Picture 15: After successful registration, the user is redirected to the home page and receives a confirmation message.*
 
-#### Login
+#### ▸ Login
 
 I used Django's built-in `LoginView` to handle user login.
 
@@ -1226,7 +1226,7 @@ After a successful login, users are redirected to their requested page when a va
 
 *Picture 17: The login form displays an error when a user enters incorrect authentication details.*
 
-#### Logout
+#### ▸ Logout
 
 I used Django's built-in `LogoutView` to allow registered users to end their sessions.
 
@@ -1275,7 +1275,7 @@ The navigation also changes to display the Login and Register options.
 
 *Picture 19: After logging out, the navigation displays Login and Register instead of account-specific options.*
 
-#### Why Users Need Accounts
+#### ▸ Why Users Need Accounts
 
 I included user accounts because UniNotes contains features that need to be associated with individual students.
 
@@ -1297,7 +1297,7 @@ Similarly, the `Purchase` model links purchased resources to the registered user
 
 This means users can return to their accounts and access their saved information.
 
-#### Anonymous User Permissions
+#### ▸ Anonymous User Permissions
 
 Anonymous users are visitors who have not logged into an account.
 
@@ -1327,7 +1327,7 @@ This explains that an account is required to use the feature.
 
 *Picture 20: An anonymous visitor who attempts to access personal revision notes is redirected to the login page.*
 
-#### Registered User Permissions
+#### ▸ Registered User Permissions
 
 Registered users can access the public features and additional account functionality.
 
@@ -1347,7 +1347,7 @@ I added ownership checks to restrict personal revision note access.
 
 Users can manage their own revision notes, but they cannot access another user's personal notes through the revision note views.
 
-#### Admin Permissions
+#### ▸ Admin Permissions
 
 Django provides built-in staff and superuser functionality through its authentication system.
 
@@ -1361,7 +1361,7 @@ Introducing an administration dashboard could be a future improvement.
 
 This would make it easier for authorised administrators to manage subjects, study resources and uploaded materials.
 
-#### Ownership Checks
+#### ▸ Ownership Checks
 
 Ownership checks are important because UniNotes allows users to create personal revision notes.
 
@@ -1406,7 +1406,7 @@ This ensures that the personal revision notes page only retrieves records associ
 
 *Picture 21: The application returns a 404 response when a logged-in user attempts to access a revision note belonging to another account.*
 
-#### Restricted Pages
+#### ▸ Restricted Pages
 
 I used Django's `@login_required` decorator to protect features that require authentication.
 
@@ -1444,7 +1444,7 @@ I used this decorator on the following features:
 
 This prevents anonymous users from accessing the restricted Django views directly.
 
-#### Preventing Unauthorised Data Access
+#### ▸ Preventing Unauthorised Data Access
 
 I implemented several measures to help protect user information.
 
@@ -1488,7 +1488,7 @@ One limitation is that files stored in publicly accessible media locations may r
 
 Ownership checks in Django views do not automatically make direct media file URLs private.
 
-#### Authentication and Authorisation Testing
+#### ▸ Authentication and Authorisation Testing
 
 I created automated tests in `notes/tests.py` using Django's `TestCase` class.
 
@@ -1529,7 +1529,7 @@ I will record the actual results and supporting evidence in the Testing section.
 
 The current automated tests cover several important access restrictions, but additional tests would improve coverage of unauthorised edit and delete requests.
 
-#### Authentication and Authorisation Evaluation
+#### ▸ Authentication and Authorisation Evaluation
 
 Overall, Django's built-in authentication system provided the functionality needed to manage user accounts in UniNotes.
 
@@ -1556,7 +1556,7 @@ The existing implementation supports the main authentication and authorisation r
 
 ### E-Commerce and Payments
 
-#### E-Commerce Purpose
+#### ▸ E-Commerce Purpose
 
 I developed UniNotes with e-commerce functionality to allow students to purchase digital study resources through the website.
 
@@ -1578,7 +1578,7 @@ The payment functionality is handled by the `checkout` Django application.
 
 The purchase records are stored in the `Purchase` model within the `notes` application.
 
-#### Payment User Flow
+#### ▸ Payment User Flow
 
 I designed the payment process to be straightforward so that users can purchase their selected study resources without unnecessary steps.
 
@@ -1600,7 +1600,7 @@ The user journey follows this process:
 
 This process connects the frontend, Django backend, Stripe API and database.
 
-#### Payment Provider
+#### ▸ Payment Provider
 
 I selected Stripe as the payment provider for UniNotes.
 
@@ -1620,7 +1620,7 @@ Using Stripe Checkout means UniNotes does not need to directly collect or store 
 
 This was useful because I could focus on the Django integration and how purchases are recorded in the database.
 
-#### Payment Integration
+#### ▸ Payment Integration
 
 I integrated Stripe using its Python library.
 
@@ -1681,7 +1681,7 @@ The main project URL configuration includes the checkout application using:
 path("checkout/", include("checkout.urls"))
 ```
 
-#### Products / Services / Purchases
+#### ▸ Products / Services / Purchases
 
 The products available on UniNotes are downloadable study resources.
 
@@ -1715,13 +1715,13 @@ The Purchase model includes the following fields:
 
 This allows users to return to their accounts and access their purchased study resources.
 
-##### Study Resource Purchase Screenshot
+##### ▸ Study Resource Purchase Screenshot
 
 ![Study Resource Purchase](../static/images/testing/payment-testing/study-note-purchase.png)
 
 *Picture 22: The study resource detail page displays the resource title, subject, description, price and Buy Now button before checkout.*
 
-#### Checkout Process
+#### ▸ Checkout Process
 
 The checkout process begins when an authenticated user selects Buy Now.
 
@@ -1828,13 +1828,13 @@ return redirect(session.url, code=303)
 
 This opens Stripe's hosted checkout page.
 
-##### Stripe Checkout Screenshot
+##### ▸ Stripe Checkout Screenshot
 
 ![Stripe Checkout](../static/images/testing/payment-testing/stripe-checkout.png)
 
 *Picture 23: Stripe Checkout displays the selected study resource and payment amount, allowing the user to complete the payment through Stripe's hosted interface.*
 
-#### Payment Data Flow
+#### ▸ Payment Data Flow
 
 The payment process involves communication between the UniNotes Django application, Stripe and the database.
 
@@ -1891,7 +1891,7 @@ The Purchase model also contains a unique constraint covering the user and study
 
 Once the purchase record exists, the application displays the payment success page.
 
-#### Successful Payment Feedback
+#### ▸ Successful Payment Feedback
 
 After the Stripe session has been verified and the purchase has been recorded, the application displays the payment success page.
 
@@ -1913,19 +1913,19 @@ This provides feedback that the application has recorded the purchase.
 
 Users can also return to My Purchases to access their study resources.
 
-##### Successful Payment Screenshot
+##### ▸ Successful Payment Screenshot
 
 ![Payment Success](../static/images/testing/payment-testing/payment-success.png)
 
 *Picture 24: The payment success page confirms that the study resource has been purchased and provides a link to download it.*
 
-##### My Purchases Screenshot
+##### ▸ My Purchases Screenshot
 
 ![My Purchases](../static/images/testing/payment-testing/my-purchases.png)
 
 *Picture 25: The My Purchases page displays study resources associated with the logged-in user's account, including download options.*
 
-#### Failed Payment Feedback
+#### ▸ Failed Payment Feedback
 
 I implemented error handling to provide feedback when users cancel checkout or when the payment cannot be verified.
 
@@ -1961,7 +1961,7 @@ It also provides links allowing users to return to the selected study resource o
 
 The current cancellation view does not independently retrieve the Stripe session to verify its final payment status.
 
-##### Payment Cancellation Screenshot
+##### ▸ Payment Cancellation Screenshot
 
 ![Payment Cancelled](../static/images/testing/payment-testing/payment-cancelled.png)
 
@@ -2000,7 +2000,7 @@ The request must be made while logged into a test account because the view requi
 
 This tests the missing-session-ID error-handling path. It does not simulate a failed card payment or a Stripe service outage.
 
-##### Payment Verification Error Screenshot
+##### ▸ Payment Verification Error Screenshot
 
 ![Payment Verification Error](../static/images/testing/payment-testing/payment-error.png)
 
@@ -2025,7 +2025,7 @@ If Stripe raises an API error, Django displays an error message instead of proce
 
 However, a separate screenshot would be required to demonstrate this API failure scenario.
 
-#### Payment Validation
+#### ▸ Payment Validation
 
 I included validation checks to reduce the risk of recording incorrect or duplicate purchases.
 
@@ -2058,7 +2058,7 @@ However, the current payment verification logic does not independently compare t
 
 This is a limitation that should be addressed before accepting live payments.
 
-#### Payment Security
+#### ▸ Payment Security
 
 I considered payment security when developing the Stripe integration.
 
@@ -2128,7 +2128,7 @@ I would also add explicit amount and currency verification before granting acces
 
 These improvements should be completed before accepting real customer payments.
 
-#### Payment Testing
+#### ▸ Payment Testing
 
 I created automated tests for the checkout functionality in:
 
@@ -2201,7 +2201,7 @@ Additional automated tests would improve coverage of:
 - Duplicate purchase attempts.
 - Cancellation behaviour.
 
-#### Test Payments
+#### ▸ Test Payments
 
 Stripe's test environment allows payment scenarios to be tested without processing real transactions.
 
@@ -2224,13 +2224,13 @@ Actual outcomes and screenshots will be documented in the Testing section.
 
 I will only mark a test as passed after verifying its result.
 
-##### Purchased Resource Download Screenshot
+##### ▸ Purchased Resource Download Screenshot
 
 ![Purchased Study Resource Download](../static/images/testing/payment-testing/purchased-download.png)
 
 *Picture 28: After a purchase has been recorded, the study resource detail page displays the Download Note button instead of Buy Now.*
 
-#### E-Commerce and Payments Evaluation
+#### ▸ E-Commerce and Payments Evaluation
 
 Overall, integrating Stripe allowed me to implement a purchasing process for downloadable study resources within UniNotes.
 
@@ -2261,7 +2261,7 @@ The current implementation demonstrates how a Django application can communicate
 
 ### API Integration
 
-#### API Overview
+#### ▸ API Overview
 
 I integrated an external API into UniNotes to allow users to purchase digital study resources.
 
@@ -2286,7 +2286,7 @@ The main API operations are:
 
 The browser does not communicate directly with the Stripe API through custom frontend JavaScript. Instead, Django handles the API requests on the server.
 
-#### Why the API Is Used
+#### ▸ Why the API Is Used
 
 I decided to use the Stripe API because UniNotes includes paid study resources.
 
@@ -2309,7 +2309,7 @@ Using the Stripe API also allowed me to connect the payment process to Django's 
 
 For example, when a user purchases a study resource, the application can identify the selected note and associate the verified purchase with the authenticated user.
 
-#### API Data Flow
+#### ▸ API Data Flow
 
 The API integration begins when a registered user selects the Buy Now button on a study resource.
 
@@ -2380,7 +2380,7 @@ return redirect(session.url, code=303)
 
 This allows the user to complete payment on Stripe's hosted checkout page.
 
-##### Stripe API Checkout Request Screenshot
+##### ▸ Stripe API Checkout Request Screenshot
 
 ![Stripe API checkout integration](../static/images/testing/api-testing/api-checkout-request.png)
 
@@ -2432,13 +2432,13 @@ After the checks pass, Django retrieves the study resource and creates or retrie
 
 This connects the Stripe API response to the application's database.
 
-##### Stripe API Request Evidence
+##### ▸ Stripe API Request Evidence
 
 ![Stripe test API request](../static/images/testing/api-testing/stripe-api-request-log.png)
 
 *Picture 30: Stripe's test-mode API request log provides evidence of communication between UniNotes and Stripe during checkout.*
 
-#### API Error Handling
+#### ▸ API Error Handling
 
 I implemented error handling for situations where the application cannot verify a Stripe Checkout session.
 
@@ -2486,7 +2486,7 @@ If Stripe raises an error covered by `StripeError`, Django displays a message in
 
 This makes the payment verification process easier for users to understand.
 
-#### Failed API Requests
+#### ▸ Failed API Requests
 
 Failed API requests are an important part of defensive programming because external services cannot always be guaranteed to respond successfully.
 
@@ -2505,7 +2505,7 @@ An improvement would be to add error handling around `stripe.checkout.Session.cr
 This would allow the application to display a suitable message and return the user to the study resource page.
 
 
-#### Failed API Requests
+#### ▸ Failed API Requests
 
 Failed API requests are an important consideration within defensive programming because external services cannot always be guaranteed to respond successfully.
 
@@ -2543,13 +2543,13 @@ The full development and testing process is documented within the [Test-Driven D
 Further information regarding the original issue and correction is available within [Stripe Checkout API Error Handling](bug-fixes.md#stripe-checkout-api-error-handling).
 
 
-##### Failed Stripe API Request Screenshot
+##### ▸ Failed Stripe API Request Screenshot
 
 ![Failed Stripe API request](../static/images/testing/api-testing/api-error-response.png)
 
 *Picture 31: UniNotes displays an error message when Stripe cannot retrieve and verify a Checkout session, preventing the payment success view from recording an unverified purchase.*
 
-#### User Feedback When the API Fails
+#### ▸ User Feedback When the API Fails
 
 I wanted UniNotes to provide understandable feedback when payment verification cannot be completed.
 
@@ -2576,7 +2576,7 @@ One improvement would be to provide more specific recovery instructions.
 
 For example, users could be directed to check their purchase history before attempting another payment.
 
-#### API Testing
+#### ▸ API Testing
 
 I created automated tests for the Stripe integration in `checkout/tests.py`.
 
@@ -2673,13 +2673,13 @@ Additional tests should cover:
 
 Manual testing using Stripe's test environment is also required to verify the complete payment flow.
 
-##### Stripe API Automated Test Screenshot
+##### ▸ Stripe API Automated Test Screenshot
 
 ![Stripe API automated test results](../static/images/testing/api-testing/checkout-test-retest.png)
 
 *Picture 32: The Django terminal displays the results of the automated checkout tests that verify the application's Stripe integration using mocked API responses.*
 
-#### API Integration Evaluation
+#### ▸ API Integration Evaluation
 
 Overall, the Stripe API allowed me to connect external payment functionality to UniNotes without developing a separate card payment system.
 
@@ -2706,7 +2706,7 @@ These improvements would be important before enabling live customer payments.
 The current implementation demonstrates communication between a Django application and an external API, including request creation, response handling, payment verification and selected automated tests.
 
 
-##### Bugs Identified During API Testing
+##### ▸ Bugs Identified During API Testing
 
 During automated testing of the Stripe payment functionality, I encountered two problems that caused the checkout tests to fail.
 
@@ -2744,13 +2744,13 @@ The second issue occurred when Django attempted to render the payment success te
 
 These problems were identified through automated tests rather than during normal use of the website.
 
-###### Initial Testing Result
+###### ▸ Initial Testing Result
 
 ![Initial Failed Checkout Tests](../static/images/testing/api-testing/checkout-test-failure.png)
 
 *Picture 33: The initial Django checkout test results show one failed assertion and one error. These results helped identify problems with the checkout redirect and static-file configuration.*
 
-###### Bug 1 - Incorrect Stripe Checkout Redirect Status Code
+###### ▸ Bug 1 - Incorrect Stripe Checkout Redirect Status Code
 
 **Problem Identified**
 
@@ -3036,7 +3036,7 @@ These assertions check that the success page returns HTTP 200 and that the expec
 
 The final result must be recorded after rerunning the test.
 
-###### Final Retesting Evidence
+###### ▸ Final Retesting Evidence
 
 After applying both corrections, the checkout test suite should be executed again.
 
@@ -3066,7 +3066,7 @@ The screenshot below should contain the actual terminal output from the correcte
 
 *Picture 34: The checkout test suite is rerun after correcting the HTTP redirect and static-file storage configuration. The terminal output provides evidence of the actual retest results.*
 
-###### Version Control and Deployment
+###### ▸ Version Control and Deployment
 
 The corrections affect two files:
 

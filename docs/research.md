@@ -76,7 +76,7 @@ Researching existing platforms helped identify successful approaches that could 
 | [**Quizlet**](https://quizlet.com/) | Quizlet allows users to create study materials and discover existing learning resources. | Gives students control over their own learning content while providing access to existing study material. | Reinforced the decision to allow users to create and manage their own revision notes while also browsing prepared resources. |
 
 
-#### Studocu
+#### ▸ Studocu
 
 [**Studocu**](https://www.studocu.com/) was researched because it provides a large online collection of educational resources.
 
@@ -96,7 +96,7 @@ This influenced UniNotes by supporting the decision to organise study notes usin
 [Studocu Official Website](https://www.studocu.com/)
 
 
-#### StudySmarter
+#### ▸ StudySmarter
 
 [**StudySmarter**](https://www.studysmarter.co.uk/) was researched because it combines learning resources with tools for creating and organising personal study material.
 
@@ -121,7 +121,7 @@ StudySmarter also demonstrates the value of keeping different types of revision 
 - [StudySmarter Study Sets](https://www.studysmarter.co.uk/features/study-sets/)
 
 
-#### Quizlet
+#### ▸ Quizlet
 
 [**Quizlet**](https://quizlet.com/) was researched because it focuses heavily on allowing students to create and interact with learning content.
 

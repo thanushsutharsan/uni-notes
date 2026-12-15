@@ -97,7 +97,7 @@ The pages represented include:
 Creating wireframes at multiple sizes helped identify how the same functionality could be reorganised without changing the purpose of the page.
 
 
-#### Mobile Wireframes
+#### ▸ Mobile Wireframes
 
 The mobile wireframes use a primarily single-column structure.
 
@@ -119,7 +119,7 @@ The mobile designs prioritise:
 On smaller screens, content is displayed vertically so that users can scroll naturally through the application without losing important functionality.
 
 
-#### Tablet Wireframes
+#### ▸ Tablet Wireframes
 
 The tablet wireframes use the additional horizontal space to introduce multi-column layouts where appropriate.
 
@@ -138,7 +138,7 @@ The tablet designs include:
 The tablet layout acts as a transition between the single-column mobile design and the wider desktop layout.
 
 
-#### Desktop Wireframes
+#### ▸ Desktop Wireframes
 
 The desktop wireframes make greater use of horizontal space while maintaining the same content hierarchy used on smaller devices.
 
@@ -219,7 +219,7 @@ Footer
 Consistency helps users understand where information and controls are likely to appear when moving between pages.
 
 
-#### Home Page Layout
+#### ▸ Home Page Layout
 
 The homepage introduces UniNotes and provides fast access to the main study-resource functionality.
 
@@ -242,7 +242,7 @@ Footer
 ```
 
 
-#### Browse Page Layout
+#### ▸ Browse Page Layout
 
 The Browse page focuses on resource discovery.
 
@@ -263,7 +263,7 @@ Footer
 Study-note cards are displayed according to the available screen width.
 
 
-#### Study Note Detail Layout
+#### ▸ Study Note Detail Layout
 
 The Study Note Detail page focuses the user's attention on one resource.
 
@@ -286,7 +286,7 @@ Footer
 ```
 
 
-#### My Purchases Layout
+#### ▸ My Purchases Layout
 
 The My Purchases page provides a simple account-specific list.
 
@@ -307,7 +307,7 @@ Footer
 ```
 
 
-#### Revision Layout
+#### ▸ Revision Layout
 
 The Revision area gives users control over their personal notes.
 
@@ -326,7 +326,7 @@ Footer
 ```
 
 
-### Interface Design
+### ▸ Interface Design
 
 The interface was planned around simplicity and consistency.
 
@@ -426,7 +426,7 @@ CRUD stands for:
 Each action is presented through a clear user interface.
 
 
-#### Create
+#### ▸ Create
 
 Users can select an **Add Revision Note** action.
 
@@ -445,21 +445,21 @@ Revision Note Created
 The create form allows the user to enter revision content and optionally attach a file.
 
 
-#### Read
+#### ▸ Read
 
 Existing revision notes are displayed within the user's Revision area.
 
 The user can select a note to view its content.
 
 
-#### Update
+#### ▸ Update
 
 An Edit action allows the authenticated owner to open an existing revision note within the same form structure used for creation.
 
 Existing values are displayed so they can be modified rather than entered again.
 
 
-#### Delete
+#### ▸ Delete
 
 A Delete action allows the owner to remove a revision note.
 
@@ -475,7 +475,7 @@ Authentication pages are designed to remain simple and focused.
 Account functionality is separated from the main study-resource interface so users understand when they are entering account information.
 
 
-#### Registration
+#### ▸ Registration
 
 The registration interface allows a new user to create an account.
 
@@ -502,7 +502,7 @@ Feedback / Next Action
 ```
 
 
-#### Login
+#### ▸ Login
 
 The login interface allows existing users to authenticate.
 
@@ -521,7 +521,7 @@ Password
 If authentication fails, an appropriate message should explain that the submitted information could not be accepted without exposing sensitive account information.
 
 
-#### Logout
+#### ▸ Logout
 
 Logout should be clear and predictable.
 
@@ -578,7 +578,7 @@ Feedback is required so that users understand the result of their actions.
 The interface should not rely on the user guessing whether an operation has succeeded.
 
 
-#### Success Messages
+#### ▸ Success Messages
 
 Success messages are used following actions such as:
 
@@ -601,7 +601,7 @@ Your revision note has been saved successfully.
 ```
 
 
-#### Error Messages
+#### ▸ Error Messages
 
 Error messages should explain what went wrong without displaying unnecessary technical information.
 
@@ -617,7 +617,7 @@ Errors may occur because of:
 Messages should focus on what the user can do next rather than exposing internal Django errors.
 
 
-#### Confirmation Messages
+#### ▸ Confirmation Messages
 
 Confirmation is particularly important for destructive actions.
 
@@ -636,7 +636,7 @@ Are you sure you want to delete this revision note?
 The destructive action should be clearly distinguishable from the safe action.
 
 
-#### Form Validation Feedback
+#### ▸ Form Validation Feedback
 
 Validation feedback should appear close to the field that caused the problem where possible.
 
@@ -689,7 +689,7 @@ Accessibility was considered during the skeleton stage because it affects the st
 Planning accessibility before final styling makes it easier to create an interface that can be used through different input methods and assistive technologies.
 
 
-#### Semantic HTML
+#### ▸ Semantic HTML
 
 Semantic HTML should be used where appropriate to communicate the purpose of page content.
 
@@ -707,7 +707,7 @@ Examples include:
 Heading elements should also follow a logical hierarchy rather than being selected only because of their default size.
 
 
-#### Keyboard Accessibility
+#### ▸ Keyboard Accessibility
 
 Interactive elements should remain usable without requiring a mouse.
 
@@ -723,7 +723,7 @@ Keyboard accessibility requirements include:
 Interactive functionality should use appropriate HTML elements rather than making non-interactive elements behave like buttons unnecessarily.
 
 
-#### Form Accessibility
+#### ▸ Form Accessibility
 
 Forms should provide a clear relationship between each label and input.
 
@@ -744,7 +744,7 @@ Form accessibility planning includes:
 - Accessible submit buttons
 
 
-#### Alternative Text
+#### ▸ Alternative Text
 
 Meaningful images should include alternative text.
 
@@ -753,7 +753,7 @@ Alternative text should describe the purpose of the image rather than simply rep
 Decorative images that provide no meaningful information should not create unnecessary screen-reader content.
 
 
-#### ARIA Labels
+#### ▸ ARIA Labels
 
 ARIA attributes are used where standard HTML alone does not communicate enough information.
 
@@ -772,7 +772,7 @@ can communicate:
 ARIA should supplement semantic HTML rather than replace it.
 
 
-#### Responsive Accessibility
+#### ▸ Responsive Accessibility
 
 Accessibility must remain consistent when the layout changes.
 
@@ -944,7 +944,7 @@ The visual design of UniNotes was developed around the needs of the target audie
 University students need to quickly identify resources, understand prices, locate account functionality and manage their own revision material. Therefore, the design avoids unnecessary visual complexity and places greater emphasis on readability and clear actions.
 
 
-#### Colour Scheme
+#### ▸ Colour Scheme
 
 UniNotes uses a mainly **navy, purple and white colour palette**.
 
@@ -971,7 +971,7 @@ Dark navy is used instead of pure black for most text because it maintains stron
 White surfaces are used for cards and forms to separate important content from the light page background.
 
 
-#### Typography
+#### ▸ Typography
 
 UniNotes uses the following font stack:
 
@@ -1004,7 +1004,7 @@ uses more muted styling so that it does not compete with the main content.
 The homepage hero uses responsive typography through CSS `clamp()` so that the heading adapts to the available screen width without requiring separate fixed font sizes for every device.
 
 
-#### Images and Media
+#### ▸ Images and Media
 
 Images are used to support the content rather than being included only for decoration.
 
@@ -1042,7 +1042,7 @@ Images use responsive CSS such as:
 This helps maintain a consistent card layout across different resources and screen sizes.
 
 
-#### Icons
+#### ▸ Icons
 
 UniNotes does not depend on a large external icon library.
 
@@ -1064,7 +1064,7 @@ Icons are used alongside text where necessary so that important actions are not 
 Decorative icon elements can also use `aria-hidden="true"` where appropriate so that unnecessary information is not announced by screen readers.
 
 
-#### Buttons
+#### ▸ Buttons
 
 Buttons use a consistent design throughout UniNotes.
 
@@ -1111,7 +1111,7 @@ Button styles include:
 Hover states are also used to show users that the element is interactive.
 
 
-#### Forms
+#### ▸ Forms
 
 Form styling remains consistent between authentication forms and revision-note forms.
 
@@ -1138,7 +1138,7 @@ Fields containing an error also receive a red border.
 This gives users both textual and visual feedback instead of relying on colour alone.
 
 
-#### Cards and Components
+#### ▸ Cards and Components
 
 Cards are one of the main reusable visual components within UniNotes.
 
@@ -1172,7 +1172,7 @@ The shared shadow is:
 This gives content enough visual separation from the page background without creating an overly heavy interface.
 
 
-##### Study Note Cards
+##### ▸ Study Note Cards
 
 Study-note cards include:
 
@@ -1185,7 +1185,7 @@ Study-note cards include:
 The information is kept concise so users can compare multiple resources quickly.
 
 
-##### Subject Cards
+##### ▸ Subject Cards
 
 Subject cards contain:
 
@@ -1196,7 +1196,7 @@ Subject cards contain:
 The image and text are grouped together within a single interactive card.
 
 
-##### Revision Cards
+##### ▸ Revision Cards
 
 Revision cards contain:
 
@@ -1211,7 +1211,7 @@ On desktop, revision cards can be displayed across multiple columns.
 On smaller devices, the number of columns is reduced until cards display in a single vertical column.
 
 
-#### Layout
+#### ▸ Layout
 
 The main application content uses a reusable `.shell` container.
 
@@ -1243,7 +1243,7 @@ Examples include:
 The combination of Grid and Flexbox allows page components to reorganise according to the available screen width.
 
 
-#### Spacing
+#### ▸ Spacing
 
 Consistent spacing is used to prevent the interface from appearing crowded.
 
@@ -1270,7 +1270,7 @@ Examples include:
 Consistent spacing helps separate unrelated content while keeping related content visually grouped.
 
 
-#### Animations and Effects
+#### ▸ Animations and Effects
 
 Animations and visual effects are intentionally limited.
 

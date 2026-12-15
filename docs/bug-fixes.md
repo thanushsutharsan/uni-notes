@@ -758,7 +758,7 @@ The exported study notes were:
 
 ### Business
 
-#### Marketing Principles Revision Notes
+#### ▸ Marketing Principles Revision Notes
 
 ```text
 Price: £5.00
@@ -776,7 +776,7 @@ PDF:
 study_notes/marketing_principles.pdf
 ```
 
-#### Business Finance Essentials
+#### ▸ Business Finance Essentials
 
 ```text
 Price: £5.00
@@ -798,7 +798,7 @@ study_notes/business_finance.pdf
 
 ### Computer Science
 
-#### Data Structures Summary Notes
+#### ▸ Data Structures Summary Notes
 
 ```text
 Price: £6.00
@@ -816,7 +816,7 @@ PDF:
 study_notes/data_structures.pdf
 ```
 
-#### Database Systems Revision Notes
+#### ▸ Database Systems Revision Notes
 
 ```text
 Price: £6.50
@@ -838,7 +838,7 @@ study_notes/database_systems.pdf
 
 ### Law
 
-#### Contract Law Complete Notes
+#### ▸ Contract Law Complete Notes
 
 ```text
 Price: £7.00
@@ -860,7 +860,7 @@ study_notes/contract_law.pdf
 
 ### Mathematics
 
-#### Calculus Fundamentals
+#### ▸ Calculus Fundamentals
 
 ```text
 Price: £5.50
@@ -882,7 +882,7 @@ study_notes/calculus_fundamentals.pdf
 
 ### Psychology
 
-#### Cognitive Psychology Revision Guide
+#### ▸ Cognitive Psychology Revision Guide
 
 ```text
 Price: £5.50
@@ -904,7 +904,7 @@ study_notes/cognitive_psychology.pdf
 
 ### Economics
 
-#### Microeconomics Exam Notes
+#### ▸ Microeconomics Exam Notes
 
 ```text
 Price: £6.00
@@ -1994,7 +1994,7 @@ not handled by a Django download view.
 
 ### Changes Made
 
-#### 1. Added an Attachment Download View
+#### ▸ 1. Added an Attachment Download View
 
 I added the following view to `notes/views.py`:
 
@@ -2029,7 +2029,7 @@ unavailable file with a 404 response.
 `FileResponse` sends the file to the browser. Setting
 `as_attachment=True` makes the browser download it using its filename.
 
-#### 2. Added a Named URL
+#### ▸ 2. Added a Named URL
 
 I added this route to `notes/urls.py`:
 
@@ -2043,7 +2043,7 @@ path(
 
 This sends attachment requests through the view that checks ownership.
 
-#### 3. Updated the Attachment Link
+#### ▸ 3. Updated the Attachment Link
 
 In `templates/notes/revision_detail.html`, I replaced the direct media
 link with:

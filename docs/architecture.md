@@ -420,7 +420,7 @@ This would improve the separation of responsibilities further and make the payme
 
 ### Database Design
 
-#### Database Overview
+#### ▸ Database Overview
 
 UniNotes uses Django's Object Relational Mapper (ORM) to manage the information stored in the database.
 
@@ -441,7 +441,7 @@ For user accounts, I used Django's built-in authentication system rather than cr
 
 This approach allowed me to use Django's existing authentication functionality while concentrating on the features required for UniNotes.
 
-#### Entity Relationship Diagram (ERD)
+#### ▸ Entity Relationship Diagram (ERD)
 
 I used an Entity Relationship Diagram (ERD) to illustrate how the database models are connected.
 
@@ -511,7 +511,7 @@ Similarly, a single study resource can be purchased by different users, with eac
 
 These relationships help UniNotes identify the correct information when displaying personal notes, purchased resources and study materials.
 
-#### Data Schema
+#### ▸ Data Schema
 
 The database schema defines the fields, data types and relationships used by each model.
 
@@ -531,9 +531,9 @@ Each model has a primary key used to identify individual records.
 
 The relationships between models are created using Django's `ForeignKey` field.
 
-#### Database Models
+#### ▸ Database Models
 
-##### Model 1 - Subject
+##### ▸ Model 1 - Subject
 
 The `Subject` model stores the academic subjects available on UniNotes.
 
@@ -555,7 +555,7 @@ For example, a subject may have the name `Computer Science` and the slug `comput
 
 The model also uses alphabetical ordering so that subjects can be displayed consistently.
 
-##### Model 2 - StudyNote
+##### ▸ Model 2 - StudyNote
 
 The `StudyNote` model stores information about the study resources available on UniNotes.
 
@@ -586,7 +586,7 @@ The `is_active` field helps control whether a study resource appears in the publ
 
 The `get_absolute_url()` method generates the URL for an individual study resource.
 
-##### Model 3 - RevisionNote
+##### ▸ Model 3 - RevisionNote
 
 The `RevisionNote` model stores personal revision notes created by registered users.
 
@@ -624,7 +624,7 @@ Unlike the `StudyNote` model, the `subject` field in `RevisionNote` is a text fi
 
 This allows users to enter their own subject names when writing personal revision notes.
 
-##### Model 4 - Purchase
+##### ▸ Model 4 - Purchase
 
 The `Purchase` model records study resources purchased by registered users.
 
@@ -651,7 +651,7 @@ The `stripe_session_id` field also has a unique constraint.
 
 These constraints help maintain the integrity of purchase records.
 
-#### Database Fields and Data Types
+#### ▸ Database Fields and Data Types
 
 I selected different field types depending on the information that needed to be stored.
 
@@ -671,7 +671,7 @@ Examples include:
 
 Using suitable data types helped make the database more organised and supported appropriate validation of stored information.
 
-#### Primary Keys and Foreign Keys
+#### ▸ Primary Keys and Foreign Keys
 
 Each Django model contains an automatically generated primary key named `id`.
 
@@ -688,15 +688,15 @@ The main foreign keys in UniNotes are:
 
 These relationships allow the application to retrieve information from related models using Django's ORM.
 
-#### Database Relationships
+#### ▸ Database Relationships
 
-##### One-to-One Relationships
+##### ▸ One-to-One Relationships
 
 UniNotes does not currently use a custom one-to-one relationship between its main application models.
 
 The required features can be supported using one-to-many relationships and a purchase model that connects users with study resources.
 
-##### One-to-Many Relationships
+##### ▸ One-to-Many Relationships
 
 The application uses several one-to-many relationships.
 
@@ -724,7 +724,7 @@ One study resource can appear in multiple purchase records belonging to differen
 
 Each purchase record refers to one study resource.
 
-##### Many-to-Many Relationships
+##### ▸ Many-to-Many Relationships
 
 The relationship between users and purchased study resources is conceptually many-to-many.
 
@@ -740,7 +740,7 @@ This was useful because each purchase also needs to store additional information
 
 The `Purchase` model therefore acts as an intermediary between users and study resources.
 
-#### Relationship Rationale
+#### ▸ Relationship Rationale
 
 I chose these database relationships because they reflect how the features of UniNotes work.
 
@@ -752,7 +752,7 @@ The Purchase model provides a way to identify which study resources a user has p
 
 These relationships reduce unnecessary duplication and make it easier for the application to retrieve related information.
 
-#### Data Integrity
+#### ▸ Data Integrity
 
 Data integrity is important because the application stores user-generated content and payment records.
 
@@ -774,7 +774,7 @@ It also contains a unique constraint for the combination of user and study note.
 
 These constraints help prevent duplicate ownership records and invalid relationships.
 
-#### Data Validation
+#### ▸ Data Validation
 
 I used Django validators and forms to check information before it is saved.
 
@@ -793,7 +793,7 @@ Django model validators are applied during model and form validation; they are n
 
 Additional checks in forms and views therefore remain important.
 
-#### Database Configuration
+#### ▸ Database Configuration
 
 The database configuration is located in `uninotes/settings.py`.
 
@@ -820,9 +820,9 @@ I used migrations during development when creating and updating the models.
 
 This helped keep the database structure in sync with the Python model definitions.
 
-#### Data Flow
+#### ▸ Data Flow
 
-##### Front-End to Back-End Data Flow
+##### ▸ Front-End to Back-End Data Flow
 
 When users interact with UniNotes, their actions are processed by Django views.
 
@@ -840,7 +840,7 @@ For example, when a registered user submits the form to create a revision note:
 
 This process connects the HTML form, Django view, form validation and database model.
 
-##### Database Query Flow
+##### ▸ Database Query Flow
 
 Django's ORM is used to retrieve database information.
 
@@ -862,7 +862,7 @@ This is important because personal revision notes should only be displayed to th
 
 For queries involving related database records, I used `select_related()` to retrieve related information more efficiently.
 
-##### CRUD Data Flow
+##### ▸ CRUD Data Flow
 
 The `RevisionNote` model supports the main CRUD operations.
 
@@ -886,7 +886,7 @@ For viewing, editing and deleting individual revision notes, the application che
 
 This helps prevent users from accessing or modifying revision notes belonging to another account.
 
-#### Data Model Evaluation
+#### ▸ Data Model Evaluation
 
 Overall, the database structure supports the main requirements of UniNotes.
 

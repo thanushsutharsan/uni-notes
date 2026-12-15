@@ -35,7 +35,7 @@
 
 ### Security
 
-#### Security Overview
+#### ▸ Security Overview
 
 Security was an important consideration when developing UniNotes because the application manages registered user accounts, personal revision notes, uploaded files and purchase information.
 
@@ -58,7 +58,7 @@ The main security measures in UniNotes include:
 
 These measures help reduce common security risks, although further improvements are required before the application is suitable for handling live customer payments.
 
-#### Environment Variables
+#### ▸ Environment Variables
 
 I used environment variables to separate sensitive settings from the application's source code.
 
@@ -96,7 +96,7 @@ For example, local development can use SQLite and debugging, while the deployed 
 
 The repository also contains an `.env.example` file showing the names of the required variables without containing real credentials.
 
-#### Secret Keys
+#### ▸ Secret Keys
 
 Django uses a secret key for cryptographic signing and other security-related operations.
 
@@ -121,7 +121,7 @@ This would prevent an accidentally deployed application from using the predictab
 
 
 
-#### Database Environment Variable
+#### ▸ Database Environment Variable
 
 UniNotes supports different database configurations depending on the environment.
 
@@ -155,7 +155,7 @@ The database connection string may contain sensitive authentication information.
 
 For this reason, it should be stored securely and should not appear in GitHub commits, screenshots or README examples.
 
-#### .gitignore
+#### ▸ .gitignore
 
 I used a `.gitignore` file to prevent certain local files from being included in Git commits.
 
@@ -187,13 +187,13 @@ A limitation is that `.gitignore` does not remove secrets that have already been
 
 If a secret is accidentally committed, it must be revoked or rotated and removed from the repository history where necessary.
 
-##### Git Ignore Screenshot
+##### ▸ Git Ignore Screenshot
 
 ![UniNotes Git Ignore Configuration](../static/images/testing/security-testing/gitignore-security.png)
 
 *Picture 35: The .gitignore file excludes the local environment file, virtual environments, database files and generated files from version control.*
 
-#### DEBUG Configuration
+#### ▸ DEBUG Configuration
 
 Django's `DEBUG` setting controls whether detailed error information is displayed.
 
@@ -225,7 +225,7 @@ This makes it particularly important to confirm that `DEBUG=False` is configured
 
 A future improvement would be to use a safer production default and enable debugging explicitly only during development.
 
-#### HTTPS
+#### ▸ HTTPS
 
 HTTPS protects information transmitted between a user's browser and the website by encrypting the connection.
 
@@ -258,13 +258,13 @@ This configuration should be verified before relying on Django's HTTPS redirects
 
 The HSTS configuration should also be reviewed carefully, especially when using a shared hosting domain rather than a domain fully controlled by the project.
 
-##### HTTPS Deployment Screenshot
+##### ▸ HTTPS Deployment Screenshot
 
 ![UniNotes HTTPS Connection](../static/images/testing/security-testing/https-connection.png)
 
 *Picture 36: The deployed UniNotes website is accessed through an HTTPS address, providing evidence that the browser is using an encrypted connection.*
 
-#### CSRF Protection
+#### ▸ CSRF Protection
 
 Cross-Site Request Forgery (CSRF) is an attack where a malicious website attempts to make a user's browser submit an unwanted request to another website.
 
@@ -302,13 +302,13 @@ I included CSRF protection in:
 
 This provides protection against unauthorised cross-site form submissions.
 
-##### CSRF Protection Screenshot
+##### ▸ CSRF Protection Screenshot
 
 ![Django CSRF Protection](../static/images/testing/security-testing/csrf-protection.png)
 
 *Picture 37: The revision note form template contains Django's CSRF token, which helps protect POST form submissions against cross-site request forgery.*
 
-#### Django Security Middleware
+#### ▸ Django Security Middleware
 
 Django uses middleware to process requests and responses.
 
@@ -357,13 +357,13 @@ Supports serving the application's static files, such as CSS and JavaScript.
 
 Although WhiteNoise is not a replacement for Django's security controls, it helps provide static assets in the deployed environment.
 
-##### Django Middleware Screenshot
+##### ▸ Django Middleware Screenshot
 
 ![Django Middleware Configuration](../static/images/testing/security-testing/security-middleware.png)
 
 *Picture 38: The middleware configuration includes Django's security, session, authentication, CSRF and clickjacking protection components.*
 
-#### Password Security
+#### ▸ Password Security
 
 UniNotes uses Django's built-in user authentication system.
 
@@ -384,7 +384,7 @@ I chose Django's existing authentication tools rather than attempting to create 
 
 This reduced the amount of custom security-sensitive code needed for registration.
 
-#### Authentication Security
+#### ▸ Authentication Security
 
 I used Django's authentication system to control access to registered-user features.
 
@@ -421,7 +421,7 @@ I also used a custom `anonymous_required` decorator to redirect already-authenti
 
 These checks help keep the user experience consistent and restrict access to account-specific functionality.
 
-#### Authorisation and Permissions
+#### ▸ Authorisation and Permissions
 
 Authentication confirms the user's identity, while authorisation determines what that user is allowed to access.
 
@@ -446,7 +446,7 @@ The current application does not include a custom role-based administration dash
 
 This could be introduced in future development.
 
-#### Ownership Protection
+#### ▸ Ownership Protection
 
 I implemented ownership protection using Django's `get_object_or_404()` function.
 
@@ -468,13 +468,13 @@ I used this approach in the revision note detail, edit and delete views.
 
 This prevents users from accessing or modifying another person's revision notes through these views by changing an ID in the URL.
 
-##### Ownership Protection Screenshot
+##### ▸ Ownership Protection Screenshot
 
 ![Revision Note Ownership Protection](../static/images/testing/authentication-testing/ownership-protection.png)
 
 *Picture 39: UniNotes returns a 404 response when an authenticated test user attempts to access a revision note belonging to another account.*
 
-#### Secure Payment Handling
+#### ▸ Secure Payment Handling
 
 UniNotes uses Stripe Checkout for processing payments.
 
@@ -502,7 +502,7 @@ The application also does not currently process verified Stripe webhooks.
 
 These improvements are necessary before the application should accept live customer payments.
 
-#### External API Security
+#### ▸ External API Security
 
 The Stripe API is accessed through Django's backend rather than exposing the Stripe secret key in custom frontend JavaScript.
 
@@ -537,7 +537,7 @@ An improvement would be to introduce equivalent error handling around Checkout s
 
 Stripe credentials must not be exposed in screenshots, GitHub commits or browser-accessible code.
 
-#### Production Security
+#### ▸ Production Security
 
 When deploying UniNotes to Heroku, I need to ensure that the production environment uses secure configuration.
 
@@ -581,7 +581,7 @@ This is not suitable for reliable private file storage on Heroku's temporary fil
 
 A future improvement would be to use private persistent cloud storage with access-controlled downloads.
 
-#### Security Evaluation
+#### ▸ Security Evaluation
 
 Overall, I used Django's built-in security features to provide a foundation for protecting UniNotes.
 
@@ -618,7 +618,7 @@ The implemented security measures demonstrate how Django's authentication, middl
 
 ### Defensive Programming
 
-#### Defensive Programming Overview
+#### ▸ Defensive Programming Overview
 
 Defensive programming involves writing code that anticipates errors, invalid information and unexpected user actions before they cause problems within an application.
 
@@ -642,7 +642,7 @@ The main defensive programming techniques used in UniNotes include:
 
 These measures help improve the reliability of the application and protect information associated with individual users.
 
-#### Form Validation
+#### ▸ Form Validation
 
 I used Django forms to validate information submitted by users before allowing it to be saved to the database.
 
@@ -686,13 +686,13 @@ If the file is too large, Django raises a validation error and prevents the atta
 
 This helps prevent users from uploading unnecessarily large files.
 
-##### Form Validation Screenshot
+##### ▸ Form Validation Screenshot
 
 ![Defensive Form Validation](../static/images/testing/defensive-testing/form-validation-error.png)
 
 *Picture 40: UniNotes displays validation feedback when a user submits invalid form information, preventing the record from being saved until the error is corrected.*
 
-#### Model Validation
+#### ▸ Model Validation
 
 I used Django model validators to define restrictions on information stored in the database.
 
@@ -742,7 +742,7 @@ File extension validation also does not guarantee that the content of an uploade
 
 Additional file-content validation could improve this functionality in future development.
 
-#### Authentication Checks
+#### ▸ Authentication Checks
 
 I used Django's `@login_required` decorator to restrict access to features intended for registered users.
 
@@ -779,7 +779,7 @@ I used authentication protection for:
 
 These checks help prevent anonymous visitors from directly accessing account-specific functionality.
 
-#### Permission Checks
+#### ▸ Permission Checks
 
 Authentication identifies the user, while authorisation determines which information and actions that user is allowed to access.
 
@@ -795,7 +795,7 @@ These restrictions help prevent unauthorised access through changes to URL param
 
 The current application does not include a separate custom role-based permission system.
 
-#### Ownership Checks
+#### ▸ Ownership Checks
 
 Ownership checks are particularly important because UniNotes stores personal revision notes belonging to individual users.
 
@@ -803,7 +803,7 @@ Each `RevisionNote` record contains an `owner` field that links the note to a re
 
 I implemented ownership protection in two ways.
 
-##### Filtering the Revision Notes List
+##### ▸ Filtering the Revision Notes List
 
 Firstly, I restricted the revision notes list to records belonging to the authenticated user.
 
@@ -829,13 +829,13 @@ For example, if User A and User B have both created revision notes, User A's lis
 
 This prevents personal revision notes belonging to other users from appearing in the list returned by this view.
 
-##### Revision Notes Ownership Filtering Screenshot
+##### ▸ Revision Notes Ownership Filtering Screenshot
 
 ![Revision Notes Ownership Filtering](../static/images/testing/defensive-testing/revision-notes-ownership.png)
 
 *Picture 41: The revision_notes() view uses owner=request.user to retrieve only the revision notes belonging to the authenticated user, preventing other users' notes from appearing in the personal revision notes list.*
 
-##### Protecting Individual Revision Notes
+##### ▸ Protecting Individual Revision Notes
 
 Secondly, I implemented ownership checks when retrieving individual revision notes.
 
@@ -880,13 +880,13 @@ note.save()
 
 This ensures that the owner is assigned using the authenticated Django user rather than information supplied by the form.
 
-##### Individual Revision Note Ownership Protection Screenshot
+##### ▸ Individual Revision Note Ownership Protection Screenshot
 
 ![Individual Revision Note Ownership Protection](../static/images/testing/defensive-testing/ownership-check-code.png)
 
 *Picture 42: The individual revision note views use get_object_or_404() with owner=request.user to verify that a requested record belongs to the logged-in user. Django returns a 404 response when no matching record exists.*
 
-#### Safe Database Retrieval
+#### ▸ Safe Database Retrieval
 
 I used Django's `get_object_or_404()` function to handle situations where requested database records do not exist.
 
@@ -928,13 +928,13 @@ The query also uses `select_related()` to retrieve the related study resource to
 
 This can help reduce additional database queries when accessing information from related models.
 
-##### Protected Download Screenshot
+##### ▸ Protected Download Screenshot
 
 ![Protected Study Resource Download](../static/images/testing/defensive-testing/protected-download-code.png)
 
 *Picture 43: The download view uses get_object_or_404() to check that the authenticated user has a matching Purchase record before allowing access to a purchased study resource.*
 
-#### API Failure Handling
+#### ▸ API Failure Handling
 
 UniNotes communicates with the Stripe API to create checkout sessions and retrieve payment information.
 
@@ -984,7 +984,7 @@ An unexpected Stripe error during session creation could therefore produce an un
 
 This could be improved in future development.
 
-#### Payment Failure Handling
+#### ▸ Payment Failure Handling
 
 I implemented checks to prevent the application from recording purchases when the returned Stripe session information does not meet the existing verification requirements.
 
@@ -1039,13 +1039,13 @@ It also does not use verified Stripe webhooks to record purchases independently 
 
 These areas should be improved before enabling live customer payments.
 
-##### Stripe Payment Verification Screenshot
+##### ▸ Stripe Payment Verification Screenshot
 
 ![Stripe Payment Verification Checks](../static/images/testing/defensive-testing/stripe-defensive-checks.png)
 
 *Picture 44: The payment success view checks the Stripe payment status and user metadata before recording a purchase, helping prevent unverified transactions from being accepted.*
 
-#### Error Handling
+#### ▸ Error Handling
 
 I used Django's exception handling and HTTP responses to manage situations where requested resources cannot be accessed.
 
@@ -1095,7 +1095,7 @@ Examples include:
 
 These messages help users understand whether an operation was successful or why it could not be completed.
 
-#### Custom Error Pages
+#### ▸ Custom Error Pages
 
 Django provides standard responses for common HTTP errors.
 
@@ -1110,7 +1110,7 @@ The previously reviewed version of UniNotes does not contain dedicated custom te
 
 I have therefore documented the existing behaviour and identified custom error pages as a future improvement.
 
-##### 400 - Bad Request
+##### ▸ 400 - Bad Request
 
 HTTP 400 indicates that the server cannot process a request because it is invalid.
 
@@ -1120,7 +1120,7 @@ The previously reviewed project does not contain a dedicated `400.html` template
 
 A future improvement would be to create a user-friendly error page explaining that the request could not be processed.
 
-##### 403 - Forbidden
+##### ▸ 403 - Forbidden
 
 HTTP 403 indicates that access to a requested resource is forbidden.
 
@@ -1132,7 +1132,7 @@ These return a 404 response when a revision note does not belong to the authenti
 
 The previously reviewed project does not contain a dedicated `403.html` template.
 
-##### 404 - Not Found
+##### ▸ 404 - Not Found
 
 HTTP 404 is used when a requested resource cannot be found.
 
@@ -1159,13 +1159,13 @@ If no matching study resource exists, Django returns a 404 response.
 
 This helps prevent the application from attempting to display invalid database records.
 
-##### Missing Study Resource Screenshot
+##### ▸ Missing Study Resource Screenshot
 
 ![Missing Study Resource 404 Error](../static/images/testing/defensive-testing/missing-resource-404.png)
 
 *Picture 45: UniNotes returns an HTTP 404 response when a user attempts to access a study resource that does not exist.*
 
-##### 500 - Internal Server Error
+##### ▸ 500 - Internal Server Error
 
 HTTP 500 indicates that an unexpected server-side error has occurred.
 
@@ -1179,7 +1179,7 @@ This could display a simple message explaining that an unexpected problem occurr
 
 Additional production error logging would also help with identifying unexpected backend problems.
 
-#### Defensive Programming Evaluation
+#### ▸ Defensive Programming Evaluation
 
 Overall, defensive programming helped improve the reliability and security of UniNotes.
 
@@ -1220,7 +1220,7 @@ The current implementation demonstrates how Django's form validation, authentica
 
 ### Code Quality and Organisation
 
-#### Code Quality Overview
+#### ▸ Code Quality Overview
 
 Code quality was an important consideration during the development of UniNotes because I wanted the application to be organised, readable and easy to maintain.
 
@@ -1247,7 +1247,7 @@ The main areas I considered were:
 
 These approaches helped make UniNotes easier to develop, debug and update.
 
-#### Project Directory Structure
+#### ▸ Project Directory Structure
 
 I organised UniNotes using Django's standard project structure.
 
@@ -1323,11 +1323,11 @@ When working on payments, I could focus on the `checkout` application.
 
 This made development more manageable and helped me identify the correct files when fixing problems.
 
-#### Separation of Django Applications
+#### ▸ Separation of Django Applications
 
 I divided UniNotes into two main Django applications so that different areas of functionality could be managed separately.
 
-##### Notes Application
+##### ▸ Notes Application
 
 The `notes` application contains the main functionality of UniNotes.
 
@@ -1357,7 +1357,7 @@ The main files include:
 
 Keeping these files separate makes it easier to understand how each part of the application works.
 
-##### Checkout Application
+##### ▸ Checkout Application
 
 The `checkout` application contains the Stripe payment functionality.
 
@@ -1383,13 +1383,13 @@ Separating the checkout functionality from the notes application made the projec
 
 For example, changes to Stripe payment processing can be made without unnecessarily changing the personal revision note functionality.
 
-#### Model-View-Template Architecture
+#### ▸ Model-View-Template Architecture
 
 UniNotes follows Django's Model-View-Template (MVT) architecture.
 
 This separates the application's database structure, backend logic and frontend presentation.
 
-##### Models
+##### ▸ Models
 
 Models define the information stored in the database.
 
@@ -1412,7 +1412,7 @@ For example, the `RevisionNote` model stores personal revision notes and connect
 
 The `Purchase` model records which study resources belong to users after purchase.
 
-##### Views
+##### ▸ Views
 
 Views contain the Python code that processes incoming HTTP requests.
 
@@ -1440,7 +1440,7 @@ def revision_notes(request):
 
 This view retrieves the required information from the database and passes it to an HTML template.
 
-##### Templates
+##### ▸ Templates
 
 Templates control how information is displayed in the browser.
 
@@ -1456,7 +1456,7 @@ Separating models, views and templates helped me keep the code organised.
 
 It also meant I could update the design of a page without unnecessarily changing its database structure.
 
-#### Separation of Models, Forms and Views
+#### ▸ Separation of Models, Forms and Views
 
 I used separate Python files for models, forms and views.
 
@@ -1490,7 +1490,7 @@ Keeping these responsibilities separate helped reduce unnecessary duplication.
 
 It also made validation easier to manage because the same form could be reused in different views.
 
-#### Forms and Validation Organisation
+#### ▸ Forms and Validation Organisation
 
 I placed the main Django forms inside:
 
@@ -1531,7 +1531,7 @@ By placing this validation inside the form, I avoided repeating the same check i
 
 This helped keep the validation consistent.
 
-#### Python Coding Standards
+#### ▸ Python Coding Standards
 
 I considered the Python PEP 8 style guide when developing the backend.
 
@@ -1539,7 +1539,7 @@ PEP 8 provides recommendations for writing Python code that is readable and cons
 
 The main areas I considered included indentation, spacing, line lengths, naming conventions and imports.
 
-##### Indentation
+##### ▸ Indentation
 
 I used four spaces for indentation in Python files.
 
@@ -1554,7 +1554,7 @@ if form.is_valid():
 
 Consistent indentation is important because Python uses indentation to identify code blocks.
 
-##### Line Length
+##### ▸ Line Length
 
 I tried to avoid unnecessarily long lines of code.
 
@@ -1570,7 +1570,7 @@ note = get_object_or_404(
 
 This makes the code easier to read.
 
-##### Spacing
+##### ▸ Spacing
 
 I used spacing around assignment operators and after commas.
 
@@ -1582,7 +1582,7 @@ note.owner = request.user
 
 Consistent spacing improves readability and helps maintain the same style throughout the project.
 
-##### Import Organisation
+##### ▸ Import Organisation
 
 I kept imports at the beginning of Python files.
 
@@ -1602,7 +1602,7 @@ Although I considered PEP 8 during development, I have not claimed that every Py
 
 Any actual validation results will be recorded in the Testing section.
 
-#### Naming Conventions
+#### ▸ Naming Conventions
 
 I used descriptive naming conventions to make the code easier to understand.
 
@@ -1650,7 +1650,7 @@ Purchase
 
 Following consistent naming conventions helped make the code more readable.
 
-#### URL Organisation
+#### ▸ URL Organisation
 
 I organised the URL patterns using Django's routing system.
 
@@ -1716,13 +1716,13 @@ This redirects the user to the named Browse Notes route.
 
 Named routes make the application easier to maintain if a URL path changes.
 
-#### Separation of HTML, CSS and JavaScript
+#### ▸ Separation of HTML, CSS and JavaScript
 
 I organised the frontend code into separate HTML, CSS and JavaScript files.
 
 Each technology has a different purpose.
 
-##### HTML
+##### ▸ HTML
 
 HTML defines the structure and content of the website.
 
@@ -1736,7 +1736,7 @@ templates/
 
 The project contains different folders for notes, checkout and registration pages.
 
-##### CSS
+##### ▸ CSS
 
 The main stylesheet is located at:
 
@@ -1763,7 +1763,7 @@ Keeping CSS separate from HTML makes it easier to update the visual design.
 
 For example, I can adjust the appearance of the navigation without changing the Python views.
 
-##### JavaScript
+##### ▸ JavaScript
 
 The responsive navigation JavaScript is stored in:
 
@@ -1785,7 +1785,7 @@ It includes functionality for:
 
 Keeping this JavaScript in a separate file makes the navigation functionality easier to maintain.
 
-#### Template Inheritance
+#### ▸ Template Inheritance
 
 I used Django template inheritance to reduce repeated HTML and maintain a consistent page layout.
 
@@ -1824,7 +1824,7 @@ It also made the website easier to maintain.
 
 For example, updating the navigation in `base.html` can update the navigation across all templates that inherit from it.
 
-#### Reusable Code and the DRY Principle
+#### ▸ Reusable Code and the DRY Principle
 
 I considered the DRY principle when developing UniNotes.
 
@@ -1834,13 +1834,13 @@ The principle encourages developers to reuse existing functionality instead of u
 
 I used several Django features that support code reuse.
 
-##### Reusable Forms
+##### ▸ Reusable Forms
 
 I used `RevisionNoteForm` for both creating and editing personal revision notes.
 
 This means both operations can use the same fields and validation rules.
 
-##### Authentication Decorators
+##### ▸ Authentication Decorators
 
 I used Django's `@login_required` decorator to protect views intended for registered users.
 
@@ -1854,7 +1854,7 @@ def revision_notes(request):
 
 This avoids manually repeating login checks in every protected view.
 
-##### Custom Decorator
+##### ▸ Custom Decorator
 
 I created a custom decorator inside:
 
@@ -1880,7 +1880,7 @@ This decorator redirects authenticated users away from views intended for anonym
 
 It allows the same behaviour to be reused where required.
 
-##### Database Helpers
+##### ▸ Database Helpers
 
 I used Django's `get_object_or_404()` function when retrieving database records.
 
@@ -1896,13 +1896,13 @@ note = get_object_or_404(
 
 This provides a consistent way of retrieving records and handling missing objects.
 
-##### Template Inheritance
+##### ▸Template Inheritance
 
 Using `base.html` allowed me to reuse common HTML elements throughout the website.
 
 Overall, these features helped reduce repeated functionality and made the application easier to maintain.
 
-#### Static File Organisation
+#### ▸ Static File Organisation
 
 I organised the website's static files inside:
 
@@ -1943,7 +1943,7 @@ The `STATIC_ROOT` setting identifies the location used when collecting static fi
 
 I also used WhiteNoise to support static file delivery in the deployed application.
 
-#### Configuration Organisation
+#### ▸ Configuration Organisation
 
 I kept the main Django configuration inside:
 
@@ -1992,7 +1992,7 @@ Separating configuration from application functionality helped keep the project 
 
 However, a production deployment must supply a secure secret key and disable debugging.
 
-#### Code Comments and Readability
+#### ▸ Code Comments and Readability
 
 I tried to make the Python code easy to understand by using descriptive function names, meaningful variable names and consistent formatting.
 
@@ -2027,7 +2027,7 @@ For example, the database configuration contains comments explaining why SQLite 
 
 Using readable code and appropriate comments made it easier to return to the project and understand how different features work.
 
-#### Version Control and Commit Conventions
+#### ▸ Version Control and Commit Conventions
 
 I used Git and GitHub throughout the development of UniNotes to manage changes and track my progress.
 
@@ -2064,7 +2064,7 @@ The detailed Git history, including actual commit messages, commit references an
 
 Overall, using Git alongside structured prefixes such as `docs:` and `chore:` helped me maintain a clearer and more organised development process.
 
-#### Code Quality Testing
+#### ▸ Code Quality Testing
 
 Code quality can also be assessed using automated validation tools.
 
@@ -2087,7 +2087,7 @@ The actual validation commands, evidence and results will be recorded in the Tes
 
 I have not claimed that tests or validation checks passed without confirmed results.
 
-#### Code Quality Evaluation
+#### ▸ Code Quality Evaluation
 
 Overall, I aimed to keep UniNotes organised, readable and maintainable throughout development.
 

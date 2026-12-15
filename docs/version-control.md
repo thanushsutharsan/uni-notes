@@ -99,7 +99,7 @@ Rather than implementing the correction and automated test within a single commi
 
 This provided evidence that the expected behaviour was defined before the correction was implemented.
 
-#### RED Stage Commit
+#### ▸ RED Stage Commit
 
 The first commit introduced an automated test that simulated a Stripe API connection failure.
 
@@ -107,7 +107,7 @@ The purpose of this commit was to establish the expected behaviour of the applic
 
 At this stage, the automated test produced an error because the required exception handling functionality had not yet been implemented.
 
-#### GREEN Stage Commit
+#### ▸ GREEN Stage Commit
 
 The second commit introduced the exception handling functionality within the checkout view.
 
@@ -115,7 +115,7 @@ Following the implementation, the previously unsuccessful automated test passed.
 
 Separating these changes into individual commits provided a clear record of the development process.
 
-#### TDD Commit History
+#### ▸ TDD Commit History
 
 | Commit Hash | Date | Commit Message | Development Stage |
 |---|---|---|---|
@@ -128,7 +128,7 @@ fa27c2a | 2026-12-04 |  chore: add tdd testing folder with screenshots
 
 *Figure: Git commit history demonstrating that the automated test was committed before the implementation of the Stripe exception handling functionality.*
 
-#### Justification for Separate Commits
+#### ▸ Justification for Separate Commits
 
 I used separate commits because combining the test and correction into a single commit would make it more difficult to demonstrate that a test-first development approach had been followed.
 
@@ -147,7 +147,7 @@ This avoided deploying the intentionally incomplete RED stage to the production 
 
 The full testing procedure is documented within the [Test-Driven Development](testing.md#test-driven-development-tdd) section.
 
-#### Version Control Evaluation
+#### ▸ Version Control Evaluation
 
 Using separate Git commits for the test-driven development process improved the transparency of the development history.
 
