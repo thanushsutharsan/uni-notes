@@ -1,4 +1,6 @@
-# UniNotes
+# UniNotes - Academic Resource Marketplace
+
+![All devices resposnive testing](static/images/testing/responsiveness/all-device-repsonsiveness.png)
 
 ## Introduction
 

@@ -1970,6 +1970,7 @@ Overall, Python validation was successful, with zero reported violations and no 
 
 
 ## Responsive Design Testing
+![All devices resposnive testing](../static/images/testing/responsiveness/all-device-repsonsiveness.png)
 
 ### Purpose of Responsive Design Testing
 
