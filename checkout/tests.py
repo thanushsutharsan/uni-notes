@@ -11,6 +11,7 @@ from notes.models import Purchase, StudyNote, Subject
 
 
 @override_settings(
+    SECURE_SSL_REDIRECT=False,
     STORAGES={
         "default": {
             "BACKEND": (

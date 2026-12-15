@@ -57,7 +57,10 @@ class RevisionNoteFormTests(TestCase):
         self.assertTrue(form.is_valid())
 
 
-@override_settings(STORAGES=TEST_STORAGES)
+@override_settings(
+    STORAGES=TEST_STORAGES,
+    SECURE_SSL_REDIRECT=False,
+)
 class AuthenticationAndAccessTests(TestCase):
     def setUp(self):
         self.subject = Subject.objects.create(
@@ -102,7 +105,10 @@ class AuthenticationAndAccessTests(TestCase):
         self.assertEqual(response.status_code, 404)
 
 
-@override_settings(STORAGES=TEST_STORAGES)
+@override_settings(
+    STORAGES=TEST_STORAGES,
+    SECURE_SSL_REDIRECT=False,
+)
 class RevisionCrudTests(TestCase):
     def setUp(self):
         self.user = User.objects.create_user(
