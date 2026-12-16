@@ -2893,6 +2893,39 @@ Following the completion of the remaining development tasks, I deployed the fina
 
 I repeated the main application tests in both the local development environment and the deployed production environment to ensure that the functionality remained consistent and that the latest changes had not introduced any new errors.
 
+#### ▸ Django Deployment Security Check
+
+On 16 December 2026, I carried out an additional security check directly within the Heroku production environment using the following command:
+
+```bash
+heroku run -- python manage.py check --deploy
+```
+
+![Django Deployment Security Check](../static/images/testing/django-deployment-security-check.png)
+
+The results identified no errors and one security warning relating to `SECURE_HSTS_PRELOAD`.
+
+| Security check | Result |
+| --- | --- |
+| Security errors | 0 |
+| Security warnings | 1 |
+| Warning reference | security.W021 |
+| Resolution | Reviewed and justified |
+
+##### Justification for Remaining Warning
+
+The remaining warning relates to `SECURE_HSTS_PRELOAD`, which allows a website to be eligible for inclusion in browsers' HSTS preload lists.
+
+I made the decision to leave this setting disabled because UniNotes already implements HTTPS redirection, HTTP Strict Transport Security (HSTS), secure session cookies and secure CSRF cookies.
+
+Enabling HSTS preloading would introduce a longer-term HTTPS commitment that is unnecessary for the current scope of the project. HSTS preloading also requires additional eligibility checks and submission to the browser preload list.
+
+Leaving this setting disabled does not disable the existing HSTS configuration or HTTPS protection.
+
+The warning has therefore been reviewed, documented and accepted as a current project limitation rather than ignored. HSTS preloading could be considered during future development if the application requires it.
+
+This check provides additional evidence alongside the existing production configuration, environment variable and version control security evidence.
+
 #### ▸ Final Deployment Information
 
 Final deployment verification was carried out on 16 December 2026.
@@ -3006,7 +3039,7 @@ No broken internal application links or unnecessary commented-out executable cod
 
 The production security verification confirmed that the application was running with DEBUG disabled and that the Django secret key was retrieved from a protected environment variable.
 
-All final verification checks listed above passed successfully.
+All core production verification checks passed successfully. One advisory security warning relating to HSTS preloading remained, which was reviewed, justified and documented as an accepted project limitation.
 
 This completed the final deployment and verification stage of the UniNotes development process.
 
