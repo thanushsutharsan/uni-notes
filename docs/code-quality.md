@@ -100,26 +100,17 @@ The repository also contains an `.env.example` file showing the names of the req
 
 Django uses a secret key for cryptographic signing and other security-related operations.
 
-The secret key is configured in `uninotes/settings.py`.
+The final configuration in `uninotes/settings.py` is:
 
 ```python
-SECRET_KEY = os.environ.get(
-    "SECRET_KEY",
-    "django-insecure-local-development-key-change-before-deployment",
-)
+SECRET_KEY = os.environ["SECRET_KEY"]
 ```
 
-During development, I used a fallback value to allow the application to start without a locally configured secret key.
+During development, a fallback secret key was initially used. This was subsequently removed to improve security.
 
-However, this fallback must not be used in production.
+The application now requires a secret key to be supplied through an environment variable and will not start if the variable is missing.
 
-A production environment should have its own securely generated `SECRET_KEY` configured through environment variables.
-
-An improvement would be to make the application refuse to start in production if a real secret key has not been supplied.
-
-This would prevent an accidentally deployed application from using the predictable development fallback.
-
-
+The production secret key is stored securely within Heroku Config Vars, while the local environment file is excluded from version control through `.gitignore`.
 
 #### ▸ Database Environment Variable
 
@@ -195,35 +186,19 @@ If a secret is accidentally committed, it must be revoked or rotated and removed
 
 #### ▸ DEBUG Configuration
 
-Django's `DEBUG` setting controls whether detailed error information is displayed.
-
-The configuration in UniNotes is:
+The final production configuration in `uninotes/settings.py` is:
 
 ```python
-DEBUG = os.environ.get(
-    "DEBUG", "True"
-).lower() == "true"
+DEBUG = False
 ```
 
-During local development, enabling debugging helps identify problems because Django displays detailed tracebacks.
+Disabling DEBUG prevents detailed Django error pages from exposing internal application information to users.
 
-However, these tracebacks can expose information about the application's internal structure.
+During local development, debugging can be temporarily enabled to identify and resolve development issues. However, it must be disabled before committing and deploying the final application.
 
-For production, `DEBUG` should be set to `False`.
+The production configuration was verified directly within the Heroku environment, with supporting evidence provided in the testing documentation.
 
-For example, the Heroku configuration should contain:
 
-```text
-DEBUG=False
-```
-
-When debugging is disabled, Django does not display its detailed technical traceback pages to ordinary visitors.
-
-The current settings default to `True` when the environment variable is missing.
-
-This makes it particularly important to confirm that `DEBUG=False` is configured in Heroku.
-
-A future improvement would be to use a safer production default and enable debugging explicitly only during development.
 
 #### ▸ HTTPS
 
@@ -599,8 +574,6 @@ However, security is an area where further development is required.
 
 The most important improvements include:
 
-- Removing the predictable Django secret key fallback from production.
-- Using a safer production default for DEBUG.
 - Verifying HTTPS and reverse-proxy configuration on Heroku.
 - Checking HSTS settings against the deployment domain.
 - Implementing verified Stripe webhooks.
@@ -1967,12 +1940,9 @@ This file contains settings for:
 For example, the project loads the secret key and debug setting from environment variables.
 
 ```python
-SECRET_KEY = os.environ.get(
-    "SECRET_KEY",
-    "django-insecure-local-development-key-change-before-deployment",
-)
+SECRET_KEY = os.environ["SECRET_KEY"]
+DEBUG = False
 
-DEBUG = os.environ.get("DEBUG", "True").lower() == "true"
 ```
 
 Using environment variables allows configuration values to be changed without modifying the application logic.
