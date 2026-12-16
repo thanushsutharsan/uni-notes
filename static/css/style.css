@@ -1149,7 +1149,12 @@ th {
     margin-bottom: 8px;
 }
 
-a #terms-link {
-    color: var(--line);
+#terms-link {
+    color: white;
     text-decoration: none;
+}
+
+#terms-link:hover {
+    text-decoration: underline;
+    color: plum;
 }
