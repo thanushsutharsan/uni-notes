@@ -1134,11 +1134,11 @@ The command is useful for checking whether changes to one part of the applicatio
 
 The initial successful full test run contained 15 automated tests. Following the implementation of Stripe API exception handling, I executed the complete test suite again.
 
-The latest recorded results confirmed that all 16 automated tests passed with zero failures and zero errors.
+The latest regression testing carried out on 15 December 2026 confirmed that all 16 automated tests passed with zero failures and zero errors.
 
 The supporting evidence for the latest test run can be found in the [Regression Testing](#regression-testing) section.
 
-The complete automated test suite will be executed again before the final deployment to ensure that any further changes have not introduced regressions.
+The complete automated test suite was executed again on 15 December 2026 to ensure that the latest changes had not introduced any regressions.
 
 ###### ▸ Full Automated Test Suite Screenshot
 
@@ -1455,7 +1455,8 @@ Further information about the security measures implemented throughout the appli
 
 Both screenshots provide evidence that the tested Heroku deployment was running with DEBUG disabled and PostgreSQL successfully connected. The second screenshot also confirms that a Django secret key was configured.
 
-These checks will be repeated following the final deployment to ensure that the submitted version continues to use the correct production configuration.
+These checks were repeated on 15 December 2026 to ensure that the submitted version continued to use the correct production configuration.
+
 ## HTML Validation
 
 To validate my HTML, I opened the deployed UniNotes website on Heroku. For each page I checked, I right-clicked and selected **View Page Source**. I copied the HTML into the **Text Input** field of the [W3C Nu HTML Checker](https://validator.w3.org/nu/) and clicked **Check**. This let me validate the final HTML that Django generated for the browser.
@@ -2888,8 +2889,7 @@ Leaving a limitation unresolved does not necessarily mean that it has been ignor
 Overall, the remaining limitations provide a clear foundation for future development whilst maintaining transparency regarding the current capabilities of UniNotes.
 
 ### Final Deployment and Verification
-
-Following the completion of the remaining development tasks, I deployed the final version of UniNotes to Heroku on 14 December 2026.
+Following the completion of the remaining development tasks, I deployed the final version of UniNotes to Heroku on 15 December 2026.
 
 I repeated the main application tests in both the local development environment and the deployed production environment to ensure that the functionality remained consistent and that the latest changes had not introduced any new errors.
 
@@ -2897,10 +2897,10 @@ I repeated the main application tests in both the local development environment 
 
 | Deployment information | Details |
 | --- | --- |
-| Deployment date | 14 December 2026 |
-| Deployment time | 03:37:04 AM (GMT) |
-| Heroku release | v115 |
-| Deployed Git commit | d70f5ae1 |
+| Deployment date | 15 December 2026 |
+| Deployment time | 23:59:49 PM (GMT) |
+| Heroku release | v131 |
+| Deployed Git commit |  cb1eabf9 |
 | Hosting platform | Heroku |
 | Production database | PostgreSQL |
 | DEBUG mode | False |

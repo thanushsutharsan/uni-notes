@@ -263,7 +263,7 @@ See [Heroku troubleshooting](docs/bug-fixes.md#jump-bugs-during-deployment) for 
 
 To ensure that UniNotes was securely configured on Heroku, I carried out production configuration checks directly within the deployed environment rather than relying on my local development settings.
 
-The verification carried out on 10 November 2026 confirmed that:
+The latest production security verification carried out on 15 December 2026 confirmed that:
 
 - `DEBUG` was set to `False`.
 - The application successfully connected to PostgreSQL.
@@ -277,11 +277,11 @@ The production verification results and supporting screenshots can be found in [
 
 Further details about environment variables, secret key protection and security settings are available in [Security and Code Quality](docs/code-quality.md).
 
-The configuration checks will be repeated following the final deployment to confirm that the submitted version uses the expected production settings.
+The production configuration checks were repeated on 15 December 2026 to confirm that the submitted version uses the expected production settings.
 
 ### Testing
 
-The latest recorded full Django test run passed all 16 automated tests with zero failures and zero errors, following the implementation of Stripe exception handling.
+The latest full Django test run, carried out on 15 December 2026, passed all 16 automated tests with zero failures and zero errors.
 
 See [Testing and evidence](docs/testing.md) for the automated testing results, manual testing procedures and supporting evidence.
 
