@@ -64,11 +64,22 @@
         {% block content %}{% endblock %}
     </main>
 
-    <footer class="site-footer">
-        <div class="shell footer-inner">
-            <p>© 2026 UniNotes - revision resources for university students. All rights reserved.</p>
-        </div>
-    </footer>
+<footer class="site-footer">
+    <div class="shell footer-inner">
+
+        <nav aria-label="Footer navigation">
+            <a href="{% url 'terms' %}">
+                Terms and Conditions
+            </a>
+        </nav>
+
+        <p>
+            © 2026 UniNotes - revision resources for
+            university students. All rights reserved.
+        </p>
+
+    </div>
+</footer>
     <script src="{% static 'js/nav.js' %}"></script>
 </body>
 </html>

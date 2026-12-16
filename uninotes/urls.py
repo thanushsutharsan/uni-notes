@@ -2,6 +2,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib.auth import views as auth_views
 from django.urls import include, path
+from django.views.generic import TemplateView
 
 from notes import views as notes_views
 
@@ -19,6 +20,11 @@ urlpatterns = [
         name="logout",
     ),
     path("checkout/", include("checkout.urls")),
+    path(
+          "terms/",
+          TemplateView.as_view(template_name="terms.html"),
+          name="terms",
+     ),
     path("", include("notes.urls")),
 ]
 

@@ -1122,3 +1122,29 @@ th {
         height: 46px;
     }
 }
+/* legal information pages */
+
+.legal-content {
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+    margin-bottom: 32px;
+}
+
+.legal-content h2 {
+    font-size: 1.3rem;
+    margin-top: 32px;
+    margin-bottom: 12px;
+}
+
+.legal-content p {
+    margin-bottom: 16px;
+}
+
+.legal-content ul {
+    padding-left: 24px;
+    margin-bottom: 20px;
+}
+
+.legal-content li {
+    margin-bottom: 8px;
+}

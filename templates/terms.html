@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+
+{% block title %}Terms and Conditions | UniNotes{% endblock %}
+
+{% block content %}
+<section class="shell section form-shell">
+
+    <div class="page-heading">
+        <span class="eyebrow">Legal Information</span>
+        <h1>Terms and Conditions</h1>
+        <p>Last updated: 16 December 2026</p>
+    </div>
+
+    <article class="legal-content">
+
+        <h2>1. Introduction</h2>
+        <p>
+            Welcome to UniNotes, an educational platform designed to
+            provide university students with access to digital study
+            resources and personalised revision tools.
+        </p>
+        <p>
+            These terms and conditions explain the rules governing
+            the use of our website, services and educational materials.
+            By using UniNotes, you agree to comply with these terms.
+        </p>
+
+        <h2>2. User Accounts</h2>
+        <p>When creating an account, users are responsible for:</p>
+
+        <ul>
+            <li>Providing accurate registration information.</li>
+            <li>Maintaining the confidentiality of their password.</li>
+            <li>Using their account responsibly.</li>
+            <li>Reporting suspected unauthorised account activity.</li>
+        </ul>
+
+        <h2>3. Educational Resources</h2>
+        <p>
+            UniNotes provides educational resources intended to
+            support independent learning, revision and academic
+            development.
+        </p>
+        <p>
+            Our resources are not a substitute for professional
+            teaching, official course materials or academic guidance.
+            UniNotes does not guarantee specific examination results,
+            academic grades or qualifications.
+        </p>
+
+        <h2>4. Purchases and Payments</h2>
+        <p>
+            All study resource prices are displayed in British
+            pounds sterling (GBP).
+        </p>
+        <p>
+            Checkout is handled through Stripe. Access to purchased
+            resources is provided following successful payment
+            verification.
+        </p>
+        <p>
+            UniNotes does not directly store full payment card
+            information within its application database.
+        </p>
+        <p>
+            The current version of UniNotes is an educational
+            demonstration project using Stripe test mode. Users
+            should not enter genuine payment card information.
+            No real payments are collected in test mode.
+        </p>
+
+        <h2>5. Refunds and Cancellations</h2>
+        <p>
+            As the current platform operates using Stripe test mode,
+            no genuine financial transactions are processed.
+        </p>
+        <p>
+            Any future commercial operation will handle refunds
+            and cancellations in accordance with applicable
+            UK consumer protection legislation.
+        </p>
+        <p>
+            Nothing in these terms limits or removes any statutory
+            consumer rights.
+        </p>
+
+        <h2>6. Intellectual Property</h2>
+        <p>
+            Educational resources available through UniNotes are
+            intended for personal educational use, subject to
+            applicable copyright and licensing conditions.
+        </p>
+        <p>Users must not, without appropriate permission:</p>
+
+        <ul>
+            <li>Redistribute protected educational resources.</li>
+            <li>Commercially resell purchased study materials.</li>
+            <li>Reproduce copyrighted content unlawfully.</li>
+            <li>Claim ownership of materials belonging to others.</li>
+        </ul>
+
+        <h2>7. Acceptable Use</h2>
+        <p>Users must not:</p>
+
+        <ul>
+            <li>Attempt to access another user's account.</li>
+            <li>Upload malicious, harmful or unlawful content.</li>
+            <li>Interfere with the functionality of the platform.</li>
+            <li>Attempt to bypass payment or access restrictions.</li>
+            <li>Use UniNotes for fraudulent activities.</li>
+            <li>Exploit security vulnerabilities within the application.</li>
+        </ul>
+
+        <h2>8. User-Generated Content</h2>
+        <p>
+            Users are responsible for the revision notes, documents
+            and attachments they upload to UniNotes.
+        </p>
+        <p>
+            Users must ensure they have permission to upload
+            materials and must not upload unlawful, confidential
+            or sensitive information.
+        </p>
+        <p>
+            Users are encouraged to maintain independent backups
+            of important revision notes and uploaded files.
+        </p>
+
+        <h2>9. Privacy and Data Protection</h2>
+        <p>
+            UniNotes respects the privacy of its users and implements
+            security measures designed to protect personal information
+            and account data.
+        </p>
+        <p>
+            User information is processed to support account
+            management, revision functionality, purchase records
+            and the operation of the platform.
+        </p>
+
+        <h2>10. Service Availability</h2>
+        <p>
+            UniNotes aims to provide a reliable and accessible
+            educational platform.
+        </p>
+        <p>
+            However, temporary interruptions may occur due to
+            maintenance, technical issues, hosting limitations
+            or third-party service availability.
+        </p>
+        <p>
+            Continuous and uninterrupted access to the platform
+            cannot be guaranteed.
+        </p>
+
+        <h2>11. Changes to These Terms</h2>
+        <p>
+            These terms may be updated to reflect changes to
+            platform functionality, operational requirements
+            or applicable legislation.
+        </p>
+        <p>
+            The date displayed at the top of this page indicates
+            when these terms were last updated.
+        </p>
+
+        <h2>12. Governing Law</h2>
+        <p>
+            These terms are intended to be governed by the laws
+            of England and Wales, without limiting any mandatory
+            consumer rights that may apply.
+        </p>
+
+        <h2>13. Contact Information</h2>
+        <p>
+            For questions regarding these terms, users may contact
+            the developer through the UniNotes GitHub repository.
+        </p>
+
+        <p>
+            <strong>Platform:</strong> UniNotes<br>
+            <strong>Developer:</strong> Thanush Sutharsan
+        </p>
+
+        <p>
+            <a href="https://github.com/thanushsutharsan/uni-notes"
+               target="_blank"
+               rel="noopener noreferrer">
+                UniNotes GitHub Repository
+            </a>
+        </p>
+
+    </article>
+
+    <a class="button button-secondary"
+       href="{% url 'notes:home' %}">
+        Back to Homepage
+    </a>
+
+</section>
+{% endblock %}
