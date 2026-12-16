@@ -1148,3 +1148,8 @@ th {
 .legal-content li {
     margin-bottom: 8px;
 }
+
+a #terms-link {
+    color: var(--line);
+    text-decoration: none;
+}
