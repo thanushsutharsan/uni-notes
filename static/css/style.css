@@ -119,12 +119,12 @@ textarea {
 
 .brand {
     position: absolute;
-    left: 50%;
+    left: 0%;
     display: inline-flex;
     align-items: center;
     line-height: 0;
     color: var(--ink);
-    transform: translateX(-50%);
+    transform: none;
 }
 
 .brand img {
