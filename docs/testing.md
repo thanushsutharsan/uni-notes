@@ -2895,21 +2895,20 @@ I repeated the main application tests in both the local development environment 
 
 #### ▸ Final Deployment Information
 
-| Deployment information | Details |
-| --- | --- |
-| Deployment date | 15 December 2026 |
-| Deployment time | 23:59:49 PM (GMT) |
-| Heroku release | v131 |
-| Deployed Git commit |  cb1eabf9 |
+Final deployment verification was carried out on 16 December 2026.
+
+| Verification | Result |
+|---|---|
 | Hosting platform | Heroku |
-| Production database | PostgreSQL |
-| DEBUG mode | False |
-| Live application | [UniNotes](https://uni-notes-09bbb519e883.herokuapp.com/) |
-| GitHub repository | [UniNotes Repository](https://github.com/thanushsutharsan/uni-notes) |
+| Application | UniNotes |
+| Verified release | v133 |
+| Deployed commit | 45768f43 |
+| Local commit | 45768f4 |
+| Git branch | main |
+| GitHub synchronisation | Up to date |
+| Working directory | Clean |
 
-The Heroku release history confirms that release v115 was deployed using Git commit d70f5ae1.
-
-The release history also shows that the SECRET_KEY environment variable was configured in release v112 before the final application deployment.
+The Heroku release history was checked against the latest local Git commit. Both referenced the same commit, confirming that the committed local version matched the deployed revision at the time of verification. The local branch was also up to date with GitHub, with no outstanding uncommitted changes.
 
 #### ▸ Final Application Verification
 
